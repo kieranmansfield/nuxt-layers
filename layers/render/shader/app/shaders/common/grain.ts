@@ -66,17 +66,16 @@ export function coloredGrain(
 // ============================================
 
 /**
- * Bayer 2x2 dithering matrix
+ * Bayer 2x2 dithering matrix [[0, 2], [3, 1]] / 4: thresholds 0, 0.25, 0.5, 0.75
  */
 export function bayer2x2(uv: TSLNode, scale: TSLNode | number = 1): TSLNode {
   const s = typeof scale === 'number' ? float(scale) : scale
   const pos: TSLNode = floor(uv.mul(s)).mod(2)
-  const matrix = vec2(0.25, 0.75)
-  return mix(mix(matrix.x, matrix.y, pos.x), mix(matrix.y, matrix.x, pos.x), pos.y)
+  return mix(mix(float(0), float(0.5), pos.x), mix(float(0.75), float(0.25), pos.x), pos.y)
 }
 
 /**
- * Bayer 4x4 dithering (simplified)
+ * Bayer 4x4 dithering: all 16 thresholds, centred on 0 (range -0.5 to 0.4375)
  */
 export function bayer4x4(uv: TSLNode, scale: TSLNode | number = 1): TSLNode {
   const s = typeof scale === 'number' ? float(scale) : scale
@@ -100,7 +99,9 @@ export function ditherColor(
   const lvl = toScalarNode(levels)
   const str = toScalarNode(strength)
 
-  const threshold = bayer4x4(uv, 4).mul(str).div(lvl)
+  // bayer4x4 is centred on 0; add 0.5 back so floor() rounds evenly instead of darkening by
+  // half a level
+  const threshold = bayer4x4(uv, 4).mul(str).add(0.5).div(lvl)
   const dithered = floor(color.mul(lvl).add(threshold)).div(lvl)
 
   return clamp(dithered, 0, 1)

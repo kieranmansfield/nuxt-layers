@@ -8,9 +8,9 @@
     ringSize = 36,
     glowSize = 80,
     smoothing = 0.15,
-    dotSmoothing = 0.35,
-    ringSmoothing = 0.1,
-    glowSmoothing = 0.08,
+    dotSmoothing = undefined,
+    ringSmoothing = undefined,
+    glowSmoothing = undefined,
     color = 'var(--ui-color-primary-500)',
     hideCursor = true,
   } = defineProps<{
@@ -27,21 +27,29 @@
     hideCursor?: boolean
   }>()
 
+  // Per-part smoothing defaults to a ratio of `smoothing` (0.35 / 0.1 / 0.08 at the 0.15 default),
+  // so the one `smoothing` prop tunes the whole cursor.
+  const dot = computed(() => dotSmoothing ?? smoothing * (7 / 3))
+  const ring = computed(() => ringSmoothing ?? smoothing * (2 / 3))
+  const glow = computed(() => glowSmoothing ?? smoothing * (8 / 15))
+
   // Primary follower: dot in 'dot'/'dot-ring', ring in 'ring', blob in 'glow'
   const primarySmoothing = computed(() => {
-    if (type === 'glow') return glowSmoothing ?? smoothing
-    if (type === 'ring') return ringSmoothing ?? smoothing
-    return dotSmoothing ?? smoothing
+    if (type === 'glow') return glow.value
+    if (type === 'ring') return ring.value
+    return dot.value
   })
 
-  // Secondary follower: lagging ring in 'dot-ring' only
-  const secondarySmoothing = computed(() => ringSmoothing ?? smoothing * 0.4)
-
   const primary = useCursorFollower({ smoothing: primarySmoothing })
-  const secondary = useCursorFollower({ smoothing: secondarySmoothing })
+  // Secondary follower: lagging ring in 'dot-ring' only
+  const secondary = useCursorFollower({ smoothing: ring })
 
-  onMounted(() => {
-    if (hideCursor) document.documentElement.style.cursor = 'none'
+  // Touch and pen-only devices have no hover pointer: render nothing, keep the native cursor
+  const finePointer = useMediaQuery('(pointer: fine)')
+
+  watchEffect(() => {
+    if (import.meta.server) return
+    document.documentElement.style.cursor = hideCursor && finePointer.value ? 'none' : ''
   })
 
   onUnmounted(() => {
@@ -52,8 +60,9 @@
 <template>
   <Teleport to="body">
     <div
+      v-if="finePointer"
       class="motion-cursor pointer-events-none fixed inset-0 z-(--z-cursor) transition-opacity duration-300"
-      :style="{ opacity: visible ? 1 : 0 }"
+      :style="{ opacity: visible && primary.ready.value ? 1 : 0 }"
       aria-hidden="true"
     >
       <!-- dot — 'dot' and 'dot-ring' modes -->

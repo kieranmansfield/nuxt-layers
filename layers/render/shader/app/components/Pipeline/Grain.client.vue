@@ -1,6 +1,20 @@
 <script setup lang="ts">
   // fallow-ignore-file code-duplication
-  import { clamp, dot, float, floor, fract, pow, sin, step, time, vec2, vec4 } from 'three/tsl'
+  import {
+    clamp,
+    dot,
+    float,
+    floor,
+    fract,
+    pow,
+    sin,
+    step,
+    time,
+    vec2,
+    vec4,
+    uv as screenUv,
+  } from 'three/tsl'
+  // Screen-space overlay: reads raw uv(), not pipeline.uvNode, so UV stages don't move it
 
   import { blendGrain } from '../../shaders/common/blend'
 
@@ -34,10 +48,8 @@
   const sizeNode = useUniformProp(() => size)
   const fpsNode = useUniformProp(() => fps)
 
-  const { uvNode } = useShaderPipelineContext()
-
   useShaderStage((prev) => {
-    const uvScaled = uvNode.value.mul(sizeNode)
+    const uvScaled = screenUv().mul(sizeNode)
     const seed = animated ? floor(time.mul(fpsNode)) : float(0)
 
     // Raw [0,1] hash noise

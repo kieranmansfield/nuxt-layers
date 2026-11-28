@@ -20,9 +20,14 @@
     'rotate',
   ]
 
-  const countKey = ref(0)
+  type Counter = { restart: () => void } | null
+  const counters = [
+    useTemplateRef<Counter>('countA'),
+    useTemplateRef<Counter>('countB'),
+    useTemplateRef<Counter>('countC'),
+  ]
   function replayCount() {
-    countKey.value++
+    for (const c of counters) c.value?.restart()
   }
 </script>
 
@@ -175,19 +180,19 @@
         <div class="mx-auto grid max-w-3xl gap-6 text-center sm:grid-cols-3">
           <div class="bg-accented border-accented rounded-2xl border p-8">
             <p class="text-primary text-4xl font-black">
-              <MotionCountUp :key="`a-${countKey}`" :to="142" suffix="" />
+              <MotionCountUp ref="countA" :to="142" suffix="" />
             </p>
             <p class="text-muted mt-2 text-sm">TSL pipeline blocks</p>
           </div>
           <div class="bg-accented border-accented rounded-2xl border p-8">
             <p class="text-primary text-4xl font-black">
-              <MotionCountUp :key="`b-${countKey}`" :to="21" />
+              <MotionCountUp ref="countB" :to="21" />
             </p>
             <p class="text-muted mt-2 text-sm">Layers in the monorepo</p>
           </div>
           <div class="bg-accented border-accented rounded-2xl border p-8">
             <p class="text-primary text-4xl font-black">
-              <MotionCountUp :key="`c-${countKey}`" :to="60" suffix="fps" />
+              <MotionCountUp ref="countC" :to="60" suffix="fps" />
             </p>
             <p class="text-muted mt-2 text-sm">Target frame rate</p>
           </div>

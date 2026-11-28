@@ -1,5 +1,6 @@
 <script setup lang="ts">
-  import { clamp, floor, time, vec3, vec4 } from 'three/tsl'
+  import { clamp, floor, time, vec3, vec4, uv as screenUv } from 'three/tsl'
+  // Screen-space overlay: reads raw uv(), not pipeline.uvNode, so UV stages don't move it
 
   import { blendGrain } from '../../shaders/common/blend'
   import { grain } from '../../shaders/common/grain'
@@ -30,10 +31,8 @@
   const misregNode = useUniformProp(() => misregistration)
   const fpsNode = useUniformProp(() => fps)
 
-  const pipeline = useShaderPipelineContext()
-
   useShaderStage((prev) => {
-    const uv = pipeline.uvNode.value
+    const uv = screenUv()
     const seed = floor(time.mul(fpsNode))
 
     const uvR = uv.mul(scaleNode).add(misregNode)

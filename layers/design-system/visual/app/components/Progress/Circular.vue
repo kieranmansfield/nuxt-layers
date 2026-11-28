@@ -18,10 +18,13 @@
     label?: string
   }>()
 
-  const percentage = computed(() => Math.round(progress * 100))
+  const value = computed(() => Math.min(1, Math.max(0, progress)))
+  const percentage = computed(() => Math.round(value.value * 100))
   const radius = computed(() => (size - strokeWidth) / 2)
   const circumference = computed(() => 2 * Math.PI * radius.value)
-  const strokeDasharray = computed(() => `${progress * circumference.value} ${circumference.value}`)
+  const strokeDasharray = computed(
+    () => `${value.value * circumference.value} ${circumference.value}`
+  )
 
   const gradientId = `progress-circular-gradient-${useId()}`
 </script>

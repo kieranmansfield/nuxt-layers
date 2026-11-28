@@ -148,6 +148,8 @@
   })
 
   defineExpose({ material })
+
+  useDisposeOnChange(material)
 </script>
 
 <template>

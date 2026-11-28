@@ -75,10 +75,14 @@
   const rgbShiftUniform = useUniformProp(() => rgbShift)
   const vignetteIntensityUniform = useUniformProp(() => vignetteIntensity)
 
-  // Load texture
+  // Load texture. Each src change bumps the request id, so a slow earlier load that
+  // finishes late is dropped instead of replacing the newer image.
+  let request = 0
   watch(
     () => src,
+    // fallow-ignore-next-line complexity -- WebGPU texture load, needs a real GPU to test
     async (url) => {
+      const id = ++request
       if (!url) return
 
       isLoading.value = true
@@ -86,16 +90,23 @@
 
       try {
         const loader = new TextureLoader()
-        loadedTexture.value = await loader.loadAsync(url)
+        const tex = await loader.loadAsync(url)
+        if (id !== request) {
+          tex.dispose()
+          return
+        }
+        loadedTexture.value = tex
       } catch (e) {
-        error.value = e as Error
-        void e
+        if (id === request) error.value = e as Error
       } finally {
-        isLoading.value = false
+        if (id === request) isLoading.value = false
       }
     },
     { immediate: true }
   )
+  useDisposeOnChange(loadedTexture)
+  // A load still in flight at unmount is dropped (and disposed) like a superseded one
+  onUnmounted(() => request++)
 
   const material = computed(() => {
     if (!loadedTexture.value) return null
@@ -166,6 +177,8 @@
     error,
     loadedTexture,
   })
+
+  useDisposeOnChange(material)
 </script>
 
 <template>

@@ -27,14 +27,22 @@
     () => sizes,
     () => format
   )
+
+  // Optional props go through one object that drops undefined: NuxtPicture's props are
+  // exact-optional, so `:width="undefined"` does not type-check.
+  const optional = computed(() =>
+    Object.fromEntries(
+      Object.entries({ width, height, provider, preset, densities }).filter(
+        ([, v]) => v !== undefined
+      )
+    )
+  )
 </script>
 
 <template>
   <NuxtPicture
     :src
     :alt
-    :width
-    :height
     :sizes="sizesString"
     :format="computedFormat"
     :quality
@@ -42,11 +50,8 @@
     :loading
     :fetchpriority
     :decoding
-    :provider="provider as any"
-    :preset
-    :densities
     :class="wrapperClass"
     :img-attrs="{ class: imgClass }"
-    v-bind="$attrs"
+    v-bind="{ ...optional, ...$attrs }"
   />
 </template>

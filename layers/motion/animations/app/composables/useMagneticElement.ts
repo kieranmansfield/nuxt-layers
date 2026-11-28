@@ -1,13 +1,15 @@
+import type { MaybeRefOrGetter } from 'vue'
+
 import { resolvePointerSpring, usePointerMotionFrame } from '../utils/pointerMotion'
 
 export function useMagneticElement(
   elementRef: Ref<HTMLElement | null>,
-  opts: {
+  options: MaybeRefOrGetter<{
     strength?: number
     radius?: number
     damping?: number
     stiffness?: number
-  } = {}
+  }> = {}
 ) {
   const { elementX, elementY, elementWidth, elementHeight } = useMouseInElement(elementRef)
 
@@ -16,6 +18,8 @@ export function useMagneticElement(
   const isActive = ref(false)
 
   function tick() {
+    // Read every frame so prop changes after setup take effect
+    const opts = toValue(options)
     const strength = opts.strength ?? 0.3
     const radius = opts.radius ?? 100
     const damping = (opts.damping ?? 30) / 1000

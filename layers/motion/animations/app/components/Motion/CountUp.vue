@@ -22,14 +22,16 @@
   }>()
 
   const el = useTemplateRef<HTMLElement>('el')
-  const { displayValue, isComplete } = useCountUp(el, {
+  const { displayValue, isComplete, restart } = useCountUp(el, () => ({
     to,
     from,
     duration,
     ease,
     once,
     ...(format === undefined ? {} : { format }),
-  })
+  }))
+
+  defineExpose({ restart })
 </script>
 
 <template>

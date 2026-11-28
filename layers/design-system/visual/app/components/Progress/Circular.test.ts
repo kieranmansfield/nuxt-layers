@@ -26,4 +26,21 @@ describe('ProgressCircular', () => {
     expect(wrapper.find('span').attributes('aria-hidden')).toBe('true')
     expect(wrapper.attributes('aria-label')).toBe('Progress')
   })
+
+  it.each([
+    [1.2, '100'],
+    [-0.5, '0'],
+  ])('clamps progress %s to the 0-1 range', (progress, now) => {
+    const wrapper = mount(Circular, { props: { progress } })
+
+    expect(wrapper.attributes('aria-valuenow')).toBe(now)
+    expect(wrapper.find('span').text()).toBe(`${now}%`)
+    const dash = wrapper
+      .findAll('circle')[1]!
+      .attributes('stroke-dasharray')!
+      .split(' ')
+      .map(Number)
+    expect(dash[0]).toBeGreaterThanOrEqual(0)
+    expect(dash[0]).toBeLessThanOrEqual(dash[1]!)
+  })
 })

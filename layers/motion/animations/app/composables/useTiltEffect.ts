@@ -1,13 +1,15 @@
+import type { MaybeRefOrGetter } from 'vue'
+
 import { resolvePointerSpring, usePointerMotionFrame } from '../utils/pointerMotion'
 
 export function useTiltEffect(
   elementRef: Ref<HTMLElement | null>,
-  opts: {
+  options: MaybeRefOrGetter<{
     maxTilt?: number
     perspective?: number
     damping?: number
     stiffness?: number
-  } = {}
+  }> = {}
 ) {
   const { elementX, elementY, elementWidth, elementHeight, isOutside } =
     useMouseInElement(elementRef)
@@ -16,6 +18,8 @@ export function useTiltEffect(
   const currentRotateY = ref(0)
 
   function tick() {
+    // Read every frame so prop changes after setup take effect
+    const opts = toValue(options)
     const maxTilt = opts.maxTilt ?? 15
     const perspective = opts.perspective ?? 800
     const damping = (opts.damping ?? 40) / 1000

@@ -14,52 +14,73 @@ type UseCountUpOptions = {
 
 export function useCountUp(
   elementRef: MaybeRefOrGetter<HTMLElement | null>,
-  opts: UseCountUpOptions
+  options: MaybeRefOrGetter<UseCountUpOptions>
 ) {
   const { gsap, ScrollTrigger } = useGsap()
   const reduced = useReducedMotion()
+  const opts = computed(() => toValue(options))
+  const format = (n: number) => (opts.value.format ?? ((v: number) => v.toLocaleString()))(n)
 
-  const displayValue = ref(String(opts.from ?? 0))
+  const displayValue = ref(format(opts.value.from ?? 0))
   const isComplete = ref(false)
-
-  const format = opts.format ?? ((n: number) => n.toLocaleString())
-  const counter = { value: opts.from ?? 0 }
+  const counter = { value: opts.value.from ?? 0 }
+  let started = false
 
   let scrollTriggerInstance: GSAPScrollTrigger | null = null
   let tween: gsap.core.Tween | null = null
 
-  function startCount() {
+  /** Tween the counter from its current value to the current `to`. */
+  function tweenTo(to: number) {
+    tween?.kill()
+    const from = counter.value
     if (reduced.value) {
-      displayValue.value = format(opts.to)
+      counter.value = to
+      displayValue.value = format(to)
       isComplete.value = true
       return
     }
+    isComplete.value = false
     tween = gsap.to(counter, {
-      value: opts.to,
-      duration: opts.duration ?? 2,
-      ease: opts.ease ?? 'power2.out',
+      value: to,
+      duration: opts.value.duration ?? 2,
+      ease: opts.value.ease ?? 'power2.out',
       onUpdate: () => {
-        displayValue.value = format(roundCountUp(counter.value, opts.from ?? 0, opts.to))
+        displayValue.value = format(roundCountUp(counter.value, from, to))
       },
       onComplete: () => {
         isComplete.value = true
-        displayValue.value = format(opts.to)
+        displayValue.value = format(to)
       },
     })
   }
 
+  /** Count again from `from`. Also what each scroll entry does. */
+  function restart() {
+    started = true
+    tween?.kill()
+    counter.value = opts.value.from ?? 0
+    displayValue.value = format(counter.value)
+    tweenTo(opts.value.to)
+  }
+
+  // A new target after the count started tweens on from where the counter is now.
+  watch(
+    () => opts.value.to,
+    (to) => {
+      if (started) tweenTo(to)
+    }
+  )
+
   onMounted(async () => {
     await nextTick()
-    displayValue.value = format(opts.from ?? 0)
-
     const el = toValue(elementRef)
     if (!el) return
 
     scrollTriggerInstance = ScrollTrigger.create({
       trigger: el,
       start: 'top 80%',
-      once: opts.once ?? true,
-      onEnter: startCount,
+      once: opts.value.once ?? true,
+      onEnter: restart,
     })
   })
 
@@ -68,5 +89,5 @@ export function useCountUp(
     scrollTriggerInstance?.kill()
   })
 
-  return { displayValue, isComplete }
+  return { displayValue, isComplete, restart }
 }

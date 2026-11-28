@@ -1,5 +1,6 @@
 <script setup lang="ts">
-  import { float, vec4 } from 'three/tsl'
+  import { float, vec4, uv as screenUv } from 'three/tsl'
+  // Screen-space overlay: reads raw uv(), not pipeline.uvNode, so UV stages don't move it
 
   const {
     scale = 1.5,
@@ -16,10 +17,8 @@
   const scaleNode = useUniformProp(() => scale)
   const softnessNode = useUniformProp(() => softness)
 
-  const pipeline = useShaderPipelineContext()
-
   useShaderStage((prev) => {
-    const uvCurrent = pipeline.uvNode.value
+    const uvCurrent = screenUv()
     const dist = uvCurrent.sub(0.5).mul(scaleNode).length()
     const mask = float(1).sub(dist).sub(softnessNode).max(0).div(float(1).sub(softnessNode))
     return vec4(prev.xyz, prev.w.mul(mask))

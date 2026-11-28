@@ -10,6 +10,15 @@ if (process.env.NODE_ENV !== 'production') {
   } catch {}
 }
 
+// @nuxt/image backs NuxtImg/NuxtPicture in visual (MediaPicture) and layout (Section presets).
+// Without the module those resolve to Nuxt's stub, which throws a fatal 500. Load it whenever
+// the app has it installed (it is a peer of the package).
+const imageModules: string[] = []
+try {
+  createRequire(import.meta.url).resolve('@nuxt/image')
+  imageModules.push('@nuxt/image')
+} catch {}
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   $meta: {
@@ -29,7 +38,7 @@ export default defineNuxtConfig({
   modules: [
     ...lintModules,
     '@nuxt/ui',
-    // '@nuxt/image'
+    ...imageModules,
     '@vueuse/nuxt',
     '@nuxtjs/device',
     // PWA module — disabled pending a decision on the PWA approach; useCache/usePWAInfo

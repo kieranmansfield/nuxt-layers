@@ -408,7 +408,6 @@
     { name: 'animatedGrain', description: 'Time-based animated grain' },
     { name: 'coloredGrain', description: 'RGB colored grain' },
     { name: 'bayer2x2 / bayer4x4', description: 'Bayer dithering matrices' },
-    { name: 'bayer8x8', description: '8x8 Bayer for high-quality dithering', isNew: true },
     { name: 'dither8x8Color', description: 'Apply 8x8 dithering to color', isNew: true },
     { name: 'ditherColor', description: 'Apply dithering to color' },
     { name: 'scanlines', description: 'CRT scanlines' },

@@ -12,7 +12,7 @@
   }>()
 
   const el = useTemplateRef<HTMLElement>('el')
-  const { isActive } = useMagneticElement(el, { strength, radius, damping, stiffness })
+  const { isActive } = useMagneticElement(el, () => ({ strength, radius, damping, stiffness }))
 </script>
 
 <template>

@@ -53,35 +53,44 @@
   const reduced = useReducedMotion()
   const { velocity: scrollVelocity, direction: scrollDirection } = useSmoothScroll()
 
-  const containerRef = useTemplateRef<HTMLElement>('containerRef')
   const contentRef = useTemplateRef<HTMLElement>('contentRef')
+  const copyRef = useTemplateRef<HTMLElement>('copyRef')
 
   const tweenRef = ref<gsap.core.Tween | null>(null)
 
   const isPaused = ref(false)
   const currentTimeScale = ref(1)
 
-  onMounted(() => {
-    if (!containerRef.value || !contentRef.value) return
-
+  // One period is one copy plus its trailing gap (each copy pads itself by `gap`), so the
+  // wrap point lands exactly on the second copy. x always stays in [-period, 0).
+  // fallow-ignore-next-line complexity -- GSAP + layout measurement, checked in the playground
+  function build() {
     const content = contentRef.value
-    const contentWidth = content.offsetWidth
+    const period = copyRef.value?.offsetWidth ?? 0
+    if (!content || period === 0) return
 
-    // Set up the infinite scroll animation
-    tweenRef.value = gsap.to(content, {
-      x: direction === 'left' ? -contentWidth / 2 : contentWidth / 2,
-      duration: contentWidth / speed,
+    const prev = tweenRef.value
+    const timeScale = prev?.timeScale() ?? 1
+    prev?.kill()
+
+    const wrap = gsap.utils.wrap(-period, 0)
+    gsap.set(content, { x: direction === 'left' ? 0 : -period })
+    const tween = gsap.to(content, {
+      x: direction === 'left' ? `-=${period}` : `+=${period}`,
+      duration: period / speed,
       ease: 'none',
       repeat: -1,
-      modifiers: {
-        x: gsap.utils.unitize((x) => {
-          const mod = contentWidth / 2
-          return direction === 'left' ? Number(x) % mod : Math.abs(Number(x) % mod)
-        }),
-      },
+      modifiers: { x: gsap.utils.unitize((x) => wrap(Number(x))) },
       paused: reduced.value,
     })
-  })
+    // Start deep inside the repeats so a negative timeScale (velocityDirection) can play backwards
+    tween.totalTime(tween.duration() * 1000)
+    tween.timeScale(timeScale)
+    tweenRef.value = tween
+  }
+
+  onMounted(build)
+  useResizeObserver(copyRef, build)
 
   // Reduced motion holds the marquee still (and resumes it if the preference is turned off)
   watch(reduced, (r) => tweenRef.value?.paused(r))
@@ -144,20 +153,19 @@
 
 <template>
   <div
-    ref="containerRef"
     class="motion-marquee width-full overflow-hidden"
     :class="{ 'is-paused': isPaused }"
     @mouseenter="handleMouseEnter"
     @mouseleave="handleMouseLeave"
   >
-    <div
-      ref="contentRef"
-      class="motion-marquee__content flex w-max will-change-transform"
-      :style="{ gap }"
-    >
-      <slot />
+    <div ref="contentRef" class="motion-marquee__content flex w-max will-change-transform">
+      <div ref="copyRef" class="flex shrink-0" :style="{ gap, paddingRight: gap }">
+        <slot />
+      </div>
       <!-- Duplicate for seamless loop -->
-      <slot />
+      <div class="flex shrink-0" :style="{ gap, paddingRight: gap }" aria-hidden="true">
+        <slot />
+      </div>
     </div>
   </div>
 </template>

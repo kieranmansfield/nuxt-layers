@@ -12,7 +12,7 @@
   }>()
 
   const el = useTemplateRef<HTMLElement>('el')
-  useTiltEffect(el, { maxTilt, perspective, damping, stiffness })
+  useTiltEffect(el, () => ({ maxTilt, perspective, damping, stiffness }))
 </script>
 
 <template>

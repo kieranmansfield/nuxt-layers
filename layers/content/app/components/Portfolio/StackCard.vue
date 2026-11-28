@@ -35,8 +35,8 @@
 
   const magnet = useTemplateRef<HTMLElement>('magnet')
   const tilt = useTemplateRef<HTMLElement>('tilt')
-  const { isActive } = useMagneticElement(magnet, { strength, radius })
-  const { rotateX, rotateY } = useTiltEffect(tilt, { maxTilt })
+  const { isActive } = useMagneticElement(magnet, () => ({ strength, radius }))
+  const { rotateX, rotateY } = useTiltEffect(tilt, () => ({ maxTilt }))
 
   const linkProps = computed(() =>
     url ? { to: url, ...(/^https?:/.test(url) && { target: '_blank' }) } : {}

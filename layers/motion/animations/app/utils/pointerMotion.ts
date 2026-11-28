@@ -8,8 +8,9 @@ export function resolvePointerSpring(
 ) {
   const damping = options.damping ?? 0
   const stiffness = options.stiffness ?? 0
-  const next = current + (target - current) * stiffness
-  return next * (1 - damping)
+  // Damping slows the approach; it must not scale the position, or the value settles short of
+  // the target. ponytail: an eased lerp, not a real spring (no overshoot) — NX-pointer replaces it.
+  return current + (target - current) * stiffness * (1 - damping)
 }
 
 export function usePointerMotionFrame(update: () => void, cleanup?: () => void) {

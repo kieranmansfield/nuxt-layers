@@ -1,5 +1,6 @@
 <script setup lang="ts">
-  import { time, vec4 } from 'three/tsl'
+  import { time, vec4, uv as screenUv } from 'three/tsl'
+  // Screen-space overlay: reads raw uv(), not pipeline.uvNode, so UV stages don't move it
 
   import { scanlines } from '../../shaders/common/grain'
 
@@ -22,10 +23,8 @@
   const intensityNode = useUniformProp(() => intensity)
   const scrollSpeedNode = useUniformProp(() => scrollSpeed)
 
-  const pipeline = useShaderPipelineContext()
-
   useShaderStage((prev) => {
-    const uvCurrent = pipeline.uvNode.value
+    const uvCurrent = screenUv()
     const offset = time.mul(scrollSpeedNode)
     const factor = scanlines(uvCurrent, densityNode, intensityNode, offset)
     return vec4(prev.xyz.mul(factor), prev.w)
