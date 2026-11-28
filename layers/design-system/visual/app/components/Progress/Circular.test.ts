@@ -35,12 +35,13 @@ describe('ProgressCircular', () => {
 
     expect(wrapper.attributes('aria-valuenow')).toBe(now)
     expect(wrapper.find('span').text()).toBe(`${now}%`)
-    const dash = wrapper
-      .findAll('circle')[1]!
-      .attributes('stroke-dasharray')!
+    const [arc = 0, total = 0] = (
+      wrapper.findAll('circle').at(1)?.attributes('stroke-dasharray') ?? ''
+    )
       .split(' ')
       .map(Number)
-    expect(dash[0]).toBeGreaterThanOrEqual(0)
-    expect(dash[0]).toBeLessThanOrEqual(dash[1]!)
+    expect(total).toBeGreaterThan(0)
+    expect(arc).toBeGreaterThanOrEqual(0)
+    expect(arc).toBeLessThanOrEqual(total)
   })
 })

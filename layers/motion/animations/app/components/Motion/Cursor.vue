@@ -45,7 +45,10 @@
   const secondary = useCursorFollower({ smoothing: ring })
 
   // Touch and pen-only devices have no hover pointer: render nothing, keep the native cursor
-  const finePointer = useMediaQuery('(pointer: fine)')
+  // SSR has no media query; gate on mount so the first client render matches the server
+  const mounted = useMounted()
+  const fine = useMediaQuery('(pointer: fine)')
+  const finePointer = computed(() => mounted.value && fine.value)
 
   watchEffect(() => {
     if (import.meta.server) return
