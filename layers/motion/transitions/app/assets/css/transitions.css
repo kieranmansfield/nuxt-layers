@@ -187,6 +187,7 @@
  * script has set data-motion-js, so content never stays hidden without JavaScript, and
  * the failsafe reveals it if the app fails to hydrate.
  */
+/* fallow-ignore-next-line css-selector-complexity */
 :root[data-motion-js] .motion-transition[data-state='from'],
 :root[data-motion-js] .motion-staggered:not([data-ready]) > * {
   opacity: var(--motion-from-opacity);
@@ -205,6 +206,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* fallow-ignore-next-line css-selector-complexity */
   :root[data-motion-js] .motion-transition[data-state='from'],
   :root[data-motion-js] .motion-staggered:not([data-ready]) > * {
     opacity: 1;

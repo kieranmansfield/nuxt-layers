@@ -60,9 +60,9 @@
         title="MotionTransition"
         description="Pick a variant, then replay to see the enter animation"
       >
-        <div class="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[280px_1fr]">
+        <div class="mx-auto grid max-w-5xl gap-8 lg:flex">
           <!-- Controls -->
-          <div class="space-y-4">
+          <div class="space-y-4 lg:w-70 lg:shrink-0">
             <button
               v-for="variant in variants"
               :key="variant.name"
@@ -102,7 +102,9 @@
           </div>
 
           <!-- Preview -->
-          <div class="bg-default flex min-h-90 items-center justify-center rounded-3xl p-12">
+          <div
+            class="bg-default flex min-h-90 items-center justify-center rounded-3xl p-12 lg:flex-1"
+          >
             <MotionTransition :key="replayKey" :preset="activeVariant" :duration>
               <div
                 class="from-primary shadow-primary/30 flex h-64 w-64 items-center justify-center rounded-3xl bg-linear-to-br to-purple-600 shadow-2xl"

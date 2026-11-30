@@ -91,47 +91,44 @@
 
   // Watch preset (or variant) changes for crossfade. Multi-source: Vue only fires when one
   // of them actually changed.
-  watch(
-    [() => preset, () => variant],
-    async ([newPreset, newVariant]) => {
-      if (!newPreset) return
+  watch([() => preset, () => variant], async ([newPreset, newVariant]) => {
+    if (!newPreset) return
 
-      if (!currentPreset.value) {
-        // First preset — no transition (setter call sidesteps the null-narrowing
-        // TS applies to `currentPreset.value` inside this branch)
-        setCurrentPreset(newPreset, newVariant)
-        return
-      }
-
-      // Start crossfade
-      isTransitioning.value = true
-      nextPreset.value = newPreset
-      nextVariant.value = newVariant
-      transitionProgress.value = 0
-      emit('transitionStart')
-
-      const handle = tweenUniform(
-        transitionProgress,
-        0,
-        1,
-        transitionDuration,
-        (t) => t * t * (3 - 2 * t) // smoothstep
-      )
-
-      await handle.promise
-
-      // Swap: next becomes current
+    if (!currentPreset.value) {
+      // First preset — no transition (setter call sidesteps the null-narrowing
+      // TS applies to `currentPreset.value` inside this branch)
       setCurrentPreset(newPreset, newVariant)
-      currentNode = nextNode
-      nextPreset.value = null
-      nextVariant.value = undefined
-      nextNode = null
-      isTransitioning.value = false
-      transitionProgress.value = 0
-      updateMaterialNode()
-      emit('transitionEnd')
+      return
     }
-  )
+
+    // Start crossfade
+    isTransitioning.value = true
+    nextPreset.value = newPreset
+    nextVariant.value = newVariant
+    transitionProgress.value = 0
+    emit('transitionStart')
+
+    const handle = tweenUniform(
+      transitionProgress,
+      0,
+      1,
+      transitionDuration,
+      (t) => t * t * (3 - 2 * t) // smoothstep
+    )
+
+    await handle.promise
+
+    // Swap: next becomes current
+    setCurrentPreset(newPreset, newVariant)
+    currentNode = nextNode
+    nextPreset.value = null
+    nextVariant.value = undefined
+    nextNode = null
+    isTransitioning.value = false
+    transitionProgress.value = 0
+    updateMaterialNode()
+    emit('transitionEnd')
+  })
 
   onUnmounted(() => {
     material.dispose()
