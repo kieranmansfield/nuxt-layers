@@ -76,8 +76,8 @@ export default defineNuxtConfig({
         lang: 'en',
       },
       meta: [
-        // <meta name="viewport" content="width=device-width, initial-scale=1">
-        // { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        // No viewport entry: Nuxt injects `width=device-width, initial-scale=1` by default,
+        // so declaring it here rendered a duplicate tag.
         // Opt page into browser's text-scale preference respecting default font size
         { name: 'text-scale', content: 'scale' },
       ],
