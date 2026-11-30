@@ -1053,11 +1053,11 @@ const zHeader  = useZIndex('header')  // → 100</code></pre>
             <template #header>
               <div class="flex items-center gap-2">
                 <UIcon name="i-lucide-layers-2" class="text-primary" />
-                <h3 class="text-xl font-semibold">ZStack + Spacer</h3>
+                <h3 class="text-xl font-semibold">ZStack + Spacer + AutoGrid</h3>
               </div>
               <p class="text-muted mt-1 text-sm">
                 ZStack layers children via CSS (no JS positioning); Spacer fills remaining space in
-                a flex axis.
+                a flex axis; AutoGrid fits as many min-width columns as the container allows.
               </p>
             </template>
 
@@ -1074,6 +1074,16 @@ const zHeader  = useZIndex('header')  // → 100</code></pre>
                 <Spacer />
                 <UBadge variant="soft">right</UBadge>
               </HStack>
+
+              <AutoGrid min="10rem" gap="sm">
+                <UBadge variant="soft" size="lg">one</UBadge>
+                <UBadge variant="soft" size="lg">two</UBadge>
+                <UBadge variant="soft" size="lg">three</UBadge>
+                <UBadge variant="soft" size="lg">four</UBadge>
+                <UBadge variant="soft" size="lg">five</UBadge>
+                <UBadge variant="soft" size="lg">six</UBadge>
+                <UBadge variant="soft" size="lg">seven</UBadge>
+              </AutoGrid>
             </VStack>
           </UCard>
         </section>

@@ -48,6 +48,7 @@ left out.
 | `layers/content/app/components/Portfolio/Typography.vue`                    | organism  |
 | `layers/content/app/components/content/Figure.vue`                          | molecule  |
 | `layers/core/app/components/AppContainer.vue`                               | atom      |
+| `layers/core/app/components/AutoGrid.vue`                                   | atom      |
 | `layers/core/app/components/DiagnosticsPage.vue`                            | organism  |
 | `layers/core/app/components/Element.vue`                                    | atom      |
 | `layers/core/app/components/ElementTw.vue`                                  | atom      |
