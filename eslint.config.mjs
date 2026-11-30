@@ -487,7 +487,7 @@ export default defineConfigWithVueTs(
       'layers/core/app/components/ElementTw.vue',
       'layers/motion/animations/app/components/Motion/Staggered.vue',
       'layers/delivery/scripts/app/components/BaselineStatus.vue',
-      'layers/design-system/typography/app/components/Typography/Headline.vue',
+      'layers/design-system/typography/app/components/Typography/index.vue',
     ],
     rules: {
       '@typescript-eslint/no-restricted-imports': 'off',

@@ -6,13 +6,14 @@
    * Plays one entrance preset on its content, on mount or when it scrolls into view.
    * The from/to states live in transitions.css (shared with MotionStaggered); this only
    * flips `data-state` and sets the timing. Server-rendered content is visible at rest,
-   * and reduced motion shows it without moving.
+   * and reduced motion shows it without moving. Timing left unset falls back to the site
+   * defaults in app.config `transitionsLayer.presets`.
    */
   const {
     preset = 'fade',
-    duration = 300,
-    delay = 0,
-    ease = 'out',
+    duration = undefined,
+    delay = undefined,
+    ease = undefined,
     trigger = 'mount',
     as = 'div',
   } = defineProps<{
@@ -33,9 +34,9 @@
   const reduced = useReducedMotion()
 
   const style = computed(() => ({
-    transitionDuration: `${resolveDurationMs(duration)}ms`,
-    transitionDelay: `${delay}ms`,
-    transitionTimingFunction: resolveEaseCss(ease),
+    ...(duration !== undefined && { transitionDuration: `${resolveDurationMs(duration)}ms` }),
+    ...(delay !== undefined && { transitionDelay: `${delay}ms` }),
+    ...(ease !== undefined && { transitionTimingFunction: resolveEaseCss(ease) }),
   }))
 
   // Two frames, so the browser paints the "from" state before the transition starts

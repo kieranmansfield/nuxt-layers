@@ -86,6 +86,12 @@ export default defineNuxtConfig({
         // <noscript>JavaScript is required</noscript>
         { textContent: 'JavaScript is required' },
       ],
+
+      // Motion components hide their "from" state only under this flag, so content stays
+      // visible when JavaScript doesn't run. Inline and in <head>, so it's set before paint.
+      // In core because more than one motion layer reads it (transitions, scroll), and scroll
+      // doesn't extend transitions.
+      script: [{ key: 'motion-js', innerHTML: "document.documentElement.dataset.motionJs = ''" }],
     },
   },
 

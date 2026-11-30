@@ -58,6 +58,11 @@ scrollToTop({ duration: 2000 })`,
   <div>Moves slower with rotation</div>
 </MotionParallax>
 
+// Or a named preset: subtle, depth, counter, drift, image, turn
+<MotionParallax preset="image">
+  <img src="/hero.jpg" alt="" />
+</MotionParallax>
+
 // Or manual GSAP setup
 const { gsap, ScrollTrigger } = useGsap()
 gsap.to('.element', {

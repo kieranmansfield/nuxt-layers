@@ -144,6 +144,7 @@ export default defineConfig({
             '#layers/core/types': fileURLToPath(
               new URL('./layers/core/app/types', import.meta.url)
             ),
+            '#layers/core': fileURLToPath(new URL('./layers/core', import.meta.url)),
             '#layers/canvas/types': fileURLToPath(
               new URL('./layers/render/canvas/app/types', import.meta.url)
             ),

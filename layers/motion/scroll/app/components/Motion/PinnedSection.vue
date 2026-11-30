@@ -91,8 +91,11 @@
 <style scoped>
   /* Match gsap.set()'s initial state (opacity:0, y:60, scale:0.9) so the SSR/first-paint
      frame is already hidden — GSAP then animates from this state instead of visibly
-     snapping into it post-mount, which reads as a layout shift. */
-  .motion-pinned-content > :deep(*) {
+     snapping into it post-mount, which reads as a layout shift. Only under core's
+     data-motion-js flag, so the children stay visible when JavaScript doesn't run.
+     `> :deep(*)`, not `:slotted(*)`: :slotted also matches slotted descendants, and only
+     the direct children are animated. */
+  :root[data-motion-js] .motion-pinned-content > :deep(*) {
     transform: translateY(60px) scale(0.9);
     opacity: 0;
   }

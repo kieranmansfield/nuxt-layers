@@ -147,7 +147,7 @@ export const TYPOGRAPHY_VARIANTS: Record<TypographyVariant, TypographyVariantDef
     leading: 'leading-none',
     tracking: 'tracking-tight',
   },
-  lead: { as: 'p', step: 1, leading: 'leading-relaxed' },
+  lead: { as: 'p', step: 2, leading: 'leading-relaxed' },
   quote: { as: 'blockquote', slant: 'italic', leading: 'leading-normal' },
   code: { as: 'pre', font: 'mono', leading: 'leading-normal', color: 'default' },
   eyebrow: {

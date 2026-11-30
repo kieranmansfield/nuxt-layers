@@ -112,7 +112,7 @@ milliseconds or a token (`fast` 150 · `base` 700 · `slow` 1000, from core's `-
 
 ### 7. MotionTransition and MotionStaggered take a typed `preset`
 
-Both now share one preset set: `fade`, `rise`, `drop`, `slide-start`, `slide-end`, `scale`,
+Both now share one preset set: `fade`, `rise`, `drop`, `slide-start`, `slide-end`, `scale`, `clip-up`,
 `blur` (defined once in `transitions.css`).
 
 **Detect:** `grep -rnE "<MotionTransition|<MotionStaggered" app`
@@ -186,9 +186,9 @@ plus any `size:` inside `visualLayer.accentScenes[*].blobs` in your `app.config.
 
 - **Stacks moved to `core`.** `HStack`, `VStack`, `ZStack` and `Spacer` now ship with `core`, so
   every layer and app can use them without extending `layout`. Same component names.
-- **Motion content is visible without JavaScript.** `MotionTransition` and `MotionStaggered` used
-  to render `opacity: 0` in the server HTML. The hidden starting state now applies only under a
-  `data-motion-js` flag that the `transitions` layer sets with an inline `<head>` script, and a
+- **Motion content is visible without JavaScript.** `MotionTransition`, `MotionStaggered` and
+  `MotionPinnedSection` used to render `opacity: 0` in the server HTML. The hidden starting state
+  now applies only under a `data-motion-js` flag that `core` sets with an inline `<head>` script, and a
   2.5s failsafe reveals content if hydration never runs. A strict CSP without `'unsafe-inline'`
   for scripts needs a hash or nonce for that script, or motion will simply render without the
   entrance animation.
@@ -206,6 +206,14 @@ plus any `size:` inside `visualLayer.accentScenes[*].blobs` in your `app.config.
   `typographyLayer.variants` in app.config, so one key retunes a variant site-wide; any prop passed
   explicitly still wins. `TypographyHeadline`, `TypographyQuoteBlock` and `TypographyCodeBlock`
   are now aliases of the matching variant and keep working unchanged.
+- **Motion preset retune.** `transitionsLayer.presets` in app.config (`distance`, `scale`, `blur`,
+  `duration`, `ease`) retunes every preset site-wide; `MotionTransition` and `MotionStaggered` use
+  the default duration and ease unless you pass one.
+- **`MotionStaggered`** takes `stagger` as a pace (`tight` 50 · `base` 100 · `loose` 200) as well
+  as milliseconds, and `order="start|end|center|random"`.
+- **`MotionParallax preset`**: `subtle`, `depth`, `counter`, `drift`, `image` (a covering scale
+  inside a clipped box, for hero images) and `turn`. Retune in `scroll.parallaxPresets`; explicit
+  `speed`/`direction`/`rotate`/`scale` still win.
 - **Gradient border.** `<Gradient target="border">` paints a 2px gradient border; `border-4` or
   `[--gradient-border-fill:…]` (the colour under the content, default `--ui-bg`) adjust it.
 

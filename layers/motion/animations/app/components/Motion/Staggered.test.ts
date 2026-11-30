@@ -35,6 +35,21 @@ describe('MotionStaggered', () => {
     expect(wrapper.attributes('style')).toContain('--motion-duration: 150ms')
   })
 
+  it('leaves duration to the site default unless one is passed', () => {
+    const wrapper = mount(Staggered)
+    expect(wrapper.attributes('style') ?? '').not.toContain('--motion-duration')
+  })
+
+  it('takes a pace token and an order', () => {
+    const wrapper = mount(Staggered, {
+      props: { stagger: 'tight', order: 'end' },
+      slots: { default: '<p>a</p><p>b</p><p>c</p>' },
+    })
+    expect(
+      wrapper.findAll('p').map((p) => (p.element as HTMLElement).style.animationDelay)
+    ).toEqual(['100ms', '50ms', '0ms'])
+  })
+
   it('shows every child without animating under reduced motion', () => {
     reduced.value = true
     const wrapper = mount(Staggered, { slots: { default: '<p>a</p><p>b</p>' } })

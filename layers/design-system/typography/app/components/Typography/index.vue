@@ -1,4 +1,8 @@
 <script lang="ts" setup>
+  // Explicit import so Typography mounts under vitest's 'vue' project (no Nuxt auto-imports)
+  // — same exemption as ElementTw.vue (eslint.config.mjs).
+  import { computed } from 'vue'
+
   import { colorClass as toColorClass } from '../../composables/color'
   import {
     headingStepStyle,

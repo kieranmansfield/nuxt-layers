@@ -113,6 +113,9 @@
   }
 }
 
+/* stylelint-disable plugin/no-unsupported-browser-features -- the clip-path below is inset()
+   only; the partial-support flag is about path()/url() shapes */
+
 /*
  * Motion presets (MotionPreset in core/app/types/motion.ts). Each preset is only a "from"
  * state, held in custom properties, so MotionTransition (CSS transitions) and
@@ -121,7 +124,12 @@
  * with GSAP, which writes `transform`.
  */
 :root {
+  /* Retuned site-wide from app.config `transitionsLayer.presets` (plugins/motion-presets.ts) */
   --motion-distance: 1.25rem;
+  --motion-scale: 0.96;
+  --motion-blur: 8px;
+  --motion-duration-default: 300ms;
+  --motion-ease-default: var(--ease-out);
 }
 
 [data-motion-preset] {
@@ -129,6 +137,8 @@
   --motion-from-translate: 0 0;
   --motion-from-scale: 1;
   --motion-from-filter: none;
+  --motion-from-clip: none;
+  --motion-to-clip: none;
 }
 
 [data-motion-preset='rise'] {
@@ -156,11 +166,22 @@
 }
 
 [data-motion-preset='scale'] {
-  --motion-from-scale: 0.96;
+  --motion-from-scale: var(--motion-scale);
 }
 
 [data-motion-preset='blur'] {
-  --motion-from-filter: blur(8px);
+  --motion-from-filter: blur(var(--motion-blur));
+}
+
+/*
+ * Wipes up from the bottom edge. Rests at inset(0), not none: clip-path only interpolates
+ * between two shapes, so only this preset clips at rest (other presets keep none, so shadows
+ * and overflow aren't cut off).
+ */
+[data-motion-preset='clip-up'] {
+  --motion-from-opacity: 1;
+  --motion-from-clip: inset(100% 0 0 0);
+  --motion-to-clip: inset(0);
 }
 
 @keyframes motion-enter {
@@ -169,6 +190,11 @@
     filter: var(--motion-from-filter);
     translate: var(--motion-from-translate);
     scale: var(--motion-from-scale);
+    clip-path: var(--motion-from-clip);
+  }
+
+  to {
+    clip-path: var(--motion-to-clip);
   }
 }
 
@@ -179,6 +205,7 @@
     filter: none;
     translate: none;
     scale: none;
+    clip-path: none;
   }
 }
 
@@ -194,15 +221,21 @@
   filter: var(--motion-from-filter);
   translate: var(--motion-from-translate);
   scale: var(--motion-from-scale);
+  clip-path: var(--motion-from-clip);
   animation: motion-failsafe 0s 2.5s forwards;
 }
 
+/* Timing comes from the site defaults unless MotionTransition sets it inline */
 .motion-transition {
-  transition-property: opacity, filter, translate, scale;
+  clip-path: var(--motion-to-clip);
+  transition-property: opacity, filter, translate, scale, clip-path;
+  transition-duration: var(--motion-duration-default);
+  transition-timing-function: var(--motion-ease-default);
 }
 
 .motion-enter {
-  animation: motion-enter var(--motion-duration, 300ms) var(--motion-ease, ease-out) both;
+  animation: motion-enter var(--motion-duration, var(--motion-duration-default))
+    var(--motion-ease, var(--motion-ease-default)) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -213,6 +246,7 @@
     filter: none;
     translate: none;
     scale: none;
+    clip-path: none;
   }
 
   .motion-transition {

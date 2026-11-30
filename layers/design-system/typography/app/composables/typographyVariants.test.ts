@@ -25,8 +25,8 @@ describe('resolveTypography', () => {
   })
 
   it('applies app.config variant overrides over the shipped defaults', () => {
-    const r = resolveTypography({ variant: 'lead' }, { lead: { step: 2 } })
-    expect(r.step).toBe(2)
+    const r = resolveTypography({ variant: 'lead' }, { lead: { step: 3 } })
+    expect(r.step).toBe(3)
     expect(r.leading).toBe('leading-relaxed')
   })
 

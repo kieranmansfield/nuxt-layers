@@ -10,13 +10,7 @@ export default defineNuxtConfig({
 
   css: ['#layers/transitions/app/assets/css/transitions.css'],
 
-  // Motion presets hide their "from" state only under this flag (transitions.css), so content
-  // stays visible when JavaScript doesn't run. Inline and in <head>, so it's set before paint.
-  app: {
-    head: {
-      script: [{ key: 'motion-js', innerHTML: "document.documentElement.dataset.motionJs = ''" }],
-    },
-  },
+  // The data-motion-js flag transitions.css relies on is set by core's head script.
 
   compatibilityDate: '2026-10-27',
 

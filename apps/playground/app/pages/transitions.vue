@@ -14,6 +14,7 @@
     { name: 'slide-end', label: 'Slide end', description: 'Enters from the end side' },
     { name: 'scale', label: 'Scale', description: 'Grows slightly into place' },
     { name: 'blur', label: 'Blur', description: 'Comes into focus' },
+    { name: 'clip-up', label: 'Clip up', description: 'Wipes up from the bottom edge' },
   ]
 
   const activeVariant = ref<MotionPreset>('fade')
