@@ -1,0 +1,17 @@
+diff --git a/dist/index.mjs b/dist/index.mjs
+index 1e34f73d0bb56da9492921d805ae20b630a99107..b83bddf95661f30d7ba35534321645b12d60f851 100644
+--- a/dist/index.mjs
++++ b/dist/index.mjs
+@@ -115,12 +115,6 @@ function deprecateWithNuxt(code, params, options) {
+ 
+ const NUXT_DEVTOOLS_GROUP_ID = "nuxt";
+ function addCustomTab(tab, nuxt = useNuxt()) {
+-  deprecate(nuxt, "NDT_DEP_0005", {
+-    api: "addCustomTab",
+-    replacement: "onDevtoolsReady((ctx) => ctx.docks.register(...))"
+-  }, {
+-    key: typeof tab === "function" ? void 0 : tab.name
+-  });
+   nuxt.hook("devtools:customTabs", async (tabs) => {
+     if (typeof tab === "function")
+       tab = await tab();
