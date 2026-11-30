@@ -18,4 +18,9 @@ export default defineNuxtConfig({
     '#layers/shader': import.meta.dirname,
     '#layers/shader/types': `${import.meta.dirname}/app/types`,
   },
+
+  vite: {
+    // Only reached from client-only Effect/* chunks; see the canvas layer's optimizeDeps note
+    optimizeDeps: { include: ['@tresjs/post-processing/webgpu'] },
+  },
 })

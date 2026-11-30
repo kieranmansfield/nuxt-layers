@@ -168,7 +168,10 @@ export default defineNuxtConfig({
   vite: {
     plugins: [threeWebGPUSSRStub()],
     optimizeDeps: {
-      include: ['three', 'three/webgpu', 'three/tsl'],
+      // The /webgpu entries are only reached from client-only lazy chunks, which the dep scanner
+      // misses. Discovered at runtime, they trigger a re-bundle that leaves the open tab with two
+      // Vue copies ("Cannot read properties of null (reading 'ce')" in renderSlot).
+      include: ['three', 'three/webgpu', 'three/tsl', '@tresjs/core/webgpu'],
     },
     build: {
       target: 'esnext',

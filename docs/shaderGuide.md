@@ -2069,3 +2069,37 @@ Every block follows this exact pattern:
   - Generators ignore `prev` and return a new colour node
   - UV Transformers return a new UV node (the whole pipeline is UV-shaped at that point)
   - Colour Ops and Overlays receive and return a `vec4` colour node
+
+## Post-processing (WebGPU)
+
+`Effect/*` components post-process the **whole scene**, unlike `Pipeline/*` blocks, which feed
+one material's colour graph. They wrap `@tresjs/post-processing/webgpu` and need a WebGPU canvas:
+
+```vue
+<ShaderCanvas webgpu :antialias="false">
+  <!-- scene -->
+  <EffectPostProcessing>
+    <EffectBloom :strength="1" :threshold="0.8" />
+    <EffectSMAA />
+    <EffectFilmGrain :intensity="0.08" />
+  </EffectPostProcessing>
+</ShaderCanvas>
+```
+
+**Stage order.** Every HDR effect (`EffectBloom`, `EffectChromaticAberration`,
+`EffectDepthOfField`) runs on linear colours first, then tone mapping and the output colour space,
+then every LDR effect (`EffectFXAA`, `EffectSMAA`, `EffectFilm`, `EffectFilmGrain`,
+`EffectScanlines`). Slot order only orders effects within a stage; putting an LDR effect before an
+HDR one logs a dev warning. Pass `:antialias="false"` to the canvas when using SMAA or FXAA.
+
+**Strength to 0, not `v-if`.** Mounting or unmounting an effect rebuilds the post-processing graph.
+To switch an effect off, set its strength-like prop to 0 (`strength`, `intensity`, `bokehScale`) —
+that only writes a uniform. To bypass every effect at once, use `<EffectPostProcessing
+:enabled="false">`. `EffectSMAA` and `EffectFXAA` have no strength prop.
+
+**Custom effects.** `defineEffect({ name, stage, props, create })` from
+`@tresjs/post-processing/webgpu` returns a component; each numeric/vector/colour prop becomes a
+uniform of the same name (string props are treated as colours, so structural switches such as a
+blend mode need a separate effect). See `Effect/FilmGrain.client.vue` and
+`Effect/Scanlines.client.vue`. Never import from the `@tresjs/post-processing` root in this layer —
+that is the WebGL composer and cannot wrap TSL scenes.
