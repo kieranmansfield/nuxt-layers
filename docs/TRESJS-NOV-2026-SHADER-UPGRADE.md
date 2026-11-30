@@ -6,8 +6,15 @@ before you start the next. Commit after each phase.
 Source: https://tresjs.org/blog/whats-new-november-2026 (published 2026-11-26). Docs:
 
 - TSL composables: https://docs.tresjs.org/api/advanced/tsl-composables
+- WebGPU in core: https://docs.tresjs.org/api/advanced/web-gpu
+- Primitives: https://docs.tresjs.org/api/advanced/primitives
 - WebGPU post-processing: https://post-processing.tresjs.org/api/webgpu
 - Release notes: https://github.com/Tresjs/tres/releases
+
+**Docs conflict:** the core WebGPU page still says `@tresjs/post-processing` is WebGL-only, and
+that `@tresjs/nuxt` won't auto-import it in WebGPU mode. That predates the `/webgpu` entry
+(3.12+) described in the blog post. Trust the post-processing docs, and always import the effects
+explicitly from `@tresjs/post-processing/webgpu`. Don't rely on auto-imports for them.
 
 Read the repository's `CLAUDE.md` and `.claude/rules/` (`vue-components.md`, `nuxt-layers.md`,
 `typescript.md`) before you change anything.
@@ -32,6 +39,17 @@ Move `layers/render/shader` (package `kmcom-layer-shader`) to the new WebGPU-nat
   `@tresjs/core`. It builds a `WebGPURenderer` from `three/webgpu` through a `renderer` factory
   when its `webgpu` prop is true. Shader layer materials are TSL node materials, so they need
   that WebGPU path.
+- **Renderer capabilities:** `layers/render/canvas/app/composables/useRendererCapabilities.ts`
+  reports `backend: 'webgpu'` whenever the renderer has no `capabilities` property. A
+  `WebGPURenderer` that has fallen back to WebGL2 is reported as WebGPU, which is wrong.
+- **Materials via primitives:** `Shader/Material`, `Shader/Pipeline` and every
+  `Material/*.client.vue` build a node material in script, attach it with
+  `<primitive :object="material" attach="material" />`, and call `material.dispose()`
+  themselves. That matches the primitives docs: `<primitive>` does not dispose by default.
+- **Standalone renderer:** `Shader/Background.client.vue` creates and disposes its own renderer
+  outside `TresCanvas`. Core's TSL composables won't work there.
+- **No GLSL:** the layer has no `ShaderMaterial`, `RawShaderMaterial` or `onBeforeCompile`, none
+  of which work under `WebGPURenderer`. Keep it that way.
 - **SSR stub:** `layers/render/canvas/nuxt.config.ts` has a Vite plugin
   (`threeWebGPUSSRStub`). In SSR it swaps `three.webgpu.js` and `three.tsl.js` for a stub
   module that exports a fixed list of names.
@@ -93,36 +111,58 @@ Use `@tresjs/post-processing/webgpu` (3.12–3.14):
 
 Steps:
 
-1. Read the WebGPU post-processing docs page first. Confirm the exact export names, and whether
-   `EffectComposer` needs `TresCanvas` from `@tresjs/core/webgpu` or works with the existing
-   `ShaderCanvas` renderer factory.
-   - If it needs the `/webgpu` `TresCanvas`, change `ShaderCanvas.vue` to use it when
-     `webgpu` is true. Keep its props, emits and the `dpr` range behaviour the same.
-   - Stop and report if this would change the WebGL path.
-2. Rewrite `Effect/PostProcessing.vue` as `Effect/PostProcessing.client.vue`.
+1. Read the WebGPU post-processing docs page first and confirm the exact export names.
+2. Move `ShaderCanvas.vue`'s WebGPU path to the WebGPU `TresCanvas`. Core's TSL composables only
+   work inside `TresCanvas` from `@tresjs/core/webgpu` (core 5.10+), and the WebGPU composer is
+   built on them, so this step is required.
+   - When `webgpu` is true, render `TresCanvas` from `@tresjs/core/webgpu`. When it's false,
+     keep the `@tresjs/core` `TresCanvas` exactly as it is. A `v-if`/`v-else` on two imported
+     components is fine. Keep the props, emits, `dpr` range, tone mapping and colour space the
+     same.
+   - The WebGPU `TresCanvas` already passes `antialias`, `alpha`, `depth`, `stencil`,
+     `powerPreference` and `logarithmicDepthBuffer` to `WebGPURenderer`. Delete the
+     hand-written `webgpuRendererFactory` unless it still sets something those don't cover. If
+     you keep a factory, import `TresRendererSetupContext` from `@tresjs/core/webgpu`.
+   - Node materials (`<TresMeshBasicNodeMaterial>` and others) work as tags under the WebGPU
+     entry without `extend()`.
+   - Forward the canvas's `error` event (a `TresRendererError`, raised when no renderer can
+     start) as a new `error` emit on `ShaderCanvas`. Add a small fallback slot or message so a
+     failed renderer doesn't leave a blank box.
+   - Don't set `tres: { renderer: 'webgpu' }` in any `nuxt.config.ts`. It's app-wide and would
+     move every `TresCanvas` in the repo, including WebGL ones, to WebGPU. Use explicit
+     imports instead.
+   - The docs say an explicit `@tresjs/core/webgpu` import is not client-only. Make sure
+     `ShaderCanvas` only renders on the client (callers already use `.client.vue` or
+     `<ClientOnly>`; check them), and that `threeWebGPUSSRStub` still keeps SSR alive.
+   - Stop and report if any of this would change the WebGL path.
+3. Fix `useRendererCapabilities.ts` so it detects the backend with
+   `'isWebGPUBackend' in renderer.backend` (the check the WebGPU docs use). A `WebGPURenderer`
+   running on WebGL2 must report `backend: 'webgl'` and `isWebGPU: false`. Add a unit test with
+   both shapes of mocked renderer.
+4. Rewrite `Effect/PostProcessing.vue` as `Effect/PostProcessing.client.vue`.
    - Wrap `EffectComposer` from `@tresjs/post-processing/webgpu`.
    - Keep the `enabled` prop. Don't toggle with `v-if`, because that recompiles the shader.
      Pass `enabled` through, or zero out the effects, as the docs recommend.
-3. Rename `Effect/Bloom.vue` to `Effect/Bloom.client.vue` and replace the stub with a thin wrapper
+5. Rename `Effect/Bloom.vue` to `Effect/Bloom.client.vue` and replace the stub with a thin wrapper
    around the `/webgpu` `Bloom`. Pass its props through with typed `defineProps` and defaults
    that match three's node. Do the same for `Effect/ChromaticAberration.client.vue`.
-4. Add wrappers in the same style for `DepthOfField`, `FXAA`, `SMAA` and `Film`.
-5. Port two pipeline blocks to scene-level effects with `defineEffect`, so the pattern exists:
+6. Add wrappers in the same style for `DepthOfField`, `FXAA`, `SMAA` and `Film`.
+7. Port two pipeline blocks to scene-level effects with `defineEffect`, so the pattern exists:
    - `Effect/FilmGrain.client.vue` at `stage: 'ldr'`, reusing the TSL logic from
      `Pipeline/FilmGrain.client.vue` and the helpers in `app/utils/tsl/`.
    - `Effect/Scanlines.client.vue` at `stage: 'ldr'`, from `Pipeline/Scanlines.client.vue`.
    - Don't delete or change the existing `Pipeline/*` blocks. They do a different job: they
      feed a material's colour graph, not the whole scene.
-6. Add each new or renamed component to `docs/component-levels.md`.
+8. Add each new or renamed component to `docs/component-levels.md`.
    `tests/vitest/component-levels.test.ts` fails without a row. Effects are `behaviour` unless
    the doc's definitions say otherwise.
-7. Add a playground demo: a small section or page in `apps/playground` that renders a lit mesh
+9. Add a playground demo: a small section or page in `apps/playground` that renders a lit mesh
    inside `<ShaderCanvas webgpu>` with `<EffectPostProcessing>`, `<EffectBloom>`, `<EffectSMAA>`
    and `<EffectFilmGrain>`. Give each effect an on/off control that sets its strength or amount
    to 0 rather than unmounting it.
-8. Update `docs/shaderGuide.md` with a short "Post-processing (WebGPU)" section covering stage
+10. Update `docs/shaderGuide.md` with a short "Post-processing (WebGPU)" section covering stage
    order and the strength-to-0 rule.
-9. Checks:
+11. Checks:
    - `pnpm typecheck`, `pnpm lint` and `pnpm test` pass. That includes
      `tests/vitest/layer-extends.test.ts`, which `shader` passes because it already extends
      `canvas`.
@@ -183,10 +223,47 @@ Approach: replace internals, not the public API.
 3. In `useShaderPipeline.ts`, test `useNodes` for shared sub-graphs (noise, the UV node) so they
    are built once per canvas. Only do this if it removes code. If it doesn't fit the
    register/`version` model cleanly, stop and write up why instead.
-4. Checks:
+4. Pilot one material on tags instead of a primitive. Rewrite the smallest material,
+   `Material/Fresnel.client.vue`, as `<TresMeshBasicNodeMaterial>` (or whichever node material
+   it builds today), with its nodes coming from `useLocalNodes`.
+   - This removes the manual `material.dispose()` and the `<primitive>`.
+   - Put `useLocalNodes`'s structural inputs in its `sources` array.
+   - Keep it only if it looks identical and the code is shorter. Don't convert the other
+     materials in this pass.
+5. Checks:
    - Every existing test passes with the flag on and with it off.
    - Run `useUniformWatchers.test.ts` both ways.
    - The `/shader-pipeline` playground page looks the same either way. Compare screenshots.
+
+### Store rules that will bite (from the TSL composables docs)
+
+- **Entries outlive components.** A uniform, node or pass registered by a component stays in
+  the canvas store after the component unmounts, including when a `v-if` hides it. Pipeline
+  blocks mount and unmount all the time, so call the returned `removeUniforms`/`removeNodes` in
+  `onScopeDispose`, or the store fills with dead entries.
+- **First registration wins.** If two components register the same name, the second one gets
+  the first one's entry. Two `<ShaderPipeline>`s on one canvas, or two of the same block in a
+  `v-for`, would silently share uniforms. Give each pipeline instance its own scope, for
+  example from `useId()`, and register everything under it.
+- **Per-frame values don't go through refs.** Time and mouse
+  (`useShaderTime`, `useMousePosition`, `useWindowMouseUniform`) should write
+  `uniform.value` inside `onBeforeRender` from `useLoop()`. Destructure the uniform into a
+  local variable first: the docs say reading through the returned object is about 200 times
+  slower. Use refs and getters only for values that change occasionally.
+- **`useLocalNodes` doesn't track props.** Its creator runs untracked. A prop that changes the
+  graph's *structure* (octave count, which generator) must go in the `sources` array. A prop
+  that only changes a *value* must be a uniform. A dev warning about frequent rebuilds means a
+  value was treated as structure.
+- **Installing nodes on the scene:** for blocks that set `scene.fogNode` or
+  `scene.backgroundNode`, use `useLocalNodes`'s function form, which returns a cleanup. The
+  old install is undone before every rebuild and on unmount.
+- **One render pipeline per canvas.** The WebGPU `EffectComposer` from Phase 2 already uses
+  `useRenderPipeline`. Never call `useRenderPipeline` with callbacks elsewhere in a canvas that
+  has an `EffectComposer`. If you do, the last one to mount wins and the other is dropped,
+  with only a warning. Calling it with no arguments (read-only) is fine.
+- **Canvas scope only.** These composables only work in components inside the
+  `@tresjs/core/webgpu` `TresCanvas`. `Shader/Background.client.vue` manages its own
+  renderer, so it must keep the current implementation whatever the flag says.
 
 Commit: `feat(shader): optional core TSL composables behind shader.useCoreTSL`
 
@@ -198,10 +275,18 @@ Commit: `feat(shader): optional core TSL composables behind shader.useCoreTSL`
   relevant to `canvas`, not `shader`.
 - Rapier, Klipp, and the `extend` attach/assign changes. The shader layer doesn't use them.
 - Merging or reshaping any Tier 6 layers.
+- GPU timings in `useShaderPerf`. It currently times frames with `performance.now()` on the
+  CPU. Real GPU timing needs `trackTimestamp: true`, which the default WebGPU `TresCanvas`
+  doesn't pass, so it would need a custom `:renderer` factory.
+- Converting the rest of the `Material/*` components from `<primitive>` to node-material tags,
+  pending the Fresnel pilot in Phase 4.
 
 ## Done when
 
 - [ ] `@tresjs/*` are at the November 2026 versions, and the lockfile is updated.
+- [ ] `ShaderCanvas` uses the `@tresjs/core/webgpu` `TresCanvas` for `webgpu`, emits `error`,
+      and leaves the WebGL path unchanged.
+- [ ] `useRendererCapabilities` reports a WebGL2 fallback correctly, and a test covers it.
 - [ ] The `Effect/*` components are real WebGPU wrappers, and there are no empty stubs.
 - [ ] Two `defineEffect` effects (FilmGrain, Scanlines) exist with the right stages.
 - [ ] Every new component has a row in `docs/component-levels.md`.
