@@ -434,6 +434,26 @@ export default defineConfigWithVueTs(
     rules: { 'max-params': 'off' },
   },
 
+  // The shader layer is WebGPU/TSL: the @tresjs/post-processing root is the WebGL composer
+  // and cannot wrap TSL scenes. Not in tooling-config — re-add after `pnpm lint:sync`.
+  {
+    files: ['layers/render/shader/**/*.{ts,vue}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@tresjs/post-processing',
+              message:
+                'The shader layer is WebGPU/TSL. Import from @tresjs/post-processing/webgpu.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+
   // Demo/showcase pages legitimately nest deep and run long — the structural
   // budgets are meant for the reusable layer components, not kitchen-sink demos.
   {
