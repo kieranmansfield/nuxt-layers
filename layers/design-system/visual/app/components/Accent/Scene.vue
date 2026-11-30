@@ -25,8 +25,8 @@
 </script>
 
 <template>
-  <component :is="as" class="relative isolate overflow-clip">
-    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+  <ZStack :as class="isolate overflow-clip">
+    <div class="pointer-events-none relative" aria-hidden="true">
       <AccentBlob
         v-for="(blob, i) in resolvedBlobs"
         :key="i"
@@ -45,5 +45,5 @@
     <div class="relative z-10">
       <slot />
     </div>
-  </component>
+  </ZStack>
 </template>

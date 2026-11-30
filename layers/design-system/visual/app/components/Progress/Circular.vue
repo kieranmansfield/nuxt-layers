@@ -31,8 +31,9 @@
 </script>
 
 <template>
-  <div
-    class="progress-circular relative inline-flex items-center justify-center"
+  <ZStack
+    place="center"
+    class="progress-circular inline-grid"
     role="progressbar"
     aria-valuemin="0"
     aria-valuemax="100"
@@ -73,14 +74,10 @@
         </linearGradient>
       </defs>
     </svg>
-    <span
-      v-if="showPercentage"
-      aria-hidden="true"
-      class="absolute inset-0 flex items-center justify-center text-2xl font-bold tabular-nums"
-    >
+    <span v-if="showPercentage" aria-hidden="true" class="text-2xl font-bold tabular-nums">
       {{ percentage }}%
     </span>
-  </div>
+  </ZStack>
 </template>
 
 <style scoped>

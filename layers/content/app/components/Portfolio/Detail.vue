@@ -87,7 +87,7 @@
         "
       >
         <USeparator class="my-8" />
-        <div class="space-y-8">
+        <VStack gap="lg">
           <PortfolioStackGrid v-if="stackOf(item).length" :items="stackOf(item)" />
           <PortfolioColorPalette
             v-if="asPortfolio(item).colors?.length"
@@ -97,7 +97,7 @@
             v-if="asPortfolio(item).typography?.length"
             :typography="asPortfolio(item).typography!"
           />
-        </div>
+        </VStack>
       </template>
     </template>
   </NuxtContentDetail>

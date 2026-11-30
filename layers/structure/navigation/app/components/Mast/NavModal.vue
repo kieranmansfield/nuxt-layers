@@ -88,7 +88,7 @@
     @update:open="(value) => !value && dismiss()"
   >
     <template #content>
-      <div class="relative flex h-full flex-col items-center justify-center">
+      <VStack align="center" justify="center" class="relative h-full">
         <slot name="close" :close="dismiss">
           <UButton
             icon="lucide:x"
@@ -123,7 +123,7 @@
         </HoverDimGroup>
 
         <slot name="footer" />
-      </div>
+      </VStack>
     </template>
   </UModal>
 </template>
