@@ -1,7 +1,7 @@
 <script setup lang="ts">
   const {
     progress,
-    size = 120,
+    diameter = 120,
     strokeWidth = 8,
     showPercentage = true,
     colors = ['var(--ui-primary)', 'var(--ui-secondary)', 'var(--ui-info)'],
@@ -9,7 +9,8 @@
     label = 'Progress',
   } = defineProps<{
     progress: number
-    size?: number
+    /** Pixel width and height of the ring */
+    diameter?: number
     strokeWidth?: number
     showPercentage?: boolean
     colors?: [string, string, string]
@@ -20,7 +21,7 @@
 
   const value = computed(() => Math.min(1, Math.max(0, progress)))
   const percentage = computed(() => Math.round(value.value * 100))
-  const radius = computed(() => (size - strokeWidth) / 2)
+  const radius = computed(() => (diameter - strokeWidth) / 2)
   const circumference = computed(() => 2 * Math.PI * radius.value)
   const strokeDasharray = computed(
     () => `${value.value * circumference.value} ${circumference.value}`
@@ -39,23 +40,23 @@
     :aria-label="label"
   >
     <svg
-      :width="size"
-      :height="size"
+      :width="diameter"
+      :height="diameter"
       class="-rotate-90"
-      :viewBox="`0 0 ${size} ${size}`"
+      :viewBox="`0 0 ${diameter} ${diameter}`"
       aria-hidden="true"
     >
       <circle
-        :cx="size / 2"
-        :cy="size / 2"
+        :cx="diameter / 2"
+        :cy="diameter / 2"
         :r="radius"
         fill="none"
         :stroke="bgColor"
         :stroke-width
       />
       <circle
-        :cx="size / 2"
-        :cy="size / 2"
+        :cx="diameter / 2"
+        :cy="diameter / 2"
         :r="radius"
         fill="none"
         :stroke="`url(#${gradientId})`"

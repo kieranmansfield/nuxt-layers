@@ -33,7 +33,7 @@
         :x="blob.x"
         :y="blob.y"
         v-bind="{
-          ...(blob.size !== undefined && { size: blob.size }),
+          ...(blob.diameter !== undefined && { diameter: blob.diameter }),
           ...(blob.blur !== undefined && { blur: blob.blur }),
           ...(blob.opacity !== undefined && { opacity: blob.opacity }),
           ...(blob.color !== undefined && { color: blob.color }),

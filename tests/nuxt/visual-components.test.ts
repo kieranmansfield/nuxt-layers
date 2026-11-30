@@ -97,4 +97,14 @@ describe('Gradient', () => {
     expect(text.element.tagName).toBe('SPAN')
     expect(text.classes()).toContain('gradient-text')
   })
+
+  it('paints a border through a variable, leaving the fill layer to the CSS', async () => {
+    const wrapper = await mountSuspended(Gradient, { props: { preset: 'brand', target: 'border' } })
+    const style = wrapper.attributes('style') ?? ''
+
+    expect(wrapper.element.tagName).toBe('DIV')
+    expect(wrapper.classes()).toContain('gradient-border')
+    expect(style).toContain('--gradient-image: linear-gradient(')
+    expect(style).not.toContain('background-image')
+  })
 })

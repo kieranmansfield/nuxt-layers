@@ -23,7 +23,7 @@ export function useAccentBlob(config: MaybeRefOrGetter<BlobConfig>): {
 } {
   const style = computed((): CSSProperties => {
     const resolved = toValue(config)
-    const size = resolved.size ?? '40rem'
+    const diameter = resolved.diameter ?? '40rem'
     const opacity = (resolved.opacity ?? 25) / 100
     const blurPx = resolveBlurPx(resolved.blur)
 
@@ -32,8 +32,8 @@ export function useAccentBlob(config: MaybeRefOrGetter<BlobConfig>): {
       left: `${resolved.x}%`,
       top: `${resolved.y}%`,
       transform: 'translate(-50%, -50%)',
-      width: size,
-      height: size,
+      width: diameter,
+      height: diameter,
       backgroundColor: resolveUiColorToken(resolved),
       // A variable, not `opacity`: an inline opacity would beat the
       // [data-theme-transparency='reduced'] rule in visual.css that hides the blob.

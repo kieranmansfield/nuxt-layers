@@ -5,14 +5,14 @@
    * See nuxt-declarative-layout-system-spec.md §9.
    */
 
-  const { size = undefined } = defineProps<{
-    /** Fixed size instead of flexible — rare; only when a concrete need arises. */
-    size?: string
+  const { basis = undefined } = defineProps<{
+    /** Fixed CSS length instead of flexible — rare; only when a concrete need arises. */
+    basis?: string
   }>()
 </script>
 
 <template>
-  <div class="spacer" aria-hidden="true" :style="size ? { flex: `0 0 ${size}` } : undefined" />
+  <div class="spacer" aria-hidden="true" :style="basis ? { flex: `0 0 ${basis}` } : undefined" />
 </template>
 
 <style scoped>

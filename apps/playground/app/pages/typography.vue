@@ -77,7 +77,7 @@
 />`
 
   const snippetProgressCircular = `<ProgressCircular :progress="0.5" />
-<ProgressCircular :progress="0.75" :size="180" :stroke-width="12" />
+<ProgressCircular :progress="0.75" :diameter="180" :stroke-width="12" />
 <ProgressCircular :progress="1" :show-percentage="false" />`
 
   const snippetProgressBar = `<ProgressBar :progress="0.6" color="success" />
@@ -220,6 +220,29 @@
                   <Typography transform="capitalize">capitalize each word</Typography>
                 </div>
               </div>
+            </div>
+          </UCard>
+
+          <UCard>
+            <template #header>
+              <div class="flex items-center gap-2">
+                <UIcon name="i-lucide-swatch-book" class="text-primary" />
+                <h3 class="text-xl font-semibold">Typography variant</h3>
+              </div>
+              <p class="text-muted mt-1 text-sm">
+                Named looks from app.config <code>typographyLayer.variants</code>; any prop passed
+                explicitly still wins. Headline, QuoteBlock and CodeBlock are aliases of these.
+              </p>
+            </template>
+
+            <div class="space-y-4">
+              <Typography variant="eyebrow">Eyebrow</Typography>
+              <Typography variant="display">Display</Typography>
+              <Typography variant="heading" :level="3">Heading, level 3</Typography>
+              <Typography variant="lead">Lead: a larger, looser opening paragraph.</Typography>
+              <Typography>Body copy inherits the body step.</Typography>
+              <Typography variant="caption">Caption under a figure</Typography>
+              <Typography variant="label">Label</Typography>
             </div>
           </UCard>
 
@@ -775,7 +798,7 @@
                 <h4 class="text-muted mb-4 text-sm font-medium tracking-wide uppercase">Sizes</h4>
                 <div class="flex flex-wrap items-end gap-8">
                   <div class="flex flex-col items-center gap-2">
-                    <ProgressCircular :progress="0.6" :size="64" :stroke-width="5" />
+                    <ProgressCircular :progress="0.6" :diameter="64" :stroke-width="5" />
                     <span class="text-muted text-xs">:size="64"</span>
                   </div>
                   <div class="flex flex-col items-center gap-2">
@@ -783,7 +806,7 @@
                     <span class="text-muted text-xs">:size="120" (default)</span>
                   </div>
                   <div class="flex flex-col items-center gap-2">
-                    <ProgressCircular :progress="0.6" :size="180" :stroke-width="12" />
+                    <ProgressCircular :progress="0.6" :diameter="180" :stroke-width="12" />
                     <span class="text-muted text-xs">:size="180"</span>
                   </div>
                 </div>
@@ -931,7 +954,15 @@
               </div>
               <div class="text-3xl font-bold">
                 <Gradient target="text" preset="subtle">Subtle fade</Gradient>
+                <Gradient target="border" preset="brand" class="rounded-xl p-4">
+                  target="border" — a 2px gradient border; <code>border-4</code> or
+                  <code>[--gradient-border-fill:…]</code> adjust it
+                </Gradient>
               </div>
+              <Gradient target="border" preset="brand" class="rounded-xl p-4">
+                target="border" — a 2px gradient border; <code>border-4</code> or
+                <code>[--gradient-border-fill:…]</code> adjust it
+              </Gradient>
             </div>
 
             <template #footer>

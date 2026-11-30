@@ -163,6 +163,23 @@ If your CSS targeted HStack's wrap class, select the attribute instead.
 
 **Apply:** `.h-stack-wrap` → `.h-stack[data-wrap]`.
 
+### 10. Raw measurements are no longer called `size`
+
+`size` now always means a named scale (`SiteLogo`, `BaseModal`, `Typography`, `AppContainer`,
+form fields). Props that took a raw measurement are renamed.
+
+| Component                                     | Before       | After            |
+| --------------------------------------------- | ------------ | ---------------- |
+| `ProgressCircular`, `MotionScrollProgress`    | `size` (px)  | `diameter` (px)  |
+| `AccentBlob`, and each blob in `accentScenes` | `size` (CSS) | `diameter` (CSS) |
+| `Spacer`                                      | `size` (CSS) | `basis` (CSS)    |
+
+**Detect:** `grep -rnE "<(ProgressCircular|MotionScrollProgress|AccentBlob|Spacer)\b[^>]*\s:?size=" app`,
+plus any `size:` inside `visualLayer.accentScenes[*].blobs` in your `app.config.ts`.
+
+**Apply:** rename the attribute or key: `:size="120"` → `:diameter="120"`, `size="14rem"` →
+`diameter="14rem"`, `<Spacer size="2rem">` → `<Spacer basis="2rem">`.
+
 ---
 
 ## Behaviour changes (no action unless you rely on them)
@@ -183,6 +200,14 @@ If your CSS targeted HStack's wrap class, select the attribute instead.
 - **`TypographyRepeatText`** no longer creates a computed per row on every recompute.
 
 ## New (opt-in)
+
+- **Typography variants.** `<Typography variant="heading|display|lead|quote|code|eyebrow|caption|label">`
+  (default `body`), with `level` for headings and `language` for code. Defaults live in
+  `typographyLayer.variants` in app.config, so one key retunes a variant site-wide; any prop passed
+  explicitly still wins. `TypographyHeadline`, `TypographyQuoteBlock` and `TypographyCodeBlock`
+  are now aliases of the matching variant and keep working unchanged.
+- **Gradient border.** `<Gradient target="border">` paints a 2px gradient border; `border-4` or
+  `[--gradient-border-fill:…]` (the colour under the content, default `--ui-bg`) adjust it.
 
 - **Element prop sets.** `AsProps`, `SpacingProps`, `FlexProps`, `DisplayProps`,
   `GridTrackProps`, `SizingProps`, `SurfaceProps`, `InteractionProps` and `BoxProps` are exported

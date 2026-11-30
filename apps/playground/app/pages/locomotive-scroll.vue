@@ -66,7 +66,7 @@ gsap.to('.element', {
 })`,
 
     progressBar: `// Using MotionScrollProgress component
-<MotionScrollProgress type="circular" :size="120" />
+<MotionScrollProgress type="circular" :diameter="120" />
 <MotionScrollProgress type="linear" :height="4" />
 
 // Or manual approach
@@ -493,7 +493,7 @@ const { progress } = useSmoothScroll()
                   <div class="text-center">
                     <MotionScrollProgress
                       type="circular"
-                      :size="150"
+                      :diameter="150"
                       :stroke-width="10"
                       class="text-highlighted"
                     />
@@ -718,7 +718,7 @@ const { progress } = useSmoothScroll()
             <div class="mb-12 flex flex-col items-center justify-center gap-12 md:flex-row">
               <MotionScrollProgress
                 type="circular"
-                :size="192"
+                :diameter="192"
                 :stroke-width="8"
                 class="text-highlighted"
               />

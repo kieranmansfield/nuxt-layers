@@ -1,44 +1,12 @@
 <script lang="ts" setup>
-  import { useColor } from '../../composables/color'
-  import { useTypography } from '../../composables/typography'
+  import { definedProps } from '../../composables/typography'
   import type { TypographyStyleProps } from '../../types/typography'
 
-  const {
-    language = undefined,
-    weight = 'font-normal',
-    width = 'font-stretch-normal',
-    slant = 'normal',
-    leading = 'leading-normal',
-    tracking = 'tracking-normal',
-    align = 'left',
-    transform = 'none',
-    color = 'default',
-    size = undefined,
-    step = undefined,
-    font = 'mono',
-  } = defineProps<
-    TypographyStyleProps & {
-      language?: string
-    }
-  >()
-  const { classes } = useTypography(() => ({
-    weight,
-    width,
-    slant,
-    leading,
-    tracking,
-    align,
-    transform,
-    font,
-    ...(size !== undefined && { size }),
-    ...(step !== undefined && { step }),
-  }))
-  const colorClass = useColor(() => color, 'text')
+  // Alias for <Typography variant="code">, kept so existing templates keep working.
+  // eslint-disable-next-line vue/define-props-destructuring, vue/no-unused-properties -- forwarded whole
+  const props = defineProps<TypographyStyleProps & { language?: string }>()
 </script>
 
 <template>
-  <pre
-    class="overflow-x-auto"
-    :data-language="language"
-  ><code :class="[classes, colorClass, language ? `language-${language}` : '']"><slot /></code></pre>
+  <Typography variant="code" v-bind="definedProps(props)"><slot /></Typography>
 </template>

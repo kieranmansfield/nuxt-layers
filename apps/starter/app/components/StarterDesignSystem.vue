@@ -42,7 +42,7 @@
     '',
     '<!-- Floating circular indicator -->',
     '<div class="fixed bottom-6 right-6">',
-    '  <MotionScrollProgress type="circular" :size="56" :stroke-width="4" :show-percentage="false" />',
+    '  <MotionScrollProgress type="circular" :diameter="56" :stroke-width="4" :show-percentage="false" />',
     '</div>',
   ].join('\n')
 
@@ -1208,7 +1208,7 @@
               </div>
               <div>
                 <StarterLabel> Circular </StarterLabel>
-                <MotionScrollProgress type="circular" :size="80" :stroke-width="6" />
+                <MotionScrollProgress type="circular" :diameter="80" :stroke-width="6" />
               </div>
 
               <div>

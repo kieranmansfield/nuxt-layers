@@ -3,7 +3,7 @@
 
   const {
     type = 'linear',
-    size = 120,
+    diameter = 120,
     strokeWidth = 8,
     showPercentage = true,
     colors = ['var(--ui-primary)', 'var(--ui-secondary)', 'var(--ui-info)'],
@@ -15,9 +15,9 @@
      */
     type?: 'linear' | 'circular'
     /**
-     * Size for circular progress (px)
+     * Pixel width and height for circular progress
      */
-    size?: number
+    diameter?: number
     /**
      * Stroke width for circular progress
      */
@@ -70,7 +70,7 @@
     v-else
     v-bind="$attrs"
     :progress
-    :size
+    :diameter
     :stroke-width
     :show-percentage
     :colors
