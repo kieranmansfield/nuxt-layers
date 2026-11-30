@@ -1,5 +1,6 @@
 <script setup lang="ts">
-  import { uniform, vec4 } from 'three/tsl'
+  import { vec4, uv as screenUv } from 'three/tsl'
+  // Screen-space overlay: reads raw uv(), not pipeline.uvNode, so UV stages don't move it
 
   import { vignette } from '../../shaders/common/grain'
 
@@ -13,25 +14,15 @@
     order?: number
   }>()
 
-  const intensityNode = uniform(intensity)
-  const smoothnessNode = uniform(smoothness)
-  watch(
-    () => intensity,
-    (v) => {
-      intensityNode.value = v
-    }
-  )
-  watch(
-    () => smoothness,
-    (v) => {
-      smoothnessNode.value = v
-    }
-  )
-
-  const { uvNode } = useShaderPipelineContext()
+  const intensityNode = useUniformProp(() => intensity)
+  const smoothnessNode = useUniformProp(() => smoothness)
 
   useShaderStage((prev) => {
-    const v = vignette(uvNode.value, intensityNode, smoothnessNode)
+    const v = vignette(screenUv(), intensityNode, smoothnessNode)
     return vec4(prev.xyz.mul(v), prev.w)
   }, order)
 </script>
+
+<template>
+  <slot />
+</template>

@@ -6,6 +6,7 @@ import { defineConfig } from 'vite-plus'
 
 const nuxtRootDir = fileURLToPath(new URL('./apps/playground', import.meta.url))
 
+// fallow-ignore-next-line complexity
 function cloneSerializable<T>(value: T, seen = new WeakMap<object, unknown>()): T {
   if (value === null || typeof value !== 'object') {
     return value
@@ -78,6 +79,7 @@ function cloneSerializable<T>(value: T, seen = new WeakMap<object, unknown>()): 
   return clone as T
 }
 
+// fallow-ignore-next-line complexity
 async function withStructuredCloneFallback<T>(callback: () => Promise<T>): Promise<T> {
   const originalStructuredClone = globalThis.structuredClone
 
@@ -142,6 +144,9 @@ export default defineConfig({
             '#layers/core/types': fileURLToPath(
               new URL('./layers/core/app/types', import.meta.url)
             ),
+            '#layers/canvas/types': fileURLToPath(
+              new URL('./layers/render/canvas/app/types', import.meta.url)
+            ),
             '#layers/metadata': fileURLToPath(new URL('./layers/data/metadata', import.meta.url)),
             'nitropack/runtime': fileURLToPath(
               new URL('./tests/stubs/nitropack-runtime.ts', import.meta.url)
@@ -167,6 +172,9 @@ export default defineConfig({
         resolve: {
           alias: {
             '#layers/core': fileURLToPath(new URL('./layers/core', import.meta.url)),
+            '#components': fileURLToPath(
+              new URL('./tests/stubs/nuxt-components.ts', import.meta.url)
+            ),
           },
         },
         test: {
@@ -182,7 +190,9 @@ export default defineConfig({
           test: {
             name: 'nuxt',
             include: ['tests/nuxt/**/*.{test,spec}.ts'],
-            hookTimeout: 30000,
+            // The first files to start pay the cold Vite build of the whole playground in
+            // setupNuxt (~25s on CI runners and growing with each layer), so leave headroom.
+            hookTimeout: 60000,
             environmentOptions: {
               nuxt: {
                 rootDir: nuxtRootDir,

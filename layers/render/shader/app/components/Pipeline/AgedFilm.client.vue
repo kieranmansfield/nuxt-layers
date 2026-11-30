@@ -1,5 +1,6 @@
 <script setup lang="ts">
-  import { clamp, float, floor, time, uniform, vec3, vec4 } from 'three/tsl'
+  import { clamp, float, floor, time, vec3, vec4, uv as screenUv } from 'three/tsl'
+  // Screen-space overlay: reads raw uv(), not pipeline.uvNode, so UV stages don't move it
 
   import { luminance } from '../../shaders/common/blend'
   import { grain, vignette } from '../../shaders/common/grain'
@@ -26,39 +27,13 @@
     order?: number
   }>()
 
-  const intensityNode = uniform(intensity)
-  const grainNode = uniform(grainStrength)
-  const vigNode = uniform(vignetteStrength)
-  const warmthNode = uniform(warmth)
-  watch(
-    () => intensity,
-    (v) => {
-      intensityNode.value = v
-    }
-  )
-  watch(
-    () => grainStrength,
-    (v) => {
-      grainNode.value = v
-    }
-  )
-  watch(
-    () => vignetteStrength,
-    (v) => {
-      vigNode.value = v
-    }
-  )
-  watch(
-    () => warmth,
-    (v) => {
-      warmthNode.value = v
-    }
-  )
-
-  const pipeline = useShaderPipelineContext()
+  const intensityNode = useUniformProp(() => intensity)
+  const grainNode = useUniformProp(() => grainStrength)
+  const vigNode = useUniformProp(() => vignetteStrength)
+  const warmthNode = useUniformProp(() => warmth)
 
   useShaderStage((prev) => {
-    const uv = pipeline.uvNode.value
+    const uv = screenUv()
     const t = time
 
     // Film grain
@@ -80,3 +55,7 @@
     return vec4(result.mix(prev.xyz, float(1).sub(intensityNode)), prev.w)
   }, order)
 </script>
+
+<template>
+  <slot />
+</template>

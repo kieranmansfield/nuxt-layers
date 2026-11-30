@@ -1,7 +1,7 @@
 export default defineNuxtConfig({
   $meta: { name: 'page-transitions' },
 
-  extends: ['../../core'],
+  extends: ['../../core', '../scroll'],
 
   alias: {
     '#layers/page-transitions': import.meta.dirname,
@@ -10,7 +10,7 @@ export default defineNuxtConfig({
 
   css: ['#layers/page-transitions/app/assets/css/page-transitions.css'],
 
-  compatibilityDate: '2026-06-06',
+  compatibilityDate: '2026-10-27',
 
   typescript: {
     typeCheck: false,

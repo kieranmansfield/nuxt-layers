@@ -1,5 +1,4 @@
 <script setup lang="ts">
-  import { watchUniformProp } from '#layers/shader/app/composables/useUniformWatchers'
   import { DoubleSide, type Texture } from 'three'
   import {
     float,
@@ -8,7 +7,6 @@
     smoothstep,
     texture,
     time as tslTime,
-    uniform,
     uv,
     vec2,
     vec3,
@@ -67,47 +65,48 @@
   const error = ref<Error | null>(null)
 
   // Reactive uniforms
-  const mouseXUniform = uniform(mouseX)
-  const mouseYUniform = uniform(mouseY)
-  const distortionUniform = uniform(distortion)
-  const distortionSpeedUniform = uniform(distortionSpeed)
-  const rippleStrengthUniform = uniform(rippleStrength)
-  const zoomUniform = uniform(zoom)
-  const grayscaleUniform = uniform(grayscale)
-  const rgbShiftUniform = uniform(rgbShift)
-  const vignetteIntensityUniform = uniform(vignetteIntensity)
+  const mouseXUniform = useUniformProp(() => mouseX)
+  const mouseYUniform = useUniformProp(() => mouseY)
+  const distortionUniform = useUniformProp(() => distortion)
+  const distortionSpeedUniform = useUniformProp(() => distortionSpeed)
+  const rippleStrengthUniform = useUniformProp(() => rippleStrength)
+  const zoomUniform = useUniformProp(() => zoom)
+  const grayscaleUniform = useUniformProp(() => grayscale)
+  const rgbShiftUniform = useUniformProp(() => rgbShift)
+  const vignetteIntensityUniform = useUniformProp(() => vignetteIntensity)
 
-  watchUniformProp(() => mouseX, mouseXUniform)
-  watchUniformProp(() => mouseY, mouseYUniform)
-  watchUniformProp(() => distortion, distortionUniform)
-  watchUniformProp(() => distortionSpeed, distortionSpeedUniform)
-  watchUniformProp(() => rippleStrength, rippleStrengthUniform)
-  watchUniformProp(() => zoom, zoomUniform)
-  watchUniformProp(() => grayscale, grayscaleUniform)
-  watchUniformProp(() => rgbShift, rgbShiftUniform)
-  watchUniformProp(() => vignetteIntensity, vignetteIntensityUniform)
-
-  // Load texture
+  // Load texture. Each src change bumps the request id, so a slow earlier load that
+  // finishes late is dropped instead of replacing the newer image.
+  let request = 0
   watch(
     () => src,
-    async (src) => {
-      if (!src) return
+    // fallow-ignore-next-line complexity -- WebGPU texture load, needs a real GPU to test
+    async (url) => {
+      const id = ++request
+      if (!url) return
 
       isLoading.value = true
       error.value = null
 
       try {
         const loader = new TextureLoader()
-        loadedTexture.value = await loader.loadAsync(src)
+        const tex = await loader.loadAsync(url)
+        if (id !== request) {
+          tex.dispose()
+          return
+        }
+        loadedTexture.value = tex
       } catch (e) {
-        error.value = e as Error
-        void e
+        if (id === request) error.value = e as Error
       } finally {
-        isLoading.value = false
+        if (id === request) isLoading.value = false
       }
     },
     { immediate: true }
   )
+  useDisposeOnChange(loadedTexture)
+  // A load still in flight at unmount is dropped (and disposed) like a superseded one
+  onUnmounted(() => request++)
 
   const material = computed(() => {
     if (!loadedTexture.value) return null
@@ -178,6 +177,8 @@
     error,
     loadedTexture,
   })
+
+  useDisposeOnChange(material)
 </script>
 
 <template>

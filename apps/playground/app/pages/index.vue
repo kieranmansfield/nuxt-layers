@@ -221,6 +221,19 @@
       buttonClass: 'bg-lime-500/10 text-lime-500 hover:bg-lime-500/20',
     },
     {
+      name: 'Security',
+      description: 'Opt-in nuxt-security: per-request nonce CSP and hardened security headers',
+      loaded: true,
+      icon: 'i-lucide-shield-check',
+      to: '/security',
+      features: ['Nonce CSP', 'HSTS', 'Frame Ancestors', 'SRI', 'SSG Hashes'],
+      borderColor: 'border-red-500/50',
+      bgColor: 'bg-red-500/10',
+      iconBg: 'bg-red-500/10',
+      iconColor: 'text-red-500',
+      buttonClass: 'bg-red-500/10 text-red-500 hover:bg-red-500/20',
+    },
+    {
       name: 'Typography',
       description: 'Typography components — Headline, TextStroke, CodeBlock — and useTypography',
       loaded: true,
@@ -315,6 +328,19 @@
       buttonClass: 'bg-fuchsia-500/10 text-fuchsia-500 hover:bg-fuchsia-500/20',
     },
     {
+      name: 'Flip Views',
+      description: 'Morph shared elements when switching between views or components',
+      loaded: true,
+      icon: 'i-lucide-layout-list',
+      to: '/flip-views',
+      features: ['MotionFlipViews', 'useFlip', 'data-flip-id'],
+      borderColor: 'border-fuchsia-500/50',
+      bgColor: 'bg-fuchsia-500/10',
+      iconBg: 'bg-fuchsia-500/10',
+      iconColor: 'text-fuchsia-500',
+      buttonClass: 'bg-fuchsia-500/10 text-fuchsia-500 hover:bg-fuchsia-500/20',
+    },
+    {
       name: 'Canvas',
       description: 'TresJS/Three.js WebGL and WebGPU rendering context with scene management',
       loaded: true,
@@ -334,6 +360,19 @@
       icon: 'i-lucide-mail',
       to: '/mailer',
       features: ['Resend API', 'Email Hooks', 'Runtime Config', 'useMailer'],
+      borderColor: 'border-teal-500/50',
+      bgColor: 'bg-teal-500/10',
+      iconBg: 'bg-teal-500/10',
+      iconColor: 'text-teal-500',
+      buttonClass: 'bg-teal-500/10 text-teal-500 hover:bg-teal-500/20',
+    },
+    {
+      name: 'Project Stats',
+      description: 'GitHub repo and Obsidian plugin stats cards, fetched server-side and cached',
+      loaded: true,
+      icon: 'i-lucide-chart-no-axes-column',
+      to: '/project-stats',
+      features: ['Stars & Forks', 'Release Downloads', 'Obsidian Listing', 'Portfolio Frontmatter'],
       borderColor: 'border-teal-500/50',
       bgColor: 'bg-teal-500/10',
       iconBg: 'bg-teal-500/10',
@@ -450,9 +489,21 @@
       layer: 'Metadata',
     },
     {
+      label: 'Project Stats',
+      to: '/project-stats',
+      icon: 'i-lucide-chart-no-axes-column',
+      layer: 'Project Stats',
+    },
+    {
       label: 'Baseline Status',
       to: '/baseline',
       icon: 'i-lucide-shield-check',
+      layer: 'Scripts',
+    },
+    {
+      label: 'Can I Use',
+      to: '/caniuse',
+      icon: 'i-lucide-table',
       layer: 'Scripts',
     },
   ]
@@ -465,12 +516,15 @@
     Layout: { icon: 'text-amber-500', border: 'border-amber-500/50', bg: 'bg-amber-500/10' },
     Routing: { icon: 'text-orange-500', border: 'border-orange-500/50', bg: 'bg-orange-500/10' },
     Metadata: { icon: 'text-teal-500', border: 'border-teal-500/50', bg: 'bg-teal-500/10' },
+    'Project Stats': { icon: 'text-teal-500', border: 'border-teal-500/50', bg: 'bg-teal-500/10' },
     Typography: { icon: 'text-sky-500', border: 'border-sky-500/50', bg: 'bg-sky-500/10' },
     Scripts: { icon: 'text-lime-500', border: 'border-lime-500/50', bg: 'bg-lime-500/10' },
     Grid: { icon: 'text-green-500', border: 'border-green-500/50', bg: 'bg-green-500/10' },
   }
 
   definePageMeta({ layout: { name: 'grid', props: { showHeader: false, showFooter: false } } })
+  // Home is the site itself - plain site name, not "<title> | <site name>"
+  useHead({ titleTemplate: '%siteName' })
 </script>
 
 <template>
@@ -537,11 +591,11 @@
                   <div class="mt-auto pt-4">
                     <NuxtLink
                       :to="layer.to"
-                      class="flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 font-medium transition-colors"
+                      class="text-normal text-step-0 flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 font-medium transition-colors"
                       :class="[layer.buttonClass]"
                     >
                       Explore {{ layer.name }}
-                      <UIcon name="i-lucide-arrow-right" class="text-sm" />
+                      <UIcon name="i-lucide-arrow-right" />
                     </NuxtLink>
                   </div>
                 </div>

@@ -1,5 +1,7 @@
 <script setup lang="ts">
-  import { cos, sin, uniform, vec3 } from 'three/tsl'
+  import { cos, sin, vec3 } from 'three/tsl'
+
+  import { rotateVec3X, rotateVec3Y } from '../../shaders/common/math'
 
   const {
     yaw = 0,
@@ -16,39 +18,13 @@
     order?: number
   }>()
 
-  const yawNode = uniform(yaw)
-  const pitchNode = uniform(pitch)
-  const rollNode = uniform(roll)
-  watch(
-    () => yaw,
-    (v) => {
-      yawNode.value = v
-    }
-  )
-  watch(
-    () => pitch,
-    (v) => {
-      pitchNode.value = v
-    }
-  )
-  watch(
-    () => roll,
-    (v) => {
-      rollNode.value = v
-    }
-  )
+  const yawNode = useUniformProp(() => yaw)
+  const pitchNode = useUniformProp(() => pitch)
+  const rollNode = useUniformProp(() => roll)
 
   useShaderStage(
     (ray) => {
-      // Yaw (Y)
-      const cy = cos(yawNode)
-      const sy = sin(yawNode)
-      const r1 = vec3(ray.x.mul(cy).add(ray.z.mul(sy)), ray.y, ray.z.mul(cy).sub(ray.x.mul(sy)))
-
-      // Pitch (X)
-      const cp = cos(pitchNode)
-      const sp = sin(pitchNode)
-      const r2 = vec3(r1.x, r1.y.mul(cp).sub(r1.z.mul(sp)), r1.y.mul(sp).add(r1.z.mul(cp)))
+      const r2 = rotateVec3X(rotateVec3Y(ray, yawNode), pitchNode)
 
       // Roll (Z)
       const cr = cos(rollNode)
@@ -59,3 +35,7 @@
     'ray'
   )
 </script>
+
+<template>
+  <slot />
+</template>

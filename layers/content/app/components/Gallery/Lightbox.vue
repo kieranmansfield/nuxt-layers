@@ -10,12 +10,10 @@
 
   const currentIndex = ref(initialIndex)
 
-  watch(
-    () => initialIndex,
-    (value) => {
-      currentIndex.value = value
-    }
-  )
+  // Each open starts on the image that was clicked, even if it is the same one as last time
+  watch([() => initialIndex, open], ([value, isOpen]) => {
+    if (isOpen) currentIndex.value = value
+  })
 
   const currentImage = computed(() => images[currentIndex.value])
   const hasPrevious = computed(() => currentIndex.value > 0)
@@ -30,6 +28,7 @@
   }
 
   function onKeydown(event: KeyboardEvent) {
+    if (!open.value) return
     if (event.key === 'ArrowLeft') previous()
     else if (event.key === 'ArrowRight') next()
   }

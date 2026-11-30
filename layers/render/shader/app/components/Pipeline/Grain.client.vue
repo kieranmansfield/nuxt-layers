@@ -1,21 +1,22 @@
 <script setup lang="ts">
+  // fallow-ignore-file code-duplication
   import {
     clamp,
     dot,
     float,
     floor,
     fract,
-    mix,
     pow,
     sin,
     step,
     time,
-    uniform,
     vec2,
     vec4,
+    uv as screenUv,
   } from 'three/tsl'
+  // Screen-space overlay: reads raw uv(), not pipeline.uvNode, so UV stages don't move it
 
-  import { blendOverlay, blendScreen, blendSoftLight } from '../../shaders/common/blend'
+  import { blendGrain } from '../../shaders/common/blend'
 
   type GrainBlendMode = 'add' | 'sub' | 'screen' | 'overlay' | 'soft-light'
   type GrainStyle = 'smooth' | 'dotted' | 'coarse'
@@ -42,39 +43,13 @@
     order?: number
   }>()
 
-  const intensityNode = uniform(intensity)
-  const opacityNode = uniform(opacity)
-  const sizeNode = uniform(size)
-  const fpsNode = uniform(fps)
-  watch(
-    () => intensity,
-    (v) => {
-      intensityNode.value = v
-    }
-  )
-  watch(
-    () => opacity,
-    (v) => {
-      opacityNode.value = v
-    }
-  )
-  watch(
-    () => size,
-    (v) => {
-      sizeNode.value = v
-    }
-  )
-  watch(
-    () => fps,
-    (v) => {
-      fpsNode.value = v
-    }
-  )
-
-  const { uvNode } = useShaderPipelineContext()
+  const intensityNode = useUniformProp(() => intensity)
+  const opacityNode = useUniformProp(() => opacity)
+  const sizeNode = useUniformProp(() => size)
+  const fpsNode = useUniformProp(() => fps)
 
   useShaderStage((prev) => {
-    const uvScaled = uvNode.value.mul(sizeNode)
+    const uvScaled = screenUv().mul(sizeNode)
     const seed = animated ? floor(time.mul(fpsNode)) : float(0)
 
     // Raw [0,1] hash noise
@@ -89,23 +64,15 @@
           : raw // smooth: continuous noise
 
     const mixFactor = intensityNode.mul(opacityNode)
-    let blended
-    switch (blendMode) {
-      case 'sub':
-        blended = prev.xyz.sub(shaped.mul(intensityNode).mul(opacityNode))
-        break
-      case 'screen':
-        blended = mix(prev.xyz, blendScreen(prev.xyz, shaped), mixFactor)
-        break
-      case 'overlay':
-        blended = mix(prev.xyz, blendOverlay(prev.xyz, shaped), mixFactor)
-        break
-      case 'soft-light':
-        blended = mix(prev.xyz, blendSoftLight(prev.xyz, shaped), mixFactor)
-        break
-      default: // 'add'
-        blended = prev.xyz.add(shaped.sub(0.5).mul(intensityNode).mul(opacityNode))
-    }
+    const blended = blendGrain(blendMode, prev.xyz, shaped, mixFactor, () =>
+      blendMode === 'sub'
+        ? prev.xyz.sub(shaped.mul(intensityNode).mul(opacityNode))
+        : prev.xyz.add(shaped.sub(0.5).mul(intensityNode).mul(opacityNode))
+    )
     return clamp(vec4(blended, prev.w), 0, 1)
   }, order)
 </script>
+
+<template>
+  <slot />
+</template>

@@ -15,13 +15,13 @@ describe('resolveDurationMs', () => {
   })
 
   // DURATION_MS hand-mirrors the CSS tokens; catch the two drifting apart
-  it('matches the --duration-token-* values in elevation-motion.css', () => {
+  it('matches the --duration-* values in elevation-motion.css', () => {
     const css = readFileSync(
       new URL('../assets/css/tokens/elevation-motion.css', import.meta.url),
       'utf8'
     )
     for (const [name, ms] of Object.entries(DURATION_MS)) {
-      expect(css).toMatch(new RegExp(`--duration-token-${name}:\\s*${ms}ms`))
+      expect(css).toMatch(new RegExp(`--duration-${name}:\\s*${ms}ms`))
     }
   })
 })

@@ -30,16 +30,21 @@
 /* --- Reduced Transparency --- */
 [data-theme-transparency='reduced'] {
   --ui-bg-elevated: var(--ui-bg);
-  --opacity-glass: 1;
-  --backdrop-blur: 0px;
 }
 
 [data-theme-transparency='reduced'] :where([class*='backdrop-blur']) {
-  backdrop-filter: none !important;
+  backdrop-filter: none;
 }
 
-[data-theme-transparency='reduced'] :where([class*='bg-default/'], [class*='bg-elevated/']) {
-  background-color: var(--ui-bg-elevated) !important;
+/* Whole class tokens only, so hover:bg-default/50 and friends don't fill in at rest */
+[data-theme-transparency='reduced']
+  :where(
+    [class^='bg-default/'],
+    [class*=' bg-default/'],
+    [class^='bg-elevated/'],
+    [class*=' bg-elevated/']
+  ) {
+  background-color: var(--ui-bg-elevated);
 }
 
 /* --- High Contrast --- */

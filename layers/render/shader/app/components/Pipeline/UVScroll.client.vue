@@ -21,5 +21,10 @@
     }
   )
 
-  useShaderStage((uvIn) => uvIn.add(speedNode.mul(time)).fract(), order, 'uv')
+  // No fract(): wrapping makes a seam in any source that doesn't tile at UV 1.0
+  useShaderStage((uvIn) => uvIn.add(speedNode.mul(time)), order, 'uv')
 </script>
+
+<template>
+  <slot />
+</template>

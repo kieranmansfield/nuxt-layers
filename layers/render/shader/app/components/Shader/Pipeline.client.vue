@@ -35,10 +35,11 @@
       material.colorNode = Fn(() => fragment.reduce((node, { fn }) => fn(node), vec4(0, 0, 0, 1)))()
       material.needsUpdate = true
 
-      if (vertex.length > 0) {
-        material.positionNode = Fn(() => vertex.reduce((node, { fn }) => fn(node), positionLocal))()
-        material.needsUpdate = true
-      }
+      // Cleared when the last vertex stage unmounts, or its displacement would stay applied
+      material.positionNode =
+        vertex.length > 0
+          ? Fn(() => vertex.reduce((node, { fn }) => fn(node), positionLocal))()
+          : null
     },
     { immediate: true }
   )

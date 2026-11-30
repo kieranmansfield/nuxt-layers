@@ -8,9 +8,8 @@
     createThemePlasmaColorNode,
     createThemeWaveColorNode,
   } from '#layers/shader/app/composables/useAmbientMaterials'
+  import { THEME_PRESET_DEFAULTS, type ThemePresetProps } from '../../composables/useThemePreset'
   import type { TSLNode } from '#layers/shader/app/types/tsl'
-
-  import type { ThemePresetProps } from '../../composables/useThemePreset'
 
   /**
    * One theme-coloured look, picked by `variant` (v7 merged the seven ThemeX preset
@@ -20,17 +19,11 @@
    */
   type ThemeVariant = 'aurora' | 'bubble' | 'flow' | 'gradient' | 'lava-lamp' | 'plasma' | 'wave'
 
-  const {
-    variant = 'gradient',
-    speed = 1.0,
-    intensity = 1.0,
-    mouseInteraction = true,
-    mouseStrength = 0.3,
-    color1 = '#8b5cf6',
-    color2 = '#6366f1',
-    color3 = '#a78bfa',
-    color4 = '#38bdf8',
-  } = defineProps<ThemePresetProps & { variant?: ThemeVariant }>()
+  // eslint-disable-next-line vue/define-props-destructuring, vue/no-unused-properties -- useThemePreset reads the whole reactive props object
+  const props = withDefaults(defineProps<ThemePresetProps & { variant?: ThemeVariant }>(), {
+    ...THEME_PRESET_DEFAULTS,
+    variant: 'gradient',
+  })
 
   const emit = defineEmits<{
     node: [colorNode: TSLNode]
@@ -46,32 +39,7 @@
     wave: createThemeWaveColorNode,
   } satisfies Record<ThemeVariant, unknown>
 
-  const { uniforms, colorNode } = useThemePreset(VARIANTS[variant], {
-    get speed() {
-      return speed
-    },
-    get intensity() {
-      return intensity
-    },
-    get mouseInteraction() {
-      return mouseInteraction
-    },
-    get mouseStrength() {
-      return mouseStrength
-    },
-    get color1() {
-      return color1
-    },
-    get color2() {
-      return color2
-    },
-    get color3() {
-      return color3
-    },
-    get color4() {
-      return color4
-    },
-  })
+  const { uniforms, colorNode } = useThemePreset(VARIANTS[props.variant], props)
 
   emit('node', colorNode)
   defineExpose({ uniforms, colorNode })

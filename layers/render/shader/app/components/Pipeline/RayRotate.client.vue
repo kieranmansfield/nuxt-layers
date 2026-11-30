@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { cos, sin, uniform, vec3 } from 'three/tsl'
+  import { cos, sin, vec3 } from 'three/tsl'
 
   /**
    * Rotates the ray direction around one axis (v7 merged RayRotateX/Y/Z). `axis` is read
@@ -17,13 +17,7 @@
     order?: number
   }>()
 
-  const angleNode = uniform(angle)
-  watch(
-    () => angle,
-    (v) => {
-      angleNode.value = v
-    }
-  )
+  const angleNode = useUniformProp(() => angle)
 
   useShaderStage(
     (ray) => {
@@ -39,3 +33,7 @@
     'ray'
   )
 </script>
+
+<template>
+  <slot />
+</template>

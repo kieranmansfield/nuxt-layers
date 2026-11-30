@@ -14,24 +14,23 @@
   }>()
 
   const mouse = uniform(new Vector2(0, 0))
-  const parallaxNode = uniform(parallax)
-  watch(
-    () => parallax,
-    (v) => {
-      parallaxNode.value = v
-    }
-  )
+  const parallaxNode = useUniformProp(() => parallax)
+
+  const onMove = (e: MouseEvent) => {
+    mouse.value.set(
+      (e.clientX / window.innerWidth) * 2 - 1,
+      -((e.clientY / window.innerHeight) * 2 - 1)
+    )
+  }
 
   onMounted(() => {
-    const onMove = (e: MouseEvent) => {
-      mouse.value.set(
-        (e.clientX / window.innerWidth) * 2 - 1,
-        -((e.clientY / window.innerHeight) * 2 - 1)
-      )
-    }
     window.addEventListener('mousemove', onMove)
     onUnmounted(() => window.removeEventListener('mousemove', onMove))
   })
 
   useShaderStage((uvIn) => uvIn.add(vec2(mouse.x, mouse.y).mul(parallaxNode).mul(0.1)), order, 'uv')
 </script>
+
+<template>
+  <slot />
+</template>

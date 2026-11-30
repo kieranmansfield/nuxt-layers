@@ -1,18 +1,21 @@
-import { fileURLToPath } from 'node:url'
 import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescript'
 import json from '@eslint/json'
 import markdown from '@eslint/markdown'
 import typescript from '@typescript-eslint/eslint-plugin'
 import typescriptParser from '@typescript-eslint/parser'
 import compat from 'eslint-plugin-compat'
-// import pluginOxlint from 'eslint-plugin-oxlint'
+import pluginOxlint from 'eslint-plugin-oxlint'
 import { configs as pnpmConfigs } from 'eslint-plugin-pnpm'
+import nuxtUI from '@nuxt/ui/eslint'
+import prettier from 'eslint-plugin-prettier'
 // import pluginUnicorn from 'eslint-plugin-unicorn'
 import vue from 'eslint-plugin-vue'
 
 // import glsl from 'eslint-plugin-glsl'
+// Node 24 strips TS types natively, so the Vite+ config loads as-is.
+import viteConfig from './vite.config.ts'
 
-const tsconfigRootDir = fileURLToPath(new URL('.', import.meta.url))
+const tsconfigRootDir = import.meta.dirname
 
 export default defineConfigWithVueTs(
   {
@@ -21,10 +24,10 @@ export default defineConfigWithVueTs(
       '**/.nuxt/**',
       '**/.output/**',
       '**/.vscode/**',
-      '**/.turbo/**',
       '**/.playground/**',
       '**/.netlify/**',
       '**/dist/**',
+      '**/coverage/**',
       '**/oldApp/**',
       '**/package-lock.json',
       // Vendored agent-skill content — not project source
@@ -35,6 +38,11 @@ export default defineConfigWithVueTs(
       'layers/shader/additional-modular-tsl-shaders-for-claude/**',
       // jiti reproduction scratch file
       'layers/content/_jiti_test.ts',
+      // Prose/scratch docs, JSONC editor settings and generated type shims
+      'old-blog-files/**',
+      'plans/**',
+      'settings.json',
+      'env.d.ts',
       // tsconfig files use JSONC comments the JSON language parser rejects
       '**/tsconfig.json',
       '**/tsconfig.*.json',
@@ -42,8 +50,14 @@ export default defineConfigWithVueTs(
     ],
   },
 
-  ...vue.configs['flat/essential'].map((config) => ({ ...config, files: ['**/*.vue'] })),
-  ...vue.configs['flat/recommended'].map((config) => ({ ...config, files: ['**/*.vue'] })),
+  ...vue.configs['flat/essential'].map((config) => ({
+    ...config,
+    files: ['**/*.vue'],
+  })),
+  ...vue.configs['flat/recommended'].map((config) => ({
+    ...config,
+    files: ['**/*.vue'],
+  })),
   vueTsConfigs.recommended,
   // pluginUnicorn.configs.recommended,
 
@@ -57,18 +71,10 @@ export default defineConfigWithVueTs(
   // layer `server/` files are not part of that project and would fail to parse.
   {
     files: [
-      'layers/*/app/**/*.ts',
-      'layers/*/app/**/*.tsx',
-      'layers/*/app/**/*.mts',
-      'layers/*/app/**/*.vue',
-      'layers/*/*/app/**/*.ts',
-      'layers/*/*/app/**/*.tsx',
-      'layers/*/*/app/**/*.mts',
-      'layers/*/*/app/**/*.vue',
-      'layers/*/*/*/*/app/**/*.ts',
-      'layers/*/*/*/*/app/**/*.tsx',
-      'layers/*/*/*/*/app/**/*.mts',
-      'layers/*/*/*/*/app/**/*.vue',
+      'layers/**/app/**/*.ts',
+      'layers/**/app/**/*.tsx',
+      'layers/**/app/**/*.mts',
+      'layers/**/app/**/*.vue',
     ],
     languageOptions: {
       parserOptions: {
@@ -93,12 +99,13 @@ export default defineConfigWithVueTs(
     },
     plugins: {
       vue,
+
+      prettier,
       compat,
     },
     rules: {
-      semi: ['error', 'never'],
-      quotes: ['error', 'single', { avoidEscape: true }],
-      'no-console': 'warn',
+      // console.error/warn are intentional degraded-data logging (e.g. pages/index.vue); ban stray debug logs only
+      'no-console': ['warn', { allow: ['warn', 'error'] }],
       'no-debugger': 'error',
       'prefer-const': 'error',
       'no-var': 'error',
@@ -106,7 +113,7 @@ export default defineConfigWithVueTs(
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/no-explicit-any': 'warn',
 
-      // Formatting is owned by oxfmt (`vp fmt`); disable template-formatting rules
+      // Disable formatting rules that conflict with Prettier
       'vue/html-closing-bracket-newline': 'off',
       'vue/max-attributes-per-line': 'off',
       'vue/singleline-html-element-content-newline': 'off',
@@ -146,7 +153,9 @@ export default defineConfigWithVueTs(
       // Macros
       'vue/define-macros-order': [
         'error',
-        { order: ['defineOptions', 'defineProps', 'defineEmits', 'defineSlots', 'defineExpose'] },
+        {
+          order: ['defineOptions', 'defineProps', 'defineEmits', 'defineSlots', 'defineExpose'],
+        },
       ],
       'vue/define-props-destructuring': ['error', { destructure: 'always' }],
       'vue/require-macro-variable-name': [
@@ -171,6 +180,8 @@ export default defineConfigWithVueTs(
       'vue/no-deprecated-v-bind-sync': 'error',
       'vue/prefer-prop-type-boolean-first': 'error',
       'vue/no-required-prop-with-default': 'error',
+      // Destructured type-based props already default optional props to undefined.
+      'vue/require-default-prop': 'off',
       // Off: the rule demands named wrapper methods for every trivial handler
       // (`@click="emit('close')"` etc.) — noise for demo-heavy pages.
       'vue/v-on-handler-style': 'off',
@@ -199,8 +210,16 @@ export default defineConfigWithVueTs(
       'vue/no-mutating-props': 'error',
       'vue/no-restricted-call-after-await': [
         'error',
-        { module: 'vue', path: 'provide', message: 'provide() must be called before any await.' },
-        { module: 'vue', path: 'inject', message: 'inject() must be called before any await.' },
+        {
+          module: 'vue',
+          path: 'provide',
+          message: 'provide() must be called before any await.',
+        },
+        {
+          module: 'vue',
+          path: 'inject',
+          message: 'inject() must be called before any await.',
+        },
       ],
 
       // The @typescript-eslint variant allows `import type { ... } from 'vue'` —
@@ -215,7 +234,10 @@ export default defineConfigWithVueTs(
               allowTypeImports: true,
             },
             { name: '#imports', message: 'Already auto-imported by Nuxt.' },
-            { name: '#components', message: 'Components are auto-imported by Nuxt.' },
+            {
+              name: '#components',
+              message: 'Components are auto-imported by Nuxt.',
+            },
           ],
           patterns: ['@/components/**', '~/components/**'],
         },
@@ -236,17 +258,18 @@ export default defineConfigWithVueTs(
       },
     },
     plugins: {
+      prettier,
       compat,
     },
     rules: {
-      complexity: ['warn', { max: 15 }],
+      complexity: ['warn', { max: 12 }],
       'no-nested-ternary': 'error',
       eqeqeq: ['error', 'always'],
       'no-implicit-coercion': 'error',
       'no-useless-concat': 'error',
       'no-useless-return': 'error',
       'no-unneeded-ternary': 'error',
-      'max-params': ['warn', { max: 3 }],
+      'max-params': ['warn', { max: 4 }],
 
       // 'never' is unworkable here: TSL node graphs, Nuxt app-config generics and
       // h3 utilities all need occasional `as` bridges. Ban only angle-bracket style.
@@ -273,7 +296,10 @@ export default defineConfigWithVueTs(
 
       'no-restricted-syntax': [
         'error',
-        { selector: 'TSEnumDeclaration', message: 'Use literal unions instead of enums.' },
+        {
+          selector: 'TSEnumDeclaration',
+          message: 'Use literal unions instead of enums.',
+        },
         {
           selector: 'IfStatement > :not(IfStatement).alternate',
           message: 'Avoid else. Use early returns.',
@@ -338,19 +364,6 @@ export default defineConfigWithVueTs(
     },
   },
 
-  // Vitest files live under `tests/`, so point type-aware linting at the shared
-  // root project instead of the default project-service lookup.
-  {
-    files: ['tests/**/*.{ts,tsx,mts}'],
-    languageOptions: {
-      parserOptions: {
-        projectService: false,
-        project: ['./tsconfig.typecheck.json'],
-        tsconfigRootDir,
-      },
-    },
-  },
-
   // JavaScript files
   {
     files: ['**/*.js', '**/*.mjs'],
@@ -359,6 +372,7 @@ export default defineConfigWithVueTs(
       sourceType: 'module',
     },
     plugins: {
+      prettier,
       compat,
     },
   },
@@ -387,9 +401,10 @@ export default defineConfigWithVueTs(
   })),
 
   // OXLint integration
-  // ...pluginOxlint.buildFromOxlintConfigFile('./.oxlintrc.json'),
   // pnpm catalog enforcement (bundles its own jsonc parser for package.json)
   ...pnpmConfigs.json,
+  // Vite+ migration moved deps into a pnpm catalog; enforcing it for every dep is a separate decision
+  { files: ['package.json'], rules: { 'pnpm/json-enforce-catalog': 'off' } },
 
   // Layer/app config files (nuxt.config.ts, etc.) sit outside tsconfig.typecheck.json's
   // `include` — they're not part of the type-checked app, so skip type-aware rules for
@@ -402,31 +417,36 @@ export default defineConfigWithVueTs(
   // Layer server/ files are Nitro code outside tsconfig.typecheck.json's project,
   // so type-aware rules can't run on them either.
   {
-    files: [
-      'layers/*/server/**/*.ts',
-      'layers/*/shared/**/*.ts',
-      'layers/*/providers/*/server/**/*.ts',
-      'layers/*/*/server/**/*.ts',
-      'layers/*/*/shared/**/*.ts',
-      'layers/*/*/providers/*/server/**/*.ts',
-    ],
+    files: ['layers/**/server/**/*.ts', 'layers/**/shared/**/*.ts'],
     ...typescript.configs['flat/disable-type-checked'],
   },
 
-  // nitropack's useAppConfig reads Nitro's own app config, which Nuxt never fills from
-  // app.config.ts (feeds said "My Site", feature flags {}). Use core's readServerAppConfig().
+  // Provider/stat normalisers are flat field mappers — every `??` / `?.` / `&&` spread
+  // counts as a branch, so complexity scores them high without any real branching.
   {
-    files: ['layers/**/server/**/*.ts'],
+    files: ['layers/data/**/normalise.ts', 'layers/data/project-stats/server/utils/**/*.ts'],
+    rules: { complexity: 'off' },
+  },
+
+  // TSL node builders take positional args by convention (mirrors three/tsl's own API).
+  {
+    files: ['layers/render/shader/**/*.ts'],
+    rules: { 'max-params': 'off' },
+  },
+
+  // The shader layer is WebGPU/TSL: the @tresjs/post-processing root is the WebGL composer
+  // and cannot wrap TSL scenes. Not in tooling-config — re-add after `pnpm lint:sync`.
+  {
+    files: ['layers/render/shader/**/*.{ts,vue}'],
     rules: {
       'no-restricted-imports': [
         'error',
         {
           paths: [
             {
-              name: 'nitropack/runtime',
-              importNames: ['useAppConfig'],
+              name: '@tresjs/post-processing',
               message:
-                "It never sees app.config.ts. Use readServerAppConfig() from '#layers/core/server/utils/app-config'.",
+                'The shader layer is WebGPU/TSL. Import from @tresjs/post-processing/webgpu.',
             },
           ],
         },
@@ -437,34 +457,37 @@ export default defineConfigWithVueTs(
   // Demo/showcase pages legitimately nest deep and run long — the structural
   // budgets are meant for the reusable layer components, not kitchen-sink demos.
   {
-    files: ['apps/*/app/**/*.vue', 'layers/starter/app/**/*.vue'],
+    files: ['apps/*/app/**/*.vue'],
     rules: {
       'vue/max-template-depth': 'off',
       'vue/max-lines-per-block': 'off',
     },
   },
 
-  // Render-function component — needs real `cloneVNode`/`Fragment` imports,
-  // which Nuxt does not auto-import.
+  // Prose docs: multiple H1s and bare fences are normal in notes and blog content
   {
-    files: [
-      'layers/design-system/visual/app/components/HoverDimGroup.vue',
-      'layers/structure/navigation/app/components/Links/Group.vue',
-      'layers/delivery/scripts/app/components/BaselineStatus.vue',
-    ],
+    files: ['**/*.md'],
     rules: {
-      '@typescript-eslint/no-restricted-imports': 'off',
+      'markdown/no-multiple-h1': 'off',
+      'markdown/fenced-code-language': 'off',
     },
   },
 
-  // Needs a real `computed` import to mount under vitest's 'vue' project, which has
-  // no Nuxt auto-import context (unlike the real Nuxt runtime, where auto-import applies).
+  // Template depth budget only suits reusable layer components, not app pages
+  {
+    files: ['app/**/*.vue'],
+    rules: { 'vue/max-template-depth': 'off' },
+  },
+
+  // Render-function components need explicit Vue runtime imports.
   {
     files: [
+      'layers/structure/navigation/app/components/Links/Group.vue',
+      'layers/design-system/visual/app/components/HoverDimGroup.vue',
       'layers/core/app/components/ElementTw.vue',
-      'layers/delivery/feeds/app/components/Feeds/RouteCard.vue',
-      'layers/design-system/typography/app/components/Typography/Headline.vue',
       'layers/motion/animations/app/components/Motion/Staggered.vue',
+      'layers/delivery/scripts/app/components/BaselineStatus.vue',
+      'layers/design-system/typography/app/components/Typography/Headline.vue',
     ],
     rules: {
       '@typescript-eslint/no-restricted-imports': 'off',
@@ -476,19 +499,28 @@ export default defineConfigWithVueTs(
   // Nuxt Content collection typing. Keep `interface` allowed in the files that
   // augment external modules.
   {
-    files: [
-      '**/*.d.ts',
-      '**/app.config.ts',
-      '**/types/runtime-config.ts',
-      'layers/data/database/nuxt.config.ts',
-      'layers/data/mailer/nuxt.config.ts',
-      'layers/data/metadata/providers/comicvine/nuxt.config.ts',
-      'layers/data/metadata/providers/google-books/nuxt.config.ts',
-      'layers/data/metadata/providers/themoviedb/nuxt.config.ts',
-      'layers/design-system/theming/nuxt.config.ts',
-    ],
+    files: ['**/*.d.ts', '**/app.config.ts', '**/nuxt.config.ts', '**/types/runtime-config.ts'],
     rules: {
       '@typescript-eslint/consistent-type-definitions': 'off',
     },
-  }
+  },
+
+  // Nuxt UI class linting (eslint-plugin-better-tailwindcss): flags raw palette colours
+  // (`text-gray-500` → `text-muted`) and conflicting classes. Standalone import, not
+  // `ui.eslint` — that only feeds `withNuxt()`, which this hand-written config doesn't use.
+  // `colors` left at defaults: layer code must use semantic tokens whatever an app aliases.
+  // ponytail: `no-unknown-classes` stays off — per-layer CSS utilities aren't visible
+  // through core.css; enable with an `ignore` list if it earns its keep.
+  // entryPoint must be absolute: the plugin resolves it against the working directory, and
+  // per-layer `eslint .` runs inside each layer, where a relative path finds no core.css
+  // and silently lints against the default Tailwind theme (no semantic tokens).
+  ...nuxtUI({
+    entryPoint: `${import.meta.dirname}/layers/core/app/assets/css/core.css`,
+    files: ['layers/**/*.vue', 'layers/**/app/**/*.ts'],
+  }),
+
+  // Oxlint (via `vp check`) already covers these ESLint rules — switch them off here so
+  // ESLint is left with the Vue/Nuxt-specific rules Oxlint can't run. Must come last.
+  // Derived from vite.config.ts `lint` (the same block `vp lint` reads), so the two can't drift.
+  ...pluginOxlint.buildFromOxlintConfig(viteConfig.lint ?? {})
 )

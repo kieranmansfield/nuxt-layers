@@ -12,6 +12,10 @@ const _loop = {
   done: false,
 }
 
+function updateProgress(value: number): void {
+  _loop.target = Math.max(_loop.target, Math.min(Math.max(value, 0), 99))
+}
+
 /**
  * Loading state composable for app initialization and async operations
  *
@@ -76,13 +80,12 @@ export function useLoading() {
     if (isLoading.value) run()
   }
 
-  function updateProgress(value: number): void {
-    _loop.target = Math.max(_loop.target, Math.min(Math.max(value, 0), 99))
-  }
-
   function finishNow(): void {
     skipped.value = true
-    if (import.meta.client) cancelAnimationFrame(_loop.frame)
+    if (import.meta.client) {
+      cancelAnimationFrame(_loop.frame)
+      window.__coreLoading?.finish()
+    }
     _loop.frame = 0
     _loop.done = true
     progress.value = 100

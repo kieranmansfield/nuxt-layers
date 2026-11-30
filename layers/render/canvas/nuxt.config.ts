@@ -131,9 +131,7 @@ export default {}
     name: 'three-webgpu-ssr-stub',
     enforce: 'pre',
     transform(_code, id, options) {
-      if (!options?.ssr) return null
-      if (!id.includes('three.webgpu.js') && !id.includes('three.tsl.js')) return null
-      return { code: stub, map: null }
+      return options?.ssr && /three\.(webgpu|tsl)\.js/.test(id) ? { code: stub, map: null } : null
     },
   }
 }
@@ -143,7 +141,7 @@ export default defineNuxtConfig({
     name: 'canvas',
   },
 
-  compatibilityDate: '2026-06-06',
+  compatibilityDate: '2026-10-27',
 
   extends: ['../../core'],
 
@@ -155,7 +153,7 @@ export default defineNuxtConfig({
   modules: ['@tresjs/nuxt'],
 
   tres: {
-    devtools: true,
+    devtools: process.env.PLAYWRIGHT !== '1',
   },
 
   alias: {
@@ -170,7 +168,10 @@ export default defineNuxtConfig({
   vite: {
     plugins: [threeWebGPUSSRStub()],
     optimizeDeps: {
-      include: ['three', 'three/webgpu', 'three/tsl'],
+      // The /webgpu entries are only reached from client-only lazy chunks, which the dep scanner
+      // misses. Discovered at runtime, they trigger a re-bundle that leaves the open tab with two
+      // Vue copies ("Cannot read properties of null (reading 'ce')" in renderSlot).
+      include: ['three', 'three/webgpu', 'three/tsl', '@tresjs/core/webgpu'],
     },
     build: {
       target: 'esnext',

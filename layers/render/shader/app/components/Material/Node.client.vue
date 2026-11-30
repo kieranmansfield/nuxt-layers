@@ -87,6 +87,8 @@
 
   // Expose material for parent access
   defineExpose({ material })
+
+  useDisposeOnChange(material)
 </script>
 
 <template>

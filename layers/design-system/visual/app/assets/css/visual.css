@@ -4,11 +4,12 @@
 }
 
 .accent-blob {
+  opacity: var(--accent-blob-opacity, 0.25);
   transition:
     background-color 400ms ease,
     opacity 300ms ease;
 }
 
 [data-theme-transparency='reduced'] .accent-blob {
-  opacity: 0 !important;
+  opacity: 0;
 }

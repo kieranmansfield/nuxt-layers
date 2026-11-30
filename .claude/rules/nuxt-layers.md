@@ -38,6 +38,7 @@ and omits `grid`, `feeds` and the `metadata` providers.
 | `core`             | Base utilities, 404, loading screen, scroll guard, Element/ElementTw polymorphic primitives (layout/grid/spacing/sizing/surface/interaction vocabulary — inline `:style` and Tailwind-class variants), HStack/VStack/ZStack/Spacer stacks | nothing (loads @nuxt/ui, @vueuse/nuxt, @nuxtjs/device)    |
 | `seo`              | SEO: robots, sitemap, og-image, schema-org via @nuxtjs/seo                                     | `core`                                                    |
 | `scripts`          | Third-party script loading via @nuxt/scripts (analytics, GTM, embeds)                          | `core`                                                    |
+| `security`         | Opt-in nuxt-security wrapper: CSP, security headers, rate limiter, XSS validator               | `core`                                                    |
 | `typography`       | Typography components (Headline, TextStroke, CodeBlock) + useTypography, useColor              | `core`                                                    |
 | `navigation`       | Nav/header/footer, site title, links, useMastNav, useSite, useAppToast                         | `core`, `scroll`, `layout`, `typography`, `visual`        |
 | `visual`           | Accent blobs, gradients, tints, modals, picture, progress + their composables                  | `core`                                                    |
@@ -54,8 +55,10 @@ and omits `grid`, `feeds` and the `metadata` providers.
 | `database`         | Drizzle ORM + Neon Postgres connection; useSql(), useDrizzle(schema) server utils              | `core`                                                    |
 | `auth`             | nuxt-auth-utils + GitHub OAuth handler; sealed-cookie sessions, opt-in `auth` route middleware | `core`                                                    |
 | `theming`          | Design tokens and theming utilities                                                            | `core`, `typography`                                      |
-| `content`          | Nuxt Content v3 collections and components                                                     | `core`, `layout`, `visual`                                |
+| `content`          | Nuxt Content v3 collections and components                                                     | `core`, `layout`, `visual`, `project-stats`               |
+| `project-stats`    | GitHub repo + Obsidian plugin stats (cached API routes, composables, cards)                    | `core`                                                    |
 | `routing`          | Advanced routing, maintenance mode, feature flags                                              | `core`                                                    |
+| `capture`          | `kmcom-capture` CLI (Monkr-framed screenshots/videos of any site) + capture-ready client plugin | `core`                                                    |
 
 ## Alias Pattern
 

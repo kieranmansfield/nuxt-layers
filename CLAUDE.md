@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a Nuxt 4 monorepo using pnpm workspaces and Turbo for task orchestration. The project
+This is a Nuxt 4 monorepo using pnpm workspaces and Vite+ (`vp run`) for task orchestration. The project
 implements a composable layers-based architecture for building scalable Vue applications. Each layer
 is an independent package that can be used standalone or composed with others.
 
@@ -71,6 +71,7 @@ nuxt-layers/
 │   │   │       ├── openlibrary/         # Open Library provider (books, ISBNs)
 │   │   │       ├── google-books/        # Google Books provider (fallback/enrichment)
 │   │   │       └── themoviedb/          # TMDB provider (movies, TV shows; IMDB ID passthrough)
+│   │   ├── project-stats/            # GitHub repo + Obsidian plugin stats: cached API routes, cards
 │   │   ├── forms/                    # Form UI + Zod validation (depends on mailer)
 │   │   └── mailer/                   # Resend email sending + runtime config
 │   │
@@ -88,11 +89,15 @@ nuxt-layers/
 │   └── delivery/                   # Tier 7
 │       ├── seo/                      # @nuxtjs/seo wrapper (robots, sitemap, og-image, schema-org)
 │       ├── scripts/                  # @nuxt/scripts wrapper (analytics, GTM, embeds, baseline-status badge)
-│       └── feeds/                    # RSS/Atom/JSON feed generation from content collections
+│       ├── security/                 # Opt-in nuxt-security wrapper (CSP, security headers, rate limiter,
+│       │                               XSS validator) tuned so other layers don't break under it
+│       ├── feeds/                    # RSS/Atom/JSON feed generation from content collections
+│       └── capture/                  # kmcom-capture CLI: Monkr-framed screenshots + scroll videos
+│                                       of any site; client plugin signals capture-readiness
 └── packages/               # Shared utilities (placeholder)
 ```
 
-Each layer's package name (`kmcom-layer-*`, used in `pnpm --filter`/`turbo --filter`) is unchanged
+Each layer's package name (`kmcom-layer-*`, used in `pnpm --filter`/`vp run --filter`) is unchanged
 by any of this — only folder paths changed.
 
 **Open item, not yet decided:** Tier 5 (Motion) still nests its orchestrator layer as
@@ -140,7 +145,7 @@ navigation → core, scroll, layout, typography, visual
 routing → core
 
 # Tier 3 — Content
-content → core, layout, visual
+content → core, layout, visual, project-stats, animations
 
 # Tier 4 — Data
 database → core
@@ -150,6 +155,7 @@ data/metadata/providers/comicvine → metadata
 data/metadata/providers/openlibrary → metadata
 data/metadata/providers/google-books → metadata
 data/metadata/providers/themoviedb → metadata
+project-stats → core
 mailer → core
 forms → mailer
 
@@ -157,7 +163,7 @@ forms → mailer
 scroll → core, visual
 animations → scroll, transitions
 transitions → core
-page-transitions → core
+page-transitions → core, scroll
 motion → scroll, animations, transitions, page-transitions
 
 # Tier 6 — Render
@@ -167,7 +173,9 @@ shader → canvas, theming
 # Tier 7 — Delivery
 seo → core
 scripts → core
+security → core
 feeds → core, content
+capture → core
 ```
 
 **Rules:**
@@ -193,7 +201,7 @@ feeds → core, content
 - **Zod** for form validation
 - **@nuxtjs/seo** for robots, sitemap, og-image, schema-org
 - **@nuxt/scripts** for consent-aware third-party scripts
-- **Turbo** for monorepo task running
+- **Vite+** (`vp run`) for monorepo task running
 - **Vitest** for unit tests, **Playwright/Cypress** for E2E
 
 ## Path-Based Rules

@@ -1,15 +1,15 @@
 <script setup lang="ts">
-  import { TresCanvas, type TresContext, type TresRendererSetupContext } from '@tresjs/core'
+  import { TresCanvas, type TresContext } from '@tresjs/core'
+  // Not prefixed `Tres*`: Tres's isCustomElement would compile that tag to a plain element
+  import { TresCanvas as WebGPUCanvas } from '@tresjs/core/webgpu'
   import {
     ACESFilmicToneMapping,
     CineonToneMapping,
-    Color,
     LinearToneMapping,
     ReinhardToneMapping,
     SRGBColorSpace,
     type ToneMapping,
   } from 'three'
-  import * as ThreeWebGPU from 'three/webgpu'
 
   const {
     clearColor = '#000000',
@@ -32,12 +32,17 @@
     preserveDrawingBuffer?: boolean
     powerPreference?: 'default' | 'high-performance' | 'low-power'
     windowSize?: boolean
-    /** Use WebGPURenderer (required for node materials / TSL shaders) */
+    /**
+     * Use the WebGPU `TresCanvas` from `@tresjs/core/webgpu` (required for node materials / TSL
+     * shaders and the `@tresjs/post-processing/webgpu` composer). Render client-only.
+     */
     webgpu?: boolean
   }>()
 
   const emit = defineEmits<{
     ready: [context: TresContext]
+    /** No renderer could start (a `TresRendererError` from the WebGPU canvas). */
+    error: [error: Error]
   }>()
 
   const config = useAppConfig()
@@ -62,36 +67,31 @@
     return outputColorSpace === 'srgb' ? SRGBColorSpace : 'srgb-linear'
   })
 
-  const maxDpr = computed(() => {
-    const configDpr = shaderConfig.maxPixelRatio ?? 2
-    return Math.min(window.devicePixelRatio, configDpr)
-  })
+  // A [min, max] range makes Tres clamp the live devicePixelRatio, so browser zoom (which changes
+  // it) resizes the drawing buffer. A plain number freezes it at mount: zooming out then multiplies
+  // the larger CSS size by the stale ratio and overruns WebGPU's 8192px texture limit.
+  const dprRange: [number, number] = [0, shaderConfig.maxPixelRatio ?? 2]
 
-  // WebGPU renderer factory — TresJS v5 calls renderer.init() automatically
-  // when the returned object has isRenderer === true (three/webgpu Renderer base class)
-  function webgpuRendererFactory({ canvas }: TresRendererSetupContext) {
-    const r = new ThreeWebGPU.WebGPURenderer({
-      canvas: unref(canvas),
-      antialias,
-      // WebGPU has no 'default' power preference — omit to let the browser decide
-      ...(powerPreference === 'default' ? {} : { powerPreference }),
-    })
-    r.setPixelRatio(Math.min(window.devicePixelRatio, maxDpr.value))
-    r.setClearColor(new Color(clearColor))
-    r.toneMapping = resolvedToneMapping.value
-    r.outputColorSpace = resolvedColorSpace.value
-    return r
-  }
-
-  const rendererBinding = computed(() => (webgpu ? { renderer: webgpuRendererFactory } : {}))
+  const rendererError = shallowRef<Error | null>(null)
 
   function onReady(context: TresContext) {
     emit('ready', context)
   }
+
+  function onError(error: Error) {
+    rendererError.value = error
+    emit('error', error)
+  }
 </script>
 
 <template>
-  <TresCanvas
+  <div v-if="rendererError" class="shader-canvas shader-canvas--error" role="alert">
+    <slot name="fallback" :error="rendererError">
+      <p>Graphics unavailable: {{ rendererError.message }}</p>
+    </slot>
+  </div>
+  <WebGPUCanvas
+    v-else-if="webgpu"
     :clear-color
     :tone-mapping="resolvedToneMapping"
     :output-color-space="resolvedColorSpace"
@@ -101,8 +101,25 @@
     :preserve-drawing-buffer
     :power-preference
     :window-size
-    :dpr="maxDpr"
-    v-bind="rendererBinding"
+    :dpr="dprRange"
+    class="shader-canvas"
+    @ready="onReady"
+    @error="onError"
+  >
+    <slot />
+  </WebGPUCanvas>
+  <TresCanvas
+    v-else
+    :clear-color
+    :tone-mapping="resolvedToneMapping"
+    :output-color-space="resolvedColorSpace"
+    :shadows
+    :antialias
+    :alpha
+    :preserve-drawing-buffer
+    :power-preference
+    :window-size
+    :dpr="dprRange"
     class="shader-canvas"
     @ready="onReady"
   >
@@ -114,5 +131,13 @@
   .shader-canvas {
     width: 100%;
     height: 100%;
+  }
+
+  .shader-canvas--error {
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    text-align: center;
+    opacity: 0.7;
   }
 </style>

@@ -16,6 +16,10 @@ export default defineAppConfig({
     url: 'https://nuxtlayers.netlify.app/',
     author: { name: 'Kieran Mansfield' },
   },
+  // Opt in, for the demo on /theming
+  themeLayer: {
+    themeColor: { enabled: true },
+  },
   feedsLayer: {
     feed: {
       limit: 30,
@@ -42,11 +46,6 @@ export default defineAppConfig({
   },
   coreLayer: {
     name: 'My amazing Nuxt layer (overwritten)',
-    // Loading screen configuration (initial app load only)
-    loading: {
-      // Master toggle - set to false to disable completely
-      enabled: false,
-    },
     scrollGuard: {
       enabled: false,
     },

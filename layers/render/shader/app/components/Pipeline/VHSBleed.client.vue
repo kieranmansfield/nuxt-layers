@@ -1,5 +1,7 @@
 <script setup lang="ts">
-  import { floor, fract, sin, time, uniform, vec3, vec4 } from 'three/tsl'
+  // fallow-ignore-file code-duplication
+  import { floor, fract, sin, time, vec3, vec4, uv as screenUv } from 'three/tsl'
+  // Screen-space overlay: reads raw uv(), not pipeline.uvNode, so UV stages don't move it
 
   /**
    * VHS colour bleed + horizontal noise drift.
@@ -23,39 +25,13 @@
     order?: number
   }>()
 
-  const bleedNode = uniform(bleedStrength)
-  const noiseFreqNode = uniform(noiseFreq)
-  const trackingNode = uniform(trackingNoise)
-  const speedNode = uniform(speed)
-  watch(
-    () => bleedStrength,
-    (v) => {
-      bleedNode.value = v
-    }
-  )
-  watch(
-    () => noiseFreq,
-    (v) => {
-      noiseFreqNode.value = v
-    }
-  )
-  watch(
-    () => trackingNoise,
-    (v) => {
-      trackingNode.value = v
-    }
-  )
-  watch(
-    () => speed,
-    (v) => {
-      speedNode.value = v
-    }
-  )
-
-  const pipeline = useShaderPipelineContext()
+  const bleedNode = useUniformProp(() => bleedStrength)
+  const noiseFreqNode = useUniformProp(() => noiseFreq)
+  const trackingNode = useUniformProp(() => trackingNoise)
+  const speedNode = useUniformProp(() => speed)
 
   useShaderStage((prev) => {
-    const uv = pipeline.uvNode.value
+    const uv = screenUv()
     const t = time.mul(speedNode)
 
     // Horizontal tracking noise — quantised to simulate tape jitter
@@ -75,3 +51,7 @@
     return vec4(vec3(rBleed, prev.g, bBleed).mul(scanBrightness), prev.w)
   }, order)
 </script>
+
+<template>
+  <slot />
+</template>

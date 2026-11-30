@@ -3,7 +3,7 @@ export default defineNuxtConfig({
     name: 'shader',
   },
 
-  compatibilityDate: '2025-07-15',
+  compatibilityDate: '2026-10-27',
 
   extends: ['../canvas', '../../design-system/theming'],
 
@@ -17,5 +17,10 @@ export default defineNuxtConfig({
   alias: {
     '#layers/shader': import.meta.dirname,
     '#layers/shader/types': `${import.meta.dirname}/app/types`,
+  },
+
+  vite: {
+    // Only reached from client-only Effect/* chunks; see the canvas layer's optimizeDeps note
+    optimizeDeps: { include: ['@tresjs/post-processing/webgpu'] },
   },
 })

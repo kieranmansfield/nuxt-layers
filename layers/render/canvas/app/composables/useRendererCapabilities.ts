@@ -14,9 +14,12 @@ export function useRendererCapabilities() {
   const isReady = ref(false)
 
   function detectFromRenderer(renderer: WebGPURenderer | WebGLRenderer) {
+    // WebGPURenderer has no WebGL `capabilities`; it may still be running on its WebGL2 fallback
+    // backend, which only `backend.isWebGPUBackend` tells apart (the check the TresJS docs use).
     if (!('capabilities' in renderer)) {
+      const isWebGPU = 'isWebGPUBackend' in renderer.backend
       capabilities.value = {
-        backend: 'webgpu',
+        backend: isWebGPU ? 'webgpu' : 'webgl',
         maxTextureSize: 16384,
         maxTextures: 16,
         maxVertexUniforms: 256,
@@ -25,7 +28,7 @@ export function useRendererCapabilities() {
         anisotropy: 16,
         precision: 'highp',
         devicePixelRatio: renderer.getPixelRatio?.() ?? 1,
-        isWebGPU: true,
+        isWebGPU,
       }
       isReady.value = true
       return

@@ -1,0 +1,29 @@
+diff --git a/dist/index.mjs b/dist/index.mjs
+index 9dce40a..346e74a 100644
+--- a/dist/index.mjs
++++ b/dist/index.mjs
+@@ -782,14 +782,16 @@ function listenAndRestrict(server, socketPath) {
+ 			try {
+ 				fs.chmodSync(socketPath, 384);
+ 			} catch (error) {
+-				bundlerDiagnostics.NUXT_B7018({ cause: error });
+-				server.close();
+-				try {
+-					fs.rmSync(dirname(socketPath), {
+-						recursive: true,
+-						force: true
+-					});
+-				} catch {}
++				if (error.code !== "ENOENT") {
++					bundlerDiagnostics.NUXT_B7018({ cause: error });
++					server.close();
++					try {
++						fs.rmSync(dirname(socketPath), {
++							recursive: true,
++							force: true
++						});
++					} catch {}
++				}
+ 			}
+ 		});
+ 	} finally {

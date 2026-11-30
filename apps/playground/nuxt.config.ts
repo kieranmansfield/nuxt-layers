@@ -3,6 +3,7 @@ const AVAILABLE_LAYERS = [
   'core',
   'seo',
   'scripts',
+  'security',
   'typography',
   'navigation',
   'visual',
@@ -21,6 +22,7 @@ const AVAILABLE_LAYERS = [
   'content',
   'routing',
   'feeds',
+  'capture',
   'database',
   'auth',
   'metadata',
@@ -28,13 +30,18 @@ const AVAILABLE_LAYERS = [
   'metadata-openlibrary',
   'metadata-google-books',
   'metadata-tmdb',
+  'project-stats',
 ] as const
 type LayerName = (typeof AVAILABLE_LAYERS)[number]
+
+const isPlaywright = process.env.PLAYWRIGHT === '1'
+const devtoolsOptimizeDeps = isPlaywright ? [] : ['@vue/devtools-core', '@vue/devtools-kit']
 
 const LAYER_PATHS: Record<LayerName, string> = {
   core: '../../layers/core',
   seo: '../../layers/delivery/seo',
   scripts: '../../layers/delivery/scripts',
+  security: '../../layers/delivery/security',
   typography: '../../layers/design-system/typography',
   navigation: '../../layers/structure/navigation',
   visual: '../../layers/design-system/visual',
@@ -53,6 +60,7 @@ const LAYER_PATHS: Record<LayerName, string> = {
   content: '../../layers/content',
   routing: '../../layers/structure/routing',
   feeds: '../../layers/delivery/feeds',
+  capture: '../../layers/delivery/capture',
   database: '../../layers/data/database',
   auth: '../../layers/data/auth',
   metadata: '../../layers/data/metadata',
@@ -60,6 +68,7 @@ const LAYER_PATHS: Record<LayerName, string> = {
   'metadata-openlibrary': '../../layers/data/metadata/providers/openlibrary',
   'metadata-google-books': '../../layers/data/metadata/providers/google-books',
   'metadata-tmdb': '../../layers/data/metadata/providers/themoviedb',
+  'project-stats': '../../layers/data/project-stats',
 }
 
 // Nuxt resolves each layer's own `extends` transitively, so dependencies are NOT listed here.
@@ -78,14 +87,14 @@ function resolveExtendedLayers(): string[] {
     return AVAILABLE_LAYERS.map((name) => LAYER_PATHS[name])
   }
 
-  const requested = layersEnv
-    .split(',')
-    .map((s) => s.trim().toLowerCase() as LayerName)
-    .filter((name) => AVAILABLE_LAYERS.includes(name))
-
-  return AVAILABLE_LAYERS.filter((name) => requested.includes(name)).map(
-    (name) => LAYER_PATHS[name]
+  const requested = new Set(
+    layersEnv
+      .split(',')
+      .map((s) => s.trim().toLowerCase() as LayerName)
+      .filter((name) => AVAILABLE_LAYERS.includes(name))
   )
+
+  return AVAILABLE_LAYERS.filter((name) => requested.has(name)).map((name) => LAYER_PATHS[name])
 }
 
 export default defineNuxtConfig({
@@ -93,18 +102,19 @@ export default defineNuxtConfig({
   extends: resolveExtendedLayers(),
   // App-level choices (previously forced on every consumer by the core layer)
   future: { compatibilityVersion: 5 },
-  devtools: { enabled: true, vscode: { enabled: true } },
+  // Off under Playwright: devtools injects its own dialogs/panels into every page
+  devtools: {
+    enabled: !isPlaywright,
+    viteInspect: !isPlaywright,
+    vscode: { enabled: !isPlaywright },
+  },
   css: ['~/assets/css/playground.css'],
+  ogImage: { zeroRuntime: isPlaywright },
+  // The seo layer ships an empty site name, which leaves `%siteName` unresolved in page titles
+  site: { name: 'Nuxt Layers Playground', url: 'https://nuxtlayers.netlify.app' },
 
-  routeRules: {
-    '/_studio/**': { redirect: '/' },
-  },
-
-  // The content layer loads nuxt-studio whenever it's installed. The playground deploy has no
-  // Studio OAuth app, so keep Studio to `pnpm dev` (local file editing) only.
-  $production: {
-    studio: false,
-  },
+  // The content layer loads nuxt-studio whenever it's installed; the playground doesn't need it.
+  studio: false,
 
   // TresJS components (Tres*, primitive) must be excluded from Vue component
   // resolution — they're handled by TresJS's custom renderer. @tresjs/nuxt sets
@@ -149,8 +159,7 @@ export default defineNuxtConfig({
       // and throws "does not provide an export named 'default'".
       // include: ['slugify'],
       include: [
-        '@vue/devtools-core',
-        '@vue/devtools-kit',
+        ...devtoolsOptimizeDeps,
         'locomotive-scroll',
         'slugify',
         'three',
@@ -158,6 +167,11 @@ export default defineNuxtConfig({
         'three/webgpu',
         '@unhead/schema-org/vue',
         'baseline-status',
+        // Only reached through lazy page chunks, which the dep scanner misses. Discovered at
+        // runtime instead, they trigger a re-bundle that strands the open tab on stale chunks
+        // (two Vue copies → hydration mismatch, "useHead() was called without provide context")
+        '@tresjs/cientos',
+        'zod',
       ],
     },
     ssr: {
@@ -178,8 +192,7 @@ export default defineNuxtConfig({
         // is always re-run when the cache is cleared.
         // include: ['slugify'],
         include: [
-          '@vue/devtools-core',
-          '@vue/devtools-kit',
+          ...devtoolsOptimizeDeps,
           'locomotive-scroll',
           'slugify',
           'three',
@@ -232,6 +245,8 @@ export default defineNuxtConfig({
 
   modules: [
     '@netlify/nuxt',
+    // Dev-only (no-op in builds): hydration-mismatch diffs, web vitals, third-party script audit
+    '@nuxt/hints',
     '@nuxt/ui',
     '@nuxt/test-utils/module',
     '@vueuse/nuxt',

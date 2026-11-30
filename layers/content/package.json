@@ -5,12 +5,9 @@
   "main": "./nuxt.config.mjs",
   "scripts": {
     "typecheck": "vue-tsc --noEmit -p ../../tsconfig.typecheck.json",
-    "dev": "nuxi dev .playground",
     "dev:content": "CONTENT_STANDALONE=true nuxi dev",
-    "dev:prepare": "nuxt prepare .playground",
     "build": "CONTENT_STANDALONE=true nuxi build",
     "generate": "CONTENT_STANDALONE=true nuxi generate",
-    "preview": "nuxt preview .playground",
     "lint": "eslint .",
     "content:format": "node scripts/format-content.mjs",
     "content:format:check": "node scripts/format-content.mjs --check"
@@ -19,11 +16,8 @@
     "@nuxt/content": "catalog:"
   },
   "dependencies": {
-    "better-sqlite3": "catalog:",
-    "zod": "catalog:conflicts_zod_h4_3_6",
-    "zod-to-json-schema": "catalog:conflicts_zod-to-json-schema_h3_25_1"
+    "@iconify-json/logos": "catalog:",
+    "better-sqlite3": "catalog:"
   },
-  "optionalDependencies": {
-    "nuxt-studio": "^1.7.0"
-  }
+  "optionalDependencies": {}
 }

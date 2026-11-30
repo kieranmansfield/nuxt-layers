@@ -51,8 +51,8 @@
   const currentVariant = ref(variant)
   const nextVariant = ref<string | undefined>(undefined)
 
-  function setCurrentPreset(preset: Component | null, presetVariant: string | undefined) {
-    currentPreset.value = preset
+  function setCurrentPreset(next: Component | null, presetVariant: string | undefined) {
+    currentPreset.value = next
     currentVariant.value = presetVariant
   }
 
@@ -74,6 +74,10 @@
     updateMaterialNode()
   }
 
+  // ShaderBackground parks its loop offscreen and under reduced motion, so ask it for a
+  // frame whenever the graph changes in place (same material object, new colorNode).
+  const background = useTemplateRef<{ kick: () => void }>('background')
+
   function updateMaterialNode() {
     if (isTransitioning.value && currentNode && nextNode) {
       material.colorNode = tslMix(currentNode, nextNode, transitionProgress)
@@ -82,13 +86,15 @@
       material.colorNode = currentNode
       material.needsUpdate = true
     }
+    background.value?.kick()
   }
 
-  // Watch preset (or variant) changes for crossfade
+  // Watch preset (or variant) changes for crossfade. Multi-source: Vue only fires when one
+  // of them actually changed.
   watch(
-    () => [preset, variant] as const,
-    async ([newPreset, newVariant], [oldPreset, oldVariant]) => {
-      if (!newPreset || (newPreset === oldPreset && newVariant === oldVariant)) return
+    [() => preset, () => variant],
+    async ([newPreset, newVariant]) => {
+      if (!newPreset) return
 
       if (!currentPreset.value) {
         // First preset — no transition (setter call sidesteps the null-narrowing
@@ -133,7 +139,19 @@
 </script>
 
 <template>
-  <ShaderBackground :material :clear-color :tone-mapping :fixed :z-index :pointer-events />
+  <ShaderBackground
+    ref="background"
+    :material
+    :clear-color
+    :tone-mapping
+    :fixed
+    :z-index
+    :pointer-events
+  >
+    <template v-if="$slots.fallback" #fallback>
+      <slot name="fallback" />
+    </template>
+  </ShaderBackground>
 
   <!-- Render current preset (invisible — just registers its TSL node). Keyed by variant: a
        preset builds its graph once, so a new variant needs a fresh instance, the same way a

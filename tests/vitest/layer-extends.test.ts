@@ -42,12 +42,12 @@ function closure(dir: string, seen = new Set<string>()): Set<string> {
 
 // Nuxt's default component naming: path segments under components/ PascalCased, `index`
 // dropped, and a file name that already starts with its directory prefix not repeated.
-const pascal = (s: string) => s.replace(/(^|[-_])(\w)/g, (_, __, c: string) => c.toUpperCase())
+const pascal = (s: string) => s.replaceAll(/(^|[-_])(\w)/g, (_, __, c: string) => c.toUpperCase())
 function componentName(rel: string): string {
   const parts = rel
     .replace(/(\.client|\.server)?\.vue$/, '')
     .split('/')
-    .map(pascal)
+    .map((s) => pascal(s))
   const file = parts.pop()!
   const prefix = parts.join('')
   if (/^index$/i.test(file)) return prefix
@@ -124,7 +124,10 @@ describe('layer extends', () => {
   it('every package.json export points at an existing layer config', () => {
     const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
     for (const target of Object.values<string>(pkg.exports)) {
-      expect(existsSync(join(root, target)), target).toBe(true)
+      // nuxt.config.mjs entrypoints are gitignored and generated from .ts at prepack
+      // (scripts/generate-layer-configs.mjs), so a clean checkout only has the source.
+      const source = join(root, target.replace(/nuxt\.config\.mjs$/, 'nuxt.config.ts'))
+      expect(existsSync(source), target).toBe(true)
     }
   })
 

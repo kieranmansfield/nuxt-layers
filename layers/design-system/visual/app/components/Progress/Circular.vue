@@ -4,8 +4,9 @@
     size = 120,
     strokeWidth = 8,
     showPercentage = true,
-    colors = ['var(--color-primary-500)', 'rgb(168, 85, 247)', 'rgb(236, 72, 153)'],
-    bgColor = 'rgb(31, 41, 55)',
+    colors = ['var(--ui-primary)', 'var(--ui-secondary)', 'var(--ui-info)'],
+    bgColor = 'var(--ui-bg-accented)',
+    label = 'Progress',
   } = defineProps<{
     progress: number
     size?: number
@@ -13,19 +14,37 @@
     showPercentage?: boolean
     colors?: [string, string, string]
     bgColor?: string
+    /** Accessible name announced with the value. */
+    label?: string
   }>()
 
-  const percentage = computed(() => Math.round(progress * 100))
+  const value = computed(() => Math.min(1, Math.max(0, progress)))
+  const percentage = computed(() => Math.round(value.value * 100))
   const radius = computed(() => (size - strokeWidth) / 2)
   const circumference = computed(() => 2 * Math.PI * radius.value)
-  const strokeDasharray = computed(() => `${progress * circumference.value} ${circumference.value}`)
+  const strokeDasharray = computed(
+    () => `${value.value * circumference.value} ${circumference.value}`
+  )
 
   const gradientId = `progress-circular-gradient-${useId()}`
 </script>
 
 <template>
-  <div class="progress-circular relative inline-flex items-center justify-center">
-    <svg :width="size" :height="size" class="-rotate-90" :viewBox="`0 0 ${size} ${size}`">
+  <div
+    class="progress-circular relative inline-flex items-center justify-center"
+    role="progressbar"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    :aria-valuenow="percentage"
+    :aria-label="label"
+  >
+    <svg
+      :width="size"
+      :height="size"
+      class="-rotate-90"
+      :viewBox="`0 0 ${size} ${size}`"
+      aria-hidden="true"
+    >
       <circle
         :cx="size / 2"
         :cy="size / 2"
@@ -55,6 +74,7 @@
     </svg>
     <span
       v-if="showPercentage"
+      aria-hidden="true"
       class="absolute inset-0 flex items-center justify-center text-2xl font-bold tabular-nums"
     >
       {{ percentage }}%

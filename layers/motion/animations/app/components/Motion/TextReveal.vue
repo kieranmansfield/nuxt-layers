@@ -29,11 +29,12 @@
     start?: string
   }>()
 
-  // Swapped to a plain span after mount: the server can't know the preference, so deciding in
-  // render would mismatch on hydration.
+  // Plain span on the server and first client render (so hydration matches); the v-gsap span
+  // mounts after that only when motion is allowed. Mounting it first and swapping it out under
+  // reduced motion left the directive's ScrollTrigger and SplitText alive on a detached node.
   const reduced = useReducedMotion()
-  const isStatic = ref(false)
-  onMounted(() => (isStatic.value = reduced.value))
+  const animate = ref(false)
+  onMounted(() => (animate.value = !reduced.value))
 
   const animBinding = computed(() => ({
     y: 40,
@@ -48,7 +49,7 @@
 </script>
 
 <template>
-  <span v-if="isStatic" class="motion-text-reveal">{{ text }}</span>
+  <span v-if="!animate" class="motion-text-reveal">{{ text }}</span>
   <span
     v-else-if="type === 'chars'"
     v-gsap.whenVisible.once.splitText.chars.from="animBinding"

@@ -1,6 +1,5 @@
 <script setup lang="ts">
   import {
-    createAmbientUniforms,
     createAuroraColorNode,
     createFlowColorNode,
     createGradientMeshColorNode,
@@ -8,6 +7,11 @@
     createOceanColorNode,
     type AmbientUniforms,
   } from '#layers/shader/app/composables/useAmbientMaterials'
+  import {
+    AMBIENT_PRESET_DEFAULTS,
+    type AmbientPresetProps,
+    useAmbientPreset,
+  } from '../../composables/useAmbientPreset'
   import type { TSLNode } from '#layers/shader/app/types/tsl'
 
   /**
@@ -17,17 +21,11 @@
    */
   type AmbientVariant = 'aurora' | 'flow' | 'gradient-mesh' | 'nebula' | 'ocean'
 
-  const {
-    variant = 'aurora',
-    speed = 1.0,
-    intensity = 1.0,
-    mouseInteraction = true,
-  } = defineProps<{
-    variant?: AmbientVariant
-    speed?: number
-    intensity?: number
-    mouseInteraction?: boolean
-  }>()
+  // eslint-disable-next-line vue/define-props-destructuring, vue/no-unused-properties -- useAmbientPreset reads the whole reactive props object
+  const props = withDefaults(defineProps<AmbientPresetProps & { variant?: AmbientVariant }>(), {
+    ...AMBIENT_PRESET_DEFAULTS,
+    variant: 'aurora',
+  })
 
   const emit = defineEmits<{
     node: [colorNode: TSLNode]
@@ -44,46 +42,10 @@
     ocean: { colorNode: createOceanColorNode, mouseStrength: 0.5 },
   }
 
-  const look = VARIANTS[variant]
-  const uniforms = createAmbientUniforms({ speed, intensity, mouseInteraction })
-  const colorNode = look.colorNode(uniforms)
-
-  try {
-    const runtime = useShaderRuntimeContext()
-    watch(
-      () => [runtime.mouse.mouseX.value, runtime.mouse.mouseY.value],
-      ([mx, my]) => {
-        uniforms.mouseX.value = mx ?? 0.5
-        uniforms.mouseY.value = my ?? 0.5
-      },
-      { immediate: true }
-    )
-  } catch {
-    // No runtime -- mouse can be set externally
-  }
-
-  // Props update uniforms, so changing them never recompiles the shader
-  watch(
-    () => speed,
-    (v) => {
-      uniforms.speed.value = v
-    }
-  )
-  watch(
-    () => intensity,
-    (v) => {
-      uniforms.intensity.value = v
-    }
-  )
-  watch(
-    () => mouseInteraction,
-    (v) => {
-      uniforms.mouseStrength.value = v ? look.mouseStrength : 0
-    }
-  )
+  const look = VARIANTS[props.variant]
+  const { uniforms, colorNode } = useAmbientPreset(look.colorNode, props, look.mouseStrength)
 
   emit('node', colorNode)
-
   defineExpose({ uniforms, colorNode })
 </script>
 

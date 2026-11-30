@@ -20,9 +20,14 @@
     'rotate',
   ]
 
-  const countKey = ref(0)
+  type Counter = { restart: () => void } | null
+  const counters = [
+    useTemplateRef<Counter>('countA'),
+    useTemplateRef<Counter>('countB'),
+    useTemplateRef<Counter>('countC'),
+  ]
   function replayCount() {
-    countKey.value++
+    for (const c of counters) c.value?.restart()
   }
 </script>
 
@@ -48,6 +53,10 @@
           <UButton size="lg" variant="ghost" to="/motion-interactions">
             <UIcon name="i-lucide-mouse-pointer-2" class="mr-2" />
             Interactions Showcase
+          </UButton>
+          <UButton size="lg" variant="ghost" to="/flip-views">
+            <UIcon name="i-lucide-layout-list" class="mr-2" />
+            Flip Views
           </UButton>
         </div>
       </DemoPageHero>
@@ -166,7 +175,7 @@
           <div
             v-for="i in 8"
             :key="i"
-            class="border-accented text-highlighted flex aspect-square items-center justify-center rounded-2xl border bg-linear-to-br from-[var(--ui-bg-accented)] to-[var(--ui-bg-muted)] text-3xl font-bold"
+            class="border-accented text-highlighted flex aspect-square items-center justify-center rounded-2xl border bg-linear-to-br from-(--ui-bg-accented) to-(--ui-bg-muted) text-3xl font-bold"
           >
             {{ i }}
           </div>
@@ -175,19 +184,19 @@
         <div class="mx-auto grid max-w-3xl gap-6 text-center sm:grid-cols-3">
           <div class="bg-accented border-accented rounded-2xl border p-8">
             <p class="text-primary text-4xl font-black">
-              <MotionCountUp :key="`a-${countKey}`" :to="142" suffix="" />
+              <MotionCountUp ref="countA" :to="142" suffix="" />
             </p>
             <p class="text-muted mt-2 text-sm">TSL pipeline blocks</p>
           </div>
           <div class="bg-accented border-accented rounded-2xl border p-8">
             <p class="text-primary text-4xl font-black">
-              <MotionCountUp :key="`b-${countKey}`" :to="21" />
+              <MotionCountUp ref="countB" :to="21" />
             </p>
             <p class="text-muted mt-2 text-sm">Layers in the monorepo</p>
           </div>
           <div class="bg-accented border-accented rounded-2xl border p-8">
             <p class="text-primary text-4xl font-black">
-              <MotionCountUp :key="`c-${countKey}`" :to="60" suffix="fps" />
+              <MotionCountUp ref="countC" :to="60" suffix="fps" />
             </p>
             <p class="text-muted mt-2 text-sm">Target frame rate</p>
           </div>
@@ -232,6 +241,7 @@
             icon: 'i-lucide-mouse-pointer-2',
           },
           { label: 'MarqueeText', to: '/marquee-text', icon: 'i-lucide-text-cursor-input' },
+          { label: 'Flip Views', to: '/flip-views', icon: 'i-lucide-layout-list' },
           { label: 'Motion Layer', to: '/motion', icon: 'i-lucide-sparkles' },
         ]"
       />

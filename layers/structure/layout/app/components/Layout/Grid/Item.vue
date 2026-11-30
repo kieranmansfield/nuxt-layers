@@ -17,6 +17,7 @@
    * @prop {string} density - Vertical rhythm: compact (2px), normal (4px), relaxed (8px)
    * @prop {LayerName} layer - Semantic layer: back, mid, front, top
    * @prop {BleedDirection} bleed - Edge bleed: left, right, both
+   * @prop {boolean} containment - Make the item a container (`@container/item`) for container-query utilities (default: false)
    *
    * @example
    * <BaseGridItem
@@ -63,6 +64,7 @@
     density?: Density
     layer?: LayerName
     bleed?: BleedDirection
+    containment?: boolean
   }
 
   const {
@@ -79,6 +81,7 @@
     density: densityProp = undefined,
     layer = undefined,
     bleed = undefined,
+    containment = false,
   } = defineProps<Props>()
 
   // Get preset configuration if preset prop is provided
@@ -117,6 +120,7 @@
   const classes = computed(() =>
     buildGridPlacementClasses({
       container: container.value,
+      containment,
     })
   )
 </script>
@@ -147,10 +151,10 @@
 
   @media (width >= 80rem) {
     .gi-placed {
-      grid-row: var(--_lg-rs, var(--_md-rs, var(--_rs, auto))) / span
-        var(--_lg-re, var(--_md-re, var(--_re, 1)));
-      grid-column: var(--_lg-cs, var(--_md-cs, var(--_cs, auto))) / span
-        var(--_lg-ce, var(--_md-ce, var(--_ce, 1)));
+      grid-row: var(--_xl-rs, var(--_md-rs, var(--_rs, auto))) / span
+        var(--_xl-re, var(--_md-re, var(--_re, 1)));
+      grid-column: var(--_xl-cs, var(--_md-cs, var(--_cs, auto))) / span
+        var(--_xl-ce, var(--_md-ce, var(--_ce, 1)));
     }
   }
 </style>
