@@ -38,6 +38,6 @@ export type SiteConfig = {
   image?: string
   /** Path to the favicon (default: "/favicon.ico") */
   favicon?: string
-  /** Copyright string — auto-generated from author.name + year if omitted */
+  /** Copyright string; "{year}" becomes the current year. Auto-generated from author.name + year if omitted */
   copyright?: string
 }
