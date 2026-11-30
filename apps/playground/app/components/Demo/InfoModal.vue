@@ -4,11 +4,15 @@
     title = 'Information',
     body = '',
     icon = 'lucide:info',
+    size = 'md',
+    variant = 'dialog',
   } = defineProps<{
     open?: boolean
     title?: string
     body?: string
     icon?: string
+    size?: 'sm' | 'md' | 'lg' | 'xl' | 'full'
+    variant?: 'dialog' | 'fullscreen' | 'sheet' | 'drawer'
   }>()
 
   const emit = defineEmits<{
@@ -21,7 +25,8 @@
   <BaseModal
     :open
     :title
-    size="md"
+    :size
+    :variant
     @update:open="($event) => emit('update:open', $event)"
     @close="() => emit('close')"
   >
