@@ -172,6 +172,9 @@ export default defineConfig({
         plugins: [vue()],
         resolve: {
           alias: {
+            '#layers/core/types': fileURLToPath(
+              new URL('./layers/core/app/types', import.meta.url)
+            ),
             '#layers/core': fileURLToPath(new URL('./layers/core', import.meta.url)),
             '#components': fileURLToPath(
               new URL('./tests/stubs/nuxt-components.ts', import.meta.url)

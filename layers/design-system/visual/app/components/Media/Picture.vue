@@ -19,9 +19,58 @@
     provider,
     preset,
     densities,
+    ratio,
+    radius = 'none',
+    hover = 'none',
     class: wrapperClass = '',
     imgClass = '',
   } = defineProps<PictureProps>()
+
+  const RATIOS: Record<string, string> = {
+    square: '1 / 1',
+    video: '16 / 9',
+    portrait: '3 / 4',
+    landscape: '4 / 3',
+  }
+  const RADII = {
+    none: '',
+    sm: 'rounded-sm',
+    md: 'rounded-md',
+    lg: 'rounded-lg',
+    xl: 'rounded-xl',
+    full: 'rounded-full',
+  } as const
+  const HOVER_FRAME = {
+    none: '',
+    zoom: 'group',
+    lift: 'motion-safe:transition-transform motion-safe:duration-fast motion-safe:hover:-translate-y-1',
+    dim: 'group',
+  } as const
+  const HOVER_IMG = {
+    none: '',
+    zoom: 'motion-safe:transition-transform motion-safe:duration-slow motion-safe:ease-emphasized motion-safe:group-hover:scale-105',
+    lift: '',
+    dim: 'transition-opacity duration-fast group-hover:opacity-80',
+  } as const
+
+  // A frame (ratio, radius or hover) clips the picture and makes the img fill it
+  const framed = computed(() => !!ratio || radius !== 'none' || hover !== 'none')
+  const frameClass = computed(() =>
+    [
+      framed.value && 'block overflow-hidden',
+      RADII[radius],
+      HOVER_FRAME[hover],
+      wrapperClass,
+    ]
+      .filter(Boolean)
+      .join(' ')
+  )
+  const frameStyle = computed(() =>
+    ratio ? { aspectRatio: RATIOS[ratio] ?? ratio } : undefined
+  )
+  const imgClasses = computed(() =>
+    [framed.value && 'size-full object-cover', HOVER_IMG[hover], imgClass].filter(Boolean).join(' ')
+  )
 
   const { sizesString, computedFormat } = usePicture(
     () => sizes,
@@ -50,8 +99,9 @@
     :loading
     :fetchpriority
     :decoding
-    :class="wrapperClass"
-    :img-attrs="{ class: imgClass }"
+    :class="frameClass"
+    :style="frameStyle"
+    :img-attrs="{ class: imgClasses }"
     v-bind="{ ...optional, ...$attrs }"
   />
 </template>
