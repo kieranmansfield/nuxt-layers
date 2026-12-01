@@ -17,12 +17,18 @@ describe('TypographyTextStroke', () => {
   })
 
   it('falls back to the text prop', () => {
-    expect(mount(TextStroke, { props: { text: 'Prop' } }).find('.sr-only').text()).toBe('Prop')
+    expect(
+      mount(TextStroke, { props: { text: 'Prop' } })
+        .find('.sr-only')
+        .text()
+    ).toBe('Prop')
   })
 
   it('maps tone to a stroke colour; strokeColor wins', () => {
     const stroke = (props: Record<string, unknown>) =>
-      mount(TextStroke, { props: { text: 'x', ...props } }).find('text[stroke]').attributes('stroke')
+      mount(TextStroke, { props: { text: 'x', ...props } })
+        .find('text[stroke]')
+        .attributes('stroke')
     expect(stroke({})).toBe('currentColor')
     expect(stroke({ tone: 'primary' })).toBe('var(--ui-primary)')
     expect(stroke({ tone: 'primary', strokeColor: 'red' })).toBe('red')

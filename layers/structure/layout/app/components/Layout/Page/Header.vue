@@ -82,7 +82,9 @@
         <slot name="back"><UButton :to="back" variant="ghost" icon="i-lucide-arrow-left" /></slot>
       </div>
       <div>
-        <h1 :class="cls.title"><slot name="title">{{ title }}</slot></h1>
+        <h1 :class="cls.title">
+          <slot name="title">{{ title }}</slot>
+        </h1>
         <p v-if="hasDescription" :class="cls.description">
           <slot name="description">{{ description }}</slot>
         </p>

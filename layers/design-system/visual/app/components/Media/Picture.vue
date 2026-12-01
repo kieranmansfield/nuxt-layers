@@ -56,18 +56,11 @@
   // A frame (ratio, radius or hover) clips the picture and makes the img fill it
   const framed = computed(() => !!ratio || radius !== 'none' || hover !== 'none')
   const frameClass = computed(() =>
-    [
-      framed.value && 'block overflow-hidden',
-      RADII[radius],
-      HOVER_FRAME[hover],
-      wrapperClass,
-    ]
+    [framed.value && 'block overflow-hidden', RADII[radius], HOVER_FRAME[hover], wrapperClass]
       .filter(Boolean)
       .join(' ')
   )
-  const frameStyle = computed(() =>
-    ratio ? { aspectRatio: RATIOS[ratio] ?? ratio } : undefined
-  )
+  const frameStyle = computed(() => (ratio ? { aspectRatio: RATIOS[ratio] ?? ratio } : undefined))
   const imgClasses = computed(() =>
     [framed.value && 'size-full object-cover', HOVER_IMG[hover], imgClass].filter(Boolean).join(' ')
   )
