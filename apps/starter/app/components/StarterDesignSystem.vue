@@ -380,11 +380,13 @@
 
             <template #footer>
               <TypographyCodeBlock language="vue" class="text-sm">
-                {{ `
+                {{
+                  `
                 <h1 class="text-8xl font-bold">
                   <TypographyTextStroke text="Hello" :stroke-width="2" stroke-color="red" />
                 </h1>
-                ` }}
+                `
+                }}
               </TypographyCodeBlock>
             </template>
           </UCard>
@@ -1330,11 +1332,11 @@
             </div>
 
             <template #footer>
-              <TypographyCodeBlock language="vue" class="text-sm"
-                >{{ `<MotionParallax :speed="0.3" :rotate="10">
+              <TypographyCodeBlock language="vue" class="text-sm">{{
+                `<MotionParallax :speed="0.3" :rotate="10">
                   <NuxtImg src="/hero.jpg" class="size-full object-cover" /> </MotionParallax
-                >` }}</TypographyCodeBlock
-              >
+                >`
+              }}</TypographyCodeBlock>
             </template>
           </UCard>
 
@@ -1397,11 +1399,11 @@
             </div>
 
             <template #footer>
-              <TypographyCodeBlock language="vue" class="text-sm"
-                >{{ `<MotionVelocityEffect effect="skew" :intensity="5">
+              <TypographyCodeBlock language="vue" class="text-sm">{{
+                `<MotionVelocityEffect effect="skew" :intensity="5">
                   <h1 class="text-6xl font-black">Fast Scroll</h1> </MotionVelocityEffect
-                >` }}</TypographyCodeBlock
-              >
+                >`
+              }}</TypographyCodeBlock>
             </template>
           </UCard>
 
@@ -1447,8 +1449,8 @@
             </div>
 
             <template #footer>
-              <TypographyCodeBlock language="vue" class="text-sm"
-                >{{ `<MotionStaggered
+              <TypographyCodeBlock language="vue" class="text-sm">{{
+                `<MotionStaggered
                   class="grid grid-cols-3 gap-4"
                   preset="rise"
                   :stagger="100"
@@ -1459,8 +1461,8 @@
                     :key="post.id"
                     v-bind="post"
                   /> </MotionStaggered
-                >` }}</TypographyCodeBlock
-              >
+                >`
+              }}</TypographyCodeBlock>
             </template>
           </UCard>
 
@@ -1679,11 +1681,13 @@
 
             <template #footer>
               <TypographyCodeBlock language="vue" class="text-sm">
-                {{ `<HoverDimGroup class="flex gap-6">
+                {{
+                  `<HoverDimGroup class="flex gap-6">
                   <a href="/home">Home</a>
                   <a href="/about">About</a>
                   <a href="/contact">Contact</a> </HoverDimGroup
-                >` }}
+                >`
+                }}
               </TypographyCodeBlock>
             </template>
           </UCard>
