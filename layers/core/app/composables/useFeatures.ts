@@ -196,7 +196,7 @@ export function useFeatures() {
     )
 
     // Detect image formats asynchronously
-    Promise.all([checkImageFormat('webp'), checkImageFormat('avif')]).then(([webp, avif]) => {
+    void Promise.all([checkImageFormat('webp'), checkImageFormat('avif')]).then(([webp, avif]) => {
       features.value.webp = webp
       features.value.avif = avif
     })

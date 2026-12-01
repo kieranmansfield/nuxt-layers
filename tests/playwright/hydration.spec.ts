@@ -5,7 +5,7 @@ import { expect, test, type Page } from '@playwright/test'
 // Vue only logs hydration mismatches to the console (warn per node, error summary), so a
 // page can render fine and still fail to hydrate cleanly. Status/heading smoke tests miss
 // that — this spec fails on any hydration console message or uncaught page error instead.
-const pagesDir = resolve(__dirname, '../../apps/playground/app/pages')
+const pagesDir = resolve(import.meta.dirname, '../../apps/playground/app/pages')
 const routes = readdirSync(pagesDir)
   .filter((f) => f.endsWith('.vue'))
   .map((f) => (f === 'index.vue' ? '/' : `/${f.replace(/\.vue$/, '')}`))

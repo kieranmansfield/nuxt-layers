@@ -25,7 +25,7 @@
     "nuxt": "catalog:",
     "three": "catalog:",
     "vue": "catalog:",
-    "vue-router": "catalog:conflicts_conflicts_vue-router_5_1_0_h5_1_0",
+    "vue-router": "catalog:",
     "zod": "catalog:conflicts_conflicts_zod_h4_3_6_h4_4_3"
   }
 }

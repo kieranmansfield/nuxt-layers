@@ -17,7 +17,8 @@ const cachedRepoStats = defineCachedFunction(
 )
 
 export default defineEventHandler((event) => {
-  const slug = parseGithubRepo(String(getQuery(event).repo ?? ''))
+  const { repo } = getQuery(event)
+  const slug = parseGithubRepo(typeof repo === 'string' ? repo : '')
   if (!slug) {
     throw createError({ statusCode: 400, statusMessage: 'Expected ?repo=owner/name' })
   }

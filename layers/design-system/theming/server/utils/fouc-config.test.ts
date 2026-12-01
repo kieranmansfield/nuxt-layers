@@ -73,6 +73,7 @@ describe('buildThemeInitScript', () => {
   })
 
   it('produces valid, evaluable JavaScript', () => {
+    // oxlint-disable-next-line typescript/no-implied-eval -- parsing the inlined script is the test
     expect(() => new Function(script)).not.toThrow()
   })
 })

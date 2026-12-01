@@ -3,8 +3,6 @@
 
   defineOptions({ inheritAttrs: false })
 
-  type Tone = 'current' | 'primary' | 'muted' | 'highlighted'
-
   const {
     text,
     strokeWidth = 1.5,
@@ -24,7 +22,10 @@
     linejoin?: 'round' | 'miter' | 'bevel'
     as?: string
   }>()
+
   const slots = defineSlots<{ default?: () => VNode[] }>()
+
+  type Tone = 'current' | 'primary' | 'muted' | 'highlighted'
 
   const TONES: Record<Tone, string> = {
     current: 'currentColor',
@@ -93,7 +94,7 @@
         y="0"
         dominant-baseline="text-before-edge"
         fill="none"
-        :stroke="stroke"
+        :stroke
         :stroke-width="effectiveStrokeWidth * 2"
         :stroke-linejoin="linejoin"
         vector-effect="non-scaling-stroke"
@@ -110,7 +111,7 @@
         y="0"
         dominant-baseline="text-before-edge"
         :fill
-        :stroke="stroke"
+        :stroke
         :stroke-width="effectiveStrokeWidth"
         :stroke-linejoin="linejoin"
         vector-effect="non-scaling-stroke"

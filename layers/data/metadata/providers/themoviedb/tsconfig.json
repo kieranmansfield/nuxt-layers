@@ -1,5 +1,13 @@
 {
   "extends": "../../../../../apps/playground/tsconfig.json",
-  "compilerOptions": { "strict": true },
+  "compilerOptions": {
+    "strict": true
+  },
+  "references": [
+    { "path": "../../../../../apps/playground/.nuxt/tsconfig.app.json" },
+    { "path": "../../../../../apps/playground/.nuxt/tsconfig.server.json" },
+    { "path": "../../../../../apps/playground/.nuxt/tsconfig.shared.json" },
+    { "path": "../../../../../apps/playground/.nuxt/tsconfig.node.json" }
+  ],
   "exclude": ["node_modules"]
 }

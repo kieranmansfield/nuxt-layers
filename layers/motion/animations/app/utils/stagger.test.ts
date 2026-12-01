@@ -16,7 +16,7 @@ describe('staggerSteps', () => {
   it('uses every step exactly once for random', () => {
     let seed = 0.3
     const steps = staggerSteps(6, 'random', () => (seed = (seed * 9301 + 0.49297) % 1))
-    expect([...steps].sort()).toEqual([0, 1, 2, 3, 4, 5])
+    expect(steps.toSorted((a, b) => a - b)).toEqual([0, 1, 2, 3, 4, 5])
   })
 })
 

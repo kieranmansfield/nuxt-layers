@@ -122,7 +122,7 @@ export function useCache() {
 
   // Check offline readiness on mount
   if (import.meta.client) {
-    checkOfflineReady()
+    void checkOfflineReady()
   }
 
   return {

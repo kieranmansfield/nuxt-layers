@@ -56,7 +56,6 @@
     if (!import.meta.dev || !snap) return
     const parent = root.value?.parentElement
     if (parent && !getComputedStyle(parent).display.includes('grid'))
-      // eslint-disable-next-line no-console -- dev-only misuse hint
       console.warn('[core] <HStack snap> needs a grid parent to inherit column tracks from.')
   })
 </script>

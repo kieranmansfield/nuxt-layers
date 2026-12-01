@@ -13,7 +13,8 @@ const cachedPluginStats = defineCachedFunction((id: string) => fetchObsidianPlug
 })
 
 export default defineEventHandler((event) => {
-  const id = String(getQuery(event).id ?? '').trim()
+  const { id: rawId } = getQuery(event)
+  const id = typeof rawId === 'string' ? rawId.trim() : ''
   if (!isObsidianPluginId(id)) {
     throw createError({ statusCode: 400, statusMessage: 'Expected ?id=<plugin-id>' })
   }

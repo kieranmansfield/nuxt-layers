@@ -3,6 +3,11 @@
   "compilerOptions": {
     "strict": true
   },
-  "include": ["app/composables/**/*.ts", "app/components/**/*.vue", "app/types/**/*.ts"],
+  "references": [
+    { "path": "../../../apps/playground/.nuxt/tsconfig.app.json" },
+    { "path": "../../../apps/playground/.nuxt/tsconfig.server.json" },
+    { "path": "../../../apps/playground/.nuxt/tsconfig.shared.json" },
+    { "path": "../../../apps/playground/.nuxt/tsconfig.node.json" }
+  ],
   "exclude": ["node_modules"]
 }

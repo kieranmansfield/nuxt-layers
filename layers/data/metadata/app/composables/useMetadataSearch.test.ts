@@ -8,7 +8,7 @@ function run(options: Parameters<typeof useMetadataSearch>[1]) {
   vi.stubGlobal('computed', computed)
   vi.stubGlobal('toValue', toValue)
   vi.stubGlobal('useAsyncData', useAsyncData)
-  useMetadataSearch('dune', { debounceMs: 0, ...options })
+  void useMetadataSearch('dune', { debounceMs: 0, ...options })
   const [key, , config] = useAsyncData.mock.calls[0] as [
     () => string,
     unknown,
