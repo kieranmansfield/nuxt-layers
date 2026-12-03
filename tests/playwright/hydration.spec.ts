@@ -1,5 +1,6 @@
 import { readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
+
 import { expect, test, type Page } from '@playwright/test'
 
 // Vue only logs hydration mismatches to the console (warn per node, error summary), so a

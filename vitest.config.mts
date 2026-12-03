@@ -1,8 +1,9 @@
 import { fileURLToPath } from 'node:url'
-import { toRaw } from 'vue'
+
 import { defineVitestProject } from '@nuxt/test-utils/config'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite-plus'
+import { toRaw } from 'vue'
 
 const nuxtRootDir = fileURLToPath(new URL('./apps/playground', import.meta.url))
 

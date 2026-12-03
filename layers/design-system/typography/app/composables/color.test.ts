@@ -1,5 +1,5 @@
-import { ref } from 'vue'
 import { describe, expect, it } from 'vite-plus/test'
+import { ref } from 'vue'
 
 import { useColor } from './color'
 

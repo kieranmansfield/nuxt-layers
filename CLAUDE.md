@@ -193,7 +193,7 @@ capture → core
 
 ## Tech Stack
 
-- **Nuxt 4** / Vue 3 / TypeScript 5.9
+- **Nuxt 4** / Vue 3 / TypeScript 6
 - **@nuxt/ui** with Tailwind CSS 4
 - **GSAP** + **Locomotive Scroll** for scroll and animation
 - **TresJS** (Three.js) for 3D/WebGL/WebGPU
@@ -203,6 +203,32 @@ capture → core
 - **@nuxt/scripts** for consent-aware third-party scripts
 - **Vite+** (`vp run`) for monorepo task running
 - **Vitest** for unit tests, **Playwright/Cypress** for E2E
+
+## Type checking
+
+Each tool owns one job:
+
+- `pnpm typecheck` (the CI gate) uses vue-tsc, the only checker here that reads `.vue` files
+  (Vite+'s tsrs skips them). It runs build mode over the playground's generated
+  app/server/shared/node tsconfigs, then `tsconfig.typecheck.json`, which adds the root
+  `tests/` that no Nuxt context includes.
+- `vp lint` runs type-aware lint rules (tsgolint). `lint.options.typeCheck` stays off.
+- The editor (Vue extension + TS server) checks open files live.
+- `typescript.typeCheck` stays `false`: vite-plugin-checker isn't installed, and the above
+  cover it.
+
+All types come from the playground's generated `.nuxt`. Layer `tsconfig.json` files only point
+at it, so a layer's types reflect every layer the playground loads, not just its own `extends`
+(an undeclared cross-layer composable type-checks fine). Extra strictness flags
+(`exactOptionalPropertyTypes`, `noUnused*`, …) live in the playground's `typescript.tsConfig`,
+not a layer, because layer options merge into consumer apps. `PLAYGROUND_LAYERS` runs build
+into `.nuxt-subset`, so they never overwrite those types. Imports are sorted by oxfmt
+(`fmt.sortImports` in `vite.config.ts`), not the editor.
+
+**Open item, not yet decided:** giving each layer its own generated types (`nuxt prepare` in
+the layer, tsconfig pointing at its own `.nuxt`). A Dec 2026 trial on `navigation`: about 3s to
+prepare and 10s to check, 0 errors, and it caught an undeclared cross-layer composable that
+the playground-wide check misses.
 
 ## Path-Based Rules
 

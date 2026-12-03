@@ -1,5 +1,6 @@
-import { resolveRecord } from '../../utils/metadata/resolve-record'
 import { defineEventHandler, getQuery } from 'h3'
+
+import { resolveRecord } from '../../utils/metadata/resolve-record'
 
 // getQuery values can be arrays (?id=a&id=b); only a single string counts
 const str = (v: unknown) => (typeof v === 'string' ? v : '')

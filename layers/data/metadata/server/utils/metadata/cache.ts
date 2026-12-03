@@ -1,4 +1,5 @@
 import { useStorage } from 'nitropack/runtime'
+
 import type { MetadataCacheRecord } from '#layers/metadata/shared/types'
 
 // Cache keys: metadata:{provider}:{resourceType}:{providerId}
@@ -43,7 +44,7 @@ export async function setSearchCache<T extends StorageValue>(
 export function hashQuery(query: string): string {
   let h = 0
   for (let i = 0; i < query.length; i++) {
-    // oxlint-disable-next-line unicorn/prefer-math-trunc, unicorn/prefer-code-point -- int32-wrapping UTF-16 hash; changing either changes cache keys
+    // int32-wrapping UTF-16 hash: switching to Math.trunc or codePointAt changes cache keys
     h = (Math.imul(31, h) + query.charCodeAt(i)) | 0
   }
   return Math.abs(h).toString(36)

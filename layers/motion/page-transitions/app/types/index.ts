@@ -1,5 +1,5 @@
-import type { Flip } from 'gsap/Flip'
 import type { gsap } from 'gsap'
+import type { Flip } from 'gsap/Flip'
 
 export type PageTransitionDirection = 'forward' | 'back'
 

@@ -1,7 +1,9 @@
 import { createError } from 'h3'
+
+import type { MetadataRecord } from '#layers/metadata/shared/types'
+
 import { getCacheRecord, makeCacheKey, setCacheRecord } from './cache'
 import { getProvider } from './provider-registry'
-import type { MetadataRecord } from '#layers/metadata/shared/types'
 
 export type ResolveRecordInput = {
   provider?: string

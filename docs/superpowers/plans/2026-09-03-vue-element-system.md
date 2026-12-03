@@ -819,6 +819,7 @@ Create `layers/structure/layout/app/types/element.ts`:
 
 ```ts
 import type { Component } from 'vue'
+
 import type { LayoutAttrsInput } from '#layers/core/app/composables/useLayoutAttrs'
 
 import type { ElementGridProps } from '../composables/useElementGrid'

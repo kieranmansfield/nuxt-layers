@@ -1,5 +1,6 @@
-import type { PreferenceOverride } from '#layers/theming/app/types/theme'
 import { createSharedComposable, usePreferredReducedMotion } from '@vueuse/core'
+
+import type { PreferenceOverride } from '#layers/theming/app/types/theme'
 
 export const useThemeMotion = createSharedComposable(() => {
   const motionOverride = useState<PreferenceOverride>('theme-motion', () => 'system')

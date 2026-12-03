@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
-import { computed } from 'vue'
 import { describe, expect, it, vi } from 'vite-plus/test'
+import { computed } from 'vue'
 
 import RouteCard from '../../layers/delivery/feeds/app/components/Feeds/RouteCard.vue'
 import type { FeedRoute } from '../../layers/delivery/feeds/app/utils/feed-catalog'

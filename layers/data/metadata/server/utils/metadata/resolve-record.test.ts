@@ -1,6 +1,8 @@
-import type { MetadataProvider, MetadataRecord } from '#layers/metadata/shared/types'
-import type * as CacheModule from './cache'
 import { beforeEach, describe, expect, it, vi } from 'vite-plus/test'
+
+import type { MetadataProvider, MetadataRecord } from '#layers/metadata/shared/types'
+
+import type * as CacheModule from './cache'
 
 const { providerState, getCacheRecordMock, setCacheRecordMock } = vi.hoisted(() => ({
   providerState: { provider: null as MetadataProvider | null },

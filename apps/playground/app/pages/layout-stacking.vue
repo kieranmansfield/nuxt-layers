@@ -23,6 +23,8 @@
 
     ctx = gsap.context(() => {
       sections.slice(0, -1).forEach((section, i) => {
+        const next = sections[i + 1]
+        if (!next) return
         gsap.fromTo(
           section,
           { scale: 1 },
@@ -30,7 +32,7 @@
             scale: 0.88,
             ease: 'none',
             scrollTrigger: {
-              trigger: sections[i + 1],
+              trigger: next,
               start: 'top bottom',
               end: 'top top',
               scrub: true,

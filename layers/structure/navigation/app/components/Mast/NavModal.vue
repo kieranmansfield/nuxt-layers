@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import type { RouteLocationRaw } from '#vue-router'
+
   import type { MastNavLink, MastNavUi } from '../../types/nav'
 
   // Render once, in the layout. Behaviour lives here (dialog, scroll lock via useMastNav,

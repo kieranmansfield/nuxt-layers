@@ -1,6 +1,7 @@
+import type { MetadataSearchInput, MetadataSearchResult } from '#layers/metadata/shared/types'
+
 import { getSearchCache, hashQuery, makeCacheKey, setSearchCache } from './cache'
 import { getProviders } from './provider-registry'
-import type { MetadataSearchInput, MetadataSearchResult } from '#layers/metadata/shared/types'
 
 // fallow-ignore-next-line complexity
 export async function searchMetadata(input: MetadataSearchInput): Promise<MetadataSearchResult[]> {

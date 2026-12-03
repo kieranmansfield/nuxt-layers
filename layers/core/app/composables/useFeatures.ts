@@ -1,12 +1,13 @@
-// composables/useFeatures.ts
-import type { FeatureDetection } from '#layers/core/app/types/detection'
-import { getFeatureClassNames, removeFeatureClasses } from '#layers/core/app/utils/featureClasses'
 import {
   usePreferredContrast,
   usePreferredDark,
   usePreferredReducedMotion,
   useSessionStorage,
 } from '@vueuse/core'
+
+// composables/useFeatures.ts
+import type { FeatureDetection } from '#layers/core/app/types/detection'
+import { getFeatureClassNames, removeFeatureClasses } from '#layers/core/app/utils/featureClasses'
 
 /**
  * Check if CSS feature is supported

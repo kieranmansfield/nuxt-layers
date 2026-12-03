@@ -7,12 +7,13 @@
     createOceanColorNode,
     type AmbientUniforms,
   } from '#layers/shader/app/composables/useAmbientMaterials'
+  import type { TSLNode } from '#layers/shader/app/types/tsl'
+
   import {
     AMBIENT_PRESET_DEFAULTS,
     type AmbientPresetProps,
     useAmbientPreset,
   } from '../../composables/useAmbientPreset'
-  import type { TSLNode } from '#layers/shader/app/types/tsl'
 
   /**
    * One ambient look, picked by `variant` (v7 merged the five per-look preset components).

@@ -13,9 +13,4 @@ export default defineNuxtConfig({
   // The data-motion-js flag transitions.css relies on is set by core's head script.
 
   compatibilityDate: '2026-10-27',
-
-  typescript: {
-    typeCheck: false,
-    strict: true,
-  },
 })

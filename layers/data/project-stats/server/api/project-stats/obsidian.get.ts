@@ -2,6 +2,7 @@ import { createError, defineEventHandler, getQuery } from 'h3'
 import { defineCachedFunction } from 'nitropack/runtime'
 
 import { isObsidianPluginId } from '#layers/project-stats/shared/ids'
+
 import { fetchObsidianPluginStats } from '../../utils/project-stats/obsidian'
 
 // The directory's download stats update roughly daily, so a few hours is plenty

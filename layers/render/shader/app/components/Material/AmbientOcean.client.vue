@@ -1,5 +1,4 @@
 <script setup lang="ts">
-  import { useColorUniformProp } from '#layers/shader/app/composables/useUniformWatchers'
   import { DoubleSide } from 'three'
   import {
     add,
@@ -17,6 +16,8 @@
     vec3,
   } from 'three/tsl'
   import { MeshBasicNodeMaterial } from 'three/webgpu'
+
+  import { useColorUniformProp } from '#layers/shader/app/composables/useUniformWatchers'
 
   import { simplexNoise2D } from '../../shaders/common/noise'
   import type { TSLNode } from '../../shaders/types'

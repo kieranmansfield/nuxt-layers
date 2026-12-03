@@ -1,7 +1,8 @@
-import { getContentFeedItems } from './content-adapter'
 import { getRequestURL, type H3Event } from 'h3'
+
 import { readServerAppConfig } from '#layers/core/server/utils/app-config'
 
+import { getContentFeedItems } from './content-adapter'
 import {
   createFeedConfig,
   resolveFeedCollection,

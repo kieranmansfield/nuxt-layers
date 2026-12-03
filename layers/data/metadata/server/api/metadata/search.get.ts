@@ -1,6 +1,8 @@
-import { searchMetadata } from '../../utils/metadata/search'
 import { createError, defineEventHandler, getQuery } from 'h3'
+
 import type { MetadataMediaType } from '#layers/metadata/shared/types'
+
+import { searchMetadata } from '../../utils/metadata/search'
 
 const MEDIA_TYPES = new Set<MetadataMediaType>([
   'book',

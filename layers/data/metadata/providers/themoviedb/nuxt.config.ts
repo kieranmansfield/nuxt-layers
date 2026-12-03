@@ -18,11 +18,6 @@ export default defineNuxtConfig({
       imageBaseUrl: 'https://image.tmdb.org/t/p',
     },
   },
-
-  typescript: {
-    typeCheck: false,
-    strict: true,
-  },
 })
 
 declare module '@nuxt/schema' {

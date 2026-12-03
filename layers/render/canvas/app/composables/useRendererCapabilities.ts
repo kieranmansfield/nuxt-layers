@@ -1,10 +1,11 @@
+import type { WebGLRenderer } from 'three'
+import type { WebGPURenderer } from 'three/webgpu'
+
 import {
   QUALITY_PRESETS,
   type QualityLevel,
   type RendererCapabilities,
 } from '#layers/canvas/types/renderer'
-import type { WebGLRenderer } from 'three'
-import type { WebGPURenderer } from 'three/webgpu'
 
 /**
  * Detect and expose renderer capabilities

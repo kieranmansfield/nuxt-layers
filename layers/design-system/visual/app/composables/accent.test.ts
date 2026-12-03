@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
-import { computed } from 'vue'
 import { describe, expect, it, vi } from 'vite-plus/test'
+import { computed } from 'vue'
 
 import { useAccentBlob } from './accent'
 

@@ -74,7 +74,9 @@
   }
 
   function updateLineStart(index: number, value: string) {
-    customSegments.value[index]!.lineStart = value || undefined
+    const segment = customSegments.value[index]!
+    if (value) segment.lineStart = value
+    else delete segment.lineStart
   }
 
   function lineEndValue(segment: TrackSegment): string {
@@ -82,7 +84,9 @@
   }
 
   function updateLineEnd(index: number, value: string) {
-    customSegments.value[index]!.lineEnd = value || undefined
+    const segment = customSegments.value[index]!
+    if (value) segment.lineEnd = value
+    else delete segment.lineEnd
   }
 
   const outputCode = computed(() => {

@@ -8,8 +8,9 @@
     createThemePlasmaColorNode,
     createThemeWaveColorNode,
   } from '#layers/shader/app/composables/useAmbientMaterials'
-  import { THEME_PRESET_DEFAULTS, type ThemePresetProps } from '../../composables/useThemePreset'
   import type { TSLNode } from '#layers/shader/app/types/tsl'
+
+  import { THEME_PRESET_DEFAULTS, type ThemePresetProps } from '../../composables/useThemePreset'
 
   /**
    * One theme-coloured look, picked by `variant` (v7 merged the seven ThemeX preset

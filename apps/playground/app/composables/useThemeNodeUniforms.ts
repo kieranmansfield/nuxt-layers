@@ -1,4 +1,7 @@
+import { Color, Vector3 } from 'three'
+import { uniform } from 'three/tsl'
 import { watch } from 'vue'
+
 import {
   createAmbientUniforms,
   createThemeBubbleColorNode,
@@ -10,8 +13,6 @@ import {
   type ThemeColorUniforms,
 } from '#layers/shader/app/composables/useAmbientMaterials'
 import type { TSLNode } from '#layers/shader/app/types/tsl'
-import { Color, Vector3 } from 'three'
-import { uniform } from 'three/tsl'
 
 export type ThemeId = 'mesh' | 'wave' | 'lavalamp' | 'bubble' | 'plasma'
 

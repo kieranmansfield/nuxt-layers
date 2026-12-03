@@ -21,8 +21,9 @@ describe('providerFetch', () => {
         throw new Error('boom')
       })
     )
-    const err = await providerFetch('tmdb', 'https://x.test').catch((e) => e)
+    const err: unknown = await providerFetch('tmdb', 'https://x.test').catch((e: unknown) => e)
     expect(err).toBeInstanceOf(MetadataProviderError)
+    if (!(err instanceof MetadataProviderError)) return
     expect(err.provider).toBe('tmdb')
     expect(err.message).toContain('API error')
   })

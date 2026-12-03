@@ -1,6 +1,6 @@
-import { defineComponent, h } from 'vue'
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vite-plus/test'
+import { defineComponent, h } from 'vue'
 
 import Element from './Element.vue'
 

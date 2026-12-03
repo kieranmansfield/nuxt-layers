@@ -1,5 +1,6 @@
-import { getProviders } from '../../utils/metadata/provider-registry'
 import { createError, defineEventHandler } from 'h3'
+
+import { getProviders } from '../../utils/metadata/provider-registry'
 
 export default defineEventHandler(async () => {
   // Dev-only: each call runs a live search on every provider, spending real API quota

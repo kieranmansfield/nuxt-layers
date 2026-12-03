@@ -20,7 +20,7 @@
     { label: 'UCard (Nuxt UI)', value: 'UCard' },
     { label: 'UBadge (Nuxt UI)', value: 'UBadge' },
   ]
-  const RESOLVED_COMPONENTS: Record<string, Component> = {
+  const RESOLVED_COMPONENTS: Record<string, string | Component> = {
     UButton: resolveComponent('UButton'),
     UCard: resolveComponent('UCard'),
     UBadge: resolveComponent('UBadge'),
@@ -106,7 +106,7 @@
   const as = ref('div')
   const layoutMode = ref<'none' | 'block' | 'flex' | 'grid' | 'hidden'>('flex')
   const cols = ref(3)
-  const rows = ref<number | undefined>(undefined)
+  const rows = ref<number | ''>('')
   const gap = ref<SpacingToken | typeof UNSET>('md')
   const p = ref<SpacingToken | typeof UNSET>('lg')
   const m = ref<SpacingToken | typeof UNSET>(UNSET)
@@ -123,7 +123,7 @@
   const slotText = ref('Element content')
 
   const asValue = computed<string | Component>(() =>
-    NATIVE_TAGS.has(as.value) ? as.value : RESOLVED_COMPONENTS[as.value]
+    NATIVE_TAGS.has(as.value) ? as.value : (RESOLVED_COMPONENTS[as.value] ?? as.value)
   )
   const asAttr = computed(() =>
     NATIVE_TAGS.has(as.value) ? `as="${as.value}"` : `:as="${as.value}"`

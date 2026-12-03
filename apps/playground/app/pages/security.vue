@@ -40,7 +40,7 @@
     expect: 'ran' | 'blocked'
     note: string
     status: 'idle' | 'ran' | 'blocked'
-    directive?: string
+    directive?: string | undefined
   }
 
   const w = () => window as unknown as Record<string, boolean>

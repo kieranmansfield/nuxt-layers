@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
-import { defineComponent } from 'vue'
 import { describe, expect, it } from 'vite-plus/test'
+import { defineComponent } from 'vue'
 
 import HoverDimGroup from './HoverDimGroup.vue'
 

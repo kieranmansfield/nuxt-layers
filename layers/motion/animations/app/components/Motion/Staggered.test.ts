@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
-import { ref } from 'vue'
 import { beforeEach, describe, expect, it, vi } from 'vite-plus/test'
+import { ref } from 'vue'
 
 import Staggered from './Staggered.vue'
 

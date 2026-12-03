@@ -1,5 +1,6 @@
-import type { PreferenceOverride } from '#layers/theming/app/types/theme'
 import { createSharedComposable, usePreferredReducedTransparency } from '@vueuse/core'
+
+import type { PreferenceOverride } from '#layers/theming/app/types/theme'
 
 export const useThemeTransparency = createSharedComposable(() => {
   const transparencyOverride = useState<PreferenceOverride>('theme-transparency', () => 'system')

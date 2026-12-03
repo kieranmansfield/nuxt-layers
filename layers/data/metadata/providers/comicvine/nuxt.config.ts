@@ -18,11 +18,6 @@ export default defineNuxtConfig({
       cacheTtl: 60 * 60 * 24 * 30,
     },
   },
-
-  typescript: {
-    typeCheck: false,
-    strict: true,
-  },
 })
 
 declare module '@nuxt/schema' {

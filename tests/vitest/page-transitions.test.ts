@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+
 import { pageTransitionPresets } from '../../layers/motion/page-transitions/app/utils/pageTransitionPresets'
 import { resolvePageTransition } from '../../layers/motion/page-transitions/app/utils/resolvePageTransition'
 

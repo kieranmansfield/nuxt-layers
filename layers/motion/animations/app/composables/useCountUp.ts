@@ -1,5 +1,5 @@
-import type { MaybeRefOrGetter } from 'vue'
 import type { ScrollTrigger as GSAPScrollTrigger } from 'gsap/ScrollTrigger'
+import type { MaybeRefOrGetter } from 'vue'
 
 import type { MotionDuration } from '#layers/core/app/types/tokens'
 

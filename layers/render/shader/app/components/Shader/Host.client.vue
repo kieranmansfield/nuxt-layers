@@ -1,10 +1,11 @@
 <script setup lang="ts">
-  import type { Component } from 'vue'
-  import type { TSLNode } from '#layers/shader/app/types/tsl'
-  import { tweenUniform } from '#layers/shader/app/utils/tsl/tween'
   import { DoubleSide } from 'three'
   import { mix as tslMix, uniform } from 'three/tsl'
   import { MeshBasicNodeMaterial } from 'three/webgpu'
+  import type { Component } from 'vue'
+
+  import type { TSLNode } from '#layers/shader/app/types/tsl'
+  import { tweenUniform } from '#layers/shader/app/utils/tsl/tween'
 
   const {
     preset = null,

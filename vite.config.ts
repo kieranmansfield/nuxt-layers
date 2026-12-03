@@ -42,6 +42,10 @@ export default defineConfig({
     singleAttributePerLine: false,
     htmlWhitespaceSensitivity: 'css',
     sortPackageJson: false,
+    // Replaces VS Code's `source.sortImports`, so the CLI, pre-commit hook and editor agree.
+    // Defaults fit Nuxt: `~/`, `@/` and `#` (#imports, #layers/…) count as internal, and
+    // side-effect imports (CSS) keep their order.
+    sortImports: true,
     sortTailwindcss: {
       attributes: ['class', ':class', 'ui'],
     },
@@ -64,6 +68,7 @@ export default defineConfig({
       '.pnpm-store/',
       '.output/',
       '.nuxt/',
+      '.nuxt-subset/',
       'dist/',
       '.netlify/',
       '.cache/',

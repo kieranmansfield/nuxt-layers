@@ -42,7 +42,7 @@
 
   function fireCustomToast() {
     toast.info(customTitle.value || 'Custom toast', {
-      description: customDesc.value || undefined,
+      ...(customDesc.value ? { description: customDesc.value } : {}),
       duration: customDuration.value,
     })
   }

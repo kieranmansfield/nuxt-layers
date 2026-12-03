@@ -1,4 +1,5 @@
 import { createError } from 'h3'
+
 import type { GithubRepoStats } from '#layers/project-stats/shared/types'
 
 import { externalFetch } from './external-fetch'

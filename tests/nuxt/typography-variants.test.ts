@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vite-plus/test'
 
 import CodeBlock from '../../layers/design-system/typography/app/components/Typography/CodeBlock.vue'
 import Headline from '../../layers/design-system/typography/app/components/Typography/Headline.vue'
-import QuoteBlock from '../../layers/design-system/typography/app/components/Typography/QuoteBlock.vue'
 import Typography from '../../layers/design-system/typography/app/components/Typography/index.vue'
+import QuoteBlock from '../../layers/design-system/typography/app/components/Typography/QuoteBlock.vue'
 
 describe('Typography variants', () => {
   it('renders a heading at its level with the stepped default', async () => {

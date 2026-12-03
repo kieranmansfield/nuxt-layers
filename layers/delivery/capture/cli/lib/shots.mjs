@@ -1,6 +1,7 @@
 // Screenshots: hero (viewport), scrolled sections and full-length pages, framed by Monkr.
 import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
+
 import { openPage, scrollPos, slugOf, wheelTo } from './page.mjs'
 
 // Chromium can't paint a canvas much taller than this, so longer pages stay unframed.
