@@ -4,7 +4,8 @@ export type BlobBlur = 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | numb
 export type BlobConfig = {
   x: number
   y: number
-  size?: string
+  /** CSS length for the blob's width and height */
+  diameter?: string
   blur?: BlobBlur
   opacity?: number
   color?: AccentBlobColor

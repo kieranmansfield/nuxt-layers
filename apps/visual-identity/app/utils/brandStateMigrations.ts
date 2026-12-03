@@ -25,7 +25,7 @@ function migrateThemeMode(
 ) {
   if (!state.themeMode || !('mode' in state.themeMode) || 'schemes' in state.themeMode) return
 
-  const oldMode = String(state.themeMode.mode ?? '')
+  const oldMode = typeof state.themeMode.mode === 'string' ? state.themeMode.mode : ''
   const schemesByMode: Record<string, string[]> = {
     'light-only': ['light'],
     'dark-only': ['dark'],

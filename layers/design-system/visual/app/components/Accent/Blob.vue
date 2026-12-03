@@ -4,7 +4,7 @@
   const {
     x,
     y,
-    size = '40rem',
+    diameter = '40rem',
     blur = '3xl',
     opacity = 25,
     color = 'primary',
@@ -13,7 +13,8 @@
   } = defineProps<{
     x: number
     y: number
-    size?: string
+    /** CSS length for the blob's width and height */
+    diameter?: string
     blur?: BlobBlur
     opacity?: number
     color?: AccentBlobColor
@@ -21,7 +22,16 @@
     customColor?: string
   }>()
 
-  const { style } = useAccentBlob(() => ({ x, y, size, blur, opacity, color, shade, customColor }))
+  const { style } = useAccentBlob(() => ({
+    x,
+    y,
+    diameter,
+    blur,
+    opacity,
+    color,
+    shade,
+    customColor,
+  }))
 </script>
 
 <template>

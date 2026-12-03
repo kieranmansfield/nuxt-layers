@@ -21,13 +21,14 @@
 </script>
 
 <template>
-  <div v-if="typography.length" class="space-y-6">
+  <VStack v-if="typography.length" gap="md">
     <h3 class="text-highlighted text-2xl font-semibold tracking-tight">Typography</h3>
     <div class="grid gap-4 sm:grid-cols-2">
-      <div
+      <VStack
         v-for="font in fonts"
         :key="font.name"
-        class="border-default/20 flex flex-col gap-6 rounded-lg border p-6"
+        gap="md"
+        class="border-default/20 rounded-lg border p-6"
         :style="{ fontFamily: `'${font.name}', inherit` }"
       >
         <p class="font-aa text-highlighted leading-none">Aa</p>
@@ -40,7 +41,7 @@
           <p>abcdefgh</p>
           <p>0123456789</p>
         </div>
-        <div v-if="font.weightList.length" class="flex flex-wrap items-center gap-4">
+        <HStack v-if="font.weightList.length" wrap align="center" gap="sm">
           <span class="text-muted font-mono text-xs tracking-widest uppercase opacity-50">
             Weights
           </span>
@@ -51,10 +52,10 @@
           >
             {{ weight }}
           </span>
-        </div>
-      </div>
+        </HStack>
+      </VStack>
     </div>
-  </div>
+  </VStack>
 </template>
 
 <style scoped>

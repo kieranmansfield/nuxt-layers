@@ -1,5 +1,5 @@
-import { onUnmounted, shallowRef } from 'vue'
 import { MeshBasicNodeMaterial, MeshStandardNodeMaterial } from 'three/webgpu'
+import { onUnmounted, shallowRef } from 'vue'
 
 import type { NodeMaterialConfig, TSLNode } from '../types'
 

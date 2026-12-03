@@ -1,12 +1,13 @@
 <script setup lang="ts">
-  import { useColorUniformProp } from '#layers/shader/app/composables/useUniformWatchers'
   import { DoubleSide } from 'three'
   import { add, exp, length, mix, mul, smoothstep, sub, time as tslTime, uv, vec3 } from 'three/tsl'
   import { MeshBasicNodeMaterial } from 'three/webgpu'
 
+  import { useColorUniformProp } from '#layers/shader/app/composables/useUniformWatchers'
+
+  import { centeredMouseOffset } from '../../shaders/common/math'
   import { fbm3D, hash21, ridgedFbm2d, voronoi2D } from '../../shaders/common/noise'
   import { cosinePalette } from '../../shaders/common/palette'
-  import { centeredMouseOffset } from '../../shaders/common/math'
   import type { TSLNode } from '../../shaders/types'
 
   const {

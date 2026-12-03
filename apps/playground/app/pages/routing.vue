@@ -4,7 +4,6 @@
     type RoutingLayerConfig,
     type RoutingPreset,
   } from '#layers/routing/app/types/routing'
-
   import {
     buildPresetFlags,
     resolveRoutingConfig,
@@ -107,7 +106,7 @@
   const simResult = computed(() => {
     return simulateRoutingOutcome(config.value, {
       path: simPath.value,
-      feature: simFeature.value || undefined,
+      ...(simFeature.value ? { feature: simFeature.value } : {}),
       fromLayer: simFromLayer.value,
     })
   })

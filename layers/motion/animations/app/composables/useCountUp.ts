@@ -1,12 +1,15 @@
-import type { MaybeRefOrGetter } from 'vue'
 import type { ScrollTrigger as GSAPScrollTrigger } from 'gsap/ScrollTrigger'
+import type { MaybeRefOrGetter } from 'vue'
+
+import type { MotionDuration } from '#layers/core/app/types/tokens'
 
 import { roundCountUp } from '../utils/countUp'
 
 type UseCountUpOptions = {
   to: number
   from?: number
-  duration?: number
+  /** Milliseconds, or a duration token */
+  duration?: MotionDuration | number
   ease?: string
   format?: (n: number) => string
   once?: boolean
@@ -42,7 +45,7 @@ export function useCountUp(
     isComplete.value = false
     tween = gsap.to(counter, {
       value: to,
-      duration: opts.value.duration ?? 2,
+      duration: resolveDurationMs(opts.value.duration ?? 2000) / 1000,
       ease: opts.value.ease ?? 'power2.out',
       onUpdate: () => {
         displayValue.value = format(roundCountUp(counter.value, from, to))

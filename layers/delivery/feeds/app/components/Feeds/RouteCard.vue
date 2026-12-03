@@ -53,21 +53,21 @@
     class="group border-default bg-default/90 hover:border-accented @container relative overflow-hidden shadow-none transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
   >
     <div class="absolute inset-y-0 left-0 w-1" :class="routeTone.strip" />
-    <div :class="compact ? 'flex items-center gap-3 p-3' : 'flex items-center gap-3 p-4'">
+    <HStack align="center" gap="xs" :class="compact ? 'p-3' : 'p-4'">
       <span class="h-2.5 w-2.5 rounded-full" :class="routeTone.dot" />
       <div class="min-w-0 flex-1">
-        <div class="flex items-start justify-between gap-3">
+        <HStack align="start" justify="between" gap="xs">
           <p class="text-highlighted font-medium">
             {{ route.label }}
           </p>
           <code class="bg-elevated text-muted shrink-0 rounded-full px-2 py-1 font-mono text-xs">
             {{ route.path }}
           </code>
-        </div>
+        </HStack>
         <p class="text-muted mt-1 text-xs">
           {{ getRouteDescription() }}
         </p>
       </div>
-    </div>
+    </HStack>
   </UCard>
 </template>

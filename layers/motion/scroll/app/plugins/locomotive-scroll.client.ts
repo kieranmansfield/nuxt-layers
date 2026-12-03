@@ -56,7 +56,7 @@ export default defineNuxtPlugin({
       // ScrollTriggers created before Lenis exists (page:finish can fire first)
       // refresh against a null instance — remeasure once real layout settles.
       requestAnimationFrame(() => ScrollTrigger.refresh())
-      document.fonts?.ready?.then(() => ScrollTrigger.refresh())
+      void document.fonts?.ready?.then(() => ScrollTrigger.refresh())
     }
 
     function destroy() {
@@ -100,7 +100,7 @@ export default defineNuxtPlugin({
     } else if (Array.isArray(smoothScroll)) {
       addRouteMiddleware((to, from) => {
         if (smoothScroll.includes(to.path)) {
-          nextTick(init)
+          void nextTick(init)
         } else if (from?.path && smoothScroll.includes(from.path)) {
           destroy()
         }

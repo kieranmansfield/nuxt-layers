@@ -1,241 +1,282 @@
 {
-  // WINDOW
-  "window.autoDetectColorScheme": true,
-  "window.systemColorTheme": "auto",
-  "window.nativeTabs": true,
+	// WINDOW
+	"window.autoDetectColorScheme": true,
+	"window.systemColorTheme": "auto",
+	"window.nativeTabs": true,
 
-  // WORKBENCH
-  // "workbench.iconTheme": "material-icon-theme",
-  "workbench.settings.openDefaultKeybindings": true,
-  "workbench.colorTheme": "GitHub Light Default",
-  "workbench.iconTheme": "material-icon-theme",
-  "workbench.preferredDarkColorTheme": "GitHub Dark Colorblind (Beta)",
-  "workbench.preferredHighContrastColorTheme": "GitHub Dark High Contrast",
-  "workbench.preferredHighContrastLightColorTheme": "GitHub Light High Contrast",
-  "workbench.preferredLightColorTheme": "GitHub Light Colorblind (Beta)",
-  "workbench.productIconTheme": "material-product-icons",
-  "workbench.sideBar.location": "right",
-  "workbench.secondarySideBar.defaultVisibility": "hidden",
-  "workbench.commandPalette.experimental.suggestCommands": true,
-  "workbench.externalBrowser": "chrome",
+	// WORKBENCH
+	// "workbench.iconTheme": "material-icon-theme",
+	"workbench.settings.openDefaultKeybindings": true,
+	"workbench.colorTheme": "GitHub Light Default",
+	"workbench.iconTheme": "material-icon-theme",
+	"workbench.preferredDarkColorTheme": "GitHub Dark Colorblind (Beta)",
+	"workbench.preferredHighContrastColorTheme": "GitHub Dark High Contrast",
+	"workbench.preferredHighContrastLightColorTheme": "GitHub Light High Contrast",
+	"workbench.preferredLightColorTheme": "GitHub Light Colorblind (Beta)",
+	"workbench.productIconTheme": "material-product-icons",
+	"workbench.sideBar.location": "right",
+	"workbench.secondarySideBar.defaultVisibility": "hidden",
+	"workbench.commandPalette.experimental.suggestCommands": true,
+	"workbench.externalBrowser": "chrome",
 
-  // telemetry
-  "telemetry.enableTelemetry": true,
-  "telemetry.telemetryLevel": "off",
-  "telemetry.editStats.details.enabled": false,
-  "telemetry.editStats.enabled": false,
-  "telemetry.feedback.enabled": false,
+	// telemetry
+	"telemetry.enableTelemetry": true,
+	"telemetry.telemetryLevel": "off",
+	"telemetry.editStats.details.enabled": false,
+	"telemetry.editStats.enabled": false,
+	"telemetry.feedback.enabled": false,
 
-  // EDITOR
-  "editor.fontSize": 17,
-  "editor.tabSize": 2,
-  "editor.defaultFormatter": "oxc.oxc-vscode",
-  "editor.minimap.enabled": false,
-  "editor.wordWrap": "on",
-  "editor.formatOnSave": true,
-  // oxfmt can only format whole files
-  "editor.formatOnSaveMode": "file",
-  "editor.guides.bracketPairs": true,
-  "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
-  "editor.inlayHints.enabled": "off",
-  "editor.accessibilitySupport": "off",
-  "editor.fontFamily": "JetBrains Mono, Menlo, Monaco, 'Courier New', monospace",
-  "editor.fontLigatures": true,
+	// EDITOR
+	"editor.fontSize": 17,
+	"editor.tabSize": 2,
+	"editor.defaultFormatter": "oxc.oxc-vscode",
+	"editor.minimap.enabled": false,
+	"editor.wordWrap": "on",
+	"editor.formatOnSave": true,
+	// oxfmt can only format whole files
+	"editor.formatOnSaveMode": "file",
+	"editor.guides.bracketPairs": true,
+	"editor.bracketPairColorization.independentColorPoolPerBracketType": true,
+	"editor.inlayHints.enabled": "off",
+	"editor.accessibilitySupport": "off",
+	"editor.fontFamily": "JetBrains Mono, Menlo, Monaco, 'Courier New', monospace",
+	"editor.fontLigatures": true,
 
-  "editor.codeActionsOnSave": {
-    "source.fixAll.oxc": "explicit",
-    "source.fixAll.eslint": "explicit"
-  },
-  "editor.tokenColorCustomizations": {
-    "textMateRules": [
-      {
-        "scope": "keyword.other.dotenv",
-        "settings": {
-          "foreground": "#FF000000"
-        }
-      }
-    ]
-  },
+	// "explicit" runs only on a manual save (Cmd+S). With `files.autoSave: afterDelay`, "always"
+	// would also run these on every auto-save: deleting imports not used yet, applying
+	// behaviour-changing oxlint fixes and TS spelling corrections mid-edit. Import sorting is
+	// oxfmt's job (`fmt.sortImports` in vite.config.ts), not a save action.
+	"editor.codeActionsOnSave": {
+		"source.fixAll.eslint": "always",
+		"source.fixAll.oxc": "always",
+		"source.fixAll.stylelint": "always",
+		"source.fixAll.ts": "explicit",
+		"source.fixAllDangerous.oxc": "explicit",
+		"source.removeUnused.ts": "explicit"
+	},
+	"editor.tokenColorCustomizations": {
+		"textMateRules": [
+			{
+				"scope": "keyword.other.dotenv",
+				"settings": {
+					"foreground": "#FF000000"
+				}
+			}
+		]
+	},
 
-  // Files
-  "files.autoSave": "afterDelay",
-  "files.trimFinalNewlines": true,
-  "files.trimTrailingWhitespace": true,
-  "files.insertFinalNewline": true,
-  "files.associations": {
-    "*.page-template": "vue",
-    "*.layout-template": "vue",
-    "*.vue": "vue",
-    "*.css": "tailwindcss",
-    "*.scss": "tailwindcss",
-    ".env*": "dotenv"
-  },
+	// Files
+	"files.autoSave": "afterDelay",
+	// Whitespace and final newlines are the formatter's job, not the editor's.
+	"files.trimFinalNewlines": false,
+	"files.trimTrailingWhitespace": false,
+	"files.insertFinalNewline": false,
+	"files.associations": {
+		"*.page-template": "vue",
+		"*.layout-template": "vue",
+		"*.vue": "vue",
+		"*.css": "tailwindcss",
+		"*.scss": "tailwindcss",
+		".env*": "dotenv"
+	},
 
-  // UPDATE
-  "update.showReleaseNotes": true,
+	// UPDATE
+	"update.showReleaseNotes": true,
 
-  // GIT
-  "git.openRepositoryInParentFolders": "never",
-  "git.enableSmartCommit": true,
-  "git.confirmSync": true,
+	// GIT
+	"git.openRepositoryInParentFolders": "never",
+	"git.enableSmartCommit": true,
+	"git.confirmSync": true,
 
-  // LANGUAGES & PLUGINS
+	// LANGUAGES & PLUGINS
 
-  // OXC (Vite+): oxfmt formats with the project's vite.config.ts `fmt` block and honours
-  // .prettierignore. The per-language overrides are needed because a user-level
-  // `[language]` formatter (e.g. Prettier) beats the workspace-wide default.
-  "oxc.disableNestedConfig": true,
-  "oxc.fmt.disableNestedConfig": true,
-  "prettier.enable": false,
-  "[javascript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
-  "[javascriptreact]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
-  "[typescript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
-  "[typescriptreact]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
-  "[json]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
-  "[jsonc]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
-  "[css]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
-  "[tailwindcss]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
-  "[html]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
-  "[yaml]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
-  // Comark (Nuxt Studio) writes indent-only blank lines inside nested `::` components;
-  // trimming them makes Studio flag the file as non-canonical.
-  "[markdown]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode",
-    "files.trimTrailingWhitespace": false
-  },
+	// OXC (Vite+): the extension finds `vite-plus` in node_modules and runs `vp lint --lsp` /
+	// `vp fmt --lsp`, so the `lint` and `fmt` blocks in vite.config.ts are the only config
+	// (oxfmt also honours .prettierignore). The per-language overrides below are needed
+	// because a user-level `[language]` formatter (e.g. Prettier) beats the workspace-wide
+	// default. oxc values that equal the extension default are pinned so a user-level setting
+	// can't change the project's behaviour.
+	// Left unset on purpose:
+	// - path.oxlint / path.oxfmt: setting either swaps `vp` for a standalone binary that
+	//   ignores vite.config.ts (and the vite-plus oxlint plugin).
+	// - path.tsgolint: vite-plus bundles it.
+	// - configPath / fmt.configPath: vp already resolves vite.config.ts.
+	// - typeAware / unusedDisableDirectives / lint.customization: the editor would differ
+	//   from `vp lint` and the pre-commit hook; set them in vite.config.ts `lint` instead.
+	//   unusedDisableDirectives would also flag `eslint-disable` comments that ESLint still
+	//   needs, because oxlint treats them as its own.
+	// - tsConfigPath: oxlint already uses the nearest tsconfig.json for each file. Setting
+	//   this forces one tsconfig on every file, and only the import plugin uses it.
+	// - suppressProgramErrors: it would hide a broken tsconfig.
+	// - lint.run: default `onType` is fine.
+	// - trace.server: turn on (`verbose`) only to debug the server.
+	// Vite+'s recommended pair: stops nested configs drifting from the root vite.config.ts.
+	"oxc.disableNestedConfig": true,
+	"oxc.fmt.disableNestedConfig": true,
+	"oxc.enable.oxfmt": true,
+	"oxc.enable.oxlint": true,
+	// Which fixes quick fixes offer and `source.fixAll.oxc` applies. Dangerous fixes apply only
+	// through `source.fixAllDangerous.oxc` in `editor.codeActionsOnSave`.
+	"oxc.fixKind": "safe_fix",
+	// Vite+'s Node shim resolves the project's .node-version. Without it the extension reads
+	// `node` from a 5s login-shell probe and can land on Homebrew's newer Node. If the path
+	// doesn't exist on a machine, the extension falls back to `node` on PATH.
+	"oxc.path.node": "${userHome}/.local/share/vite-plus/bin/node",
+	// The requireConfig check only looks for .oxlintrc.json(c) / oxlint.config.(m)ts, never
+	// vite.config.ts, so `true` would stop the linter starting.
+	"oxc.requireConfig": false,
+	// `true` would override path.node with VS Code's bundled Electron Node.
+	"oxc.useExecPath": false,
+	"prettier.enable": false,
+	"[javascript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+	"[javascriptreact]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+	"[typescript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+	"[typescriptreact]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+	"[json]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+	"[jsonc]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+	"[css]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+	"[tailwindcss]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+	"[html]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+	"[yaml]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+	// Comark (Nuxt Studio) writes indent-only blank lines inside nested `::` components;
+	// trimming them makes Studio flag the file as non-canonical.
+	"[markdown]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode",
+		"files.trimTrailingWhitespace": false
+	},
 
-  // TAILWIND CSS
-  "tailwindCSS.emmetCompletions": true,
+	// TAILWIND CSS
+	"tailwindCSS.emmetCompletions": true,
 
-  // ES LINT
-  "eslint.alwaysShowStatus": true,
-  "eslint.useFlatConfig": true,
-  "eslint.validate": [
-    "javascript",
-    // "javascriptreact",
-    "typescript"
-    // "typescriptreact"
-  ],
+	// ES LINT
+	"eslint.alwaysShowStatus": true,
+	"eslint.useFlatConfig": true,
+	"eslint.validate": [
+		"javascript",
+		// "javascriptreact",
+		"typescript"
+		// "typescriptreact"
+	],
 
-  // CSS
-  "css.validate": false,
+	// CSS
+	"css.validate": false,
 
-  // JAVASCRIPT & TYPESCRIPT
-  "js/ts.updateImportsOnFileMove.enabled": "always",
-  "js/ts.format.enabled": true,
+	// JAVASCRIPT & TYPESCRIPT
+	"js/ts.updateImportsOnFileMove.enabled": "always",
+	"js/ts.format.enabled": false,
 
-  // NUXTR
-  "nuxtr.defaultPackageManager": "NPM",
-  "nuxtr.vueFiles.script.type": "normal",
-  "nuxtr.vueFiles.style.addStyleTag": false,
-  "nuxtr.vueFiles.style.alwaysScoped": true,
-  "nuxtr.vueFiles.firstTag": "script",
+	// NUXTR
+	"nuxtr.defaultPackageManager": "NPM",
+	"nuxtr.vueFiles.script.type": "normal",
+	"nuxtr.vueFiles.style.addStyleTag": false,
+	"nuxtr.vueFiles.style.alwaysScoped": true,
+	"nuxtr.vueFiles.firstTag": "script",
 
-  // VUE
-  "[vue]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode"
-  },
+	// VUE
+	"[vue]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
 
-  // VITE
-  "vite.browserType": "system",
-  "vite.devCommand": "npm run dev",
-  "vite.port": 3000,
-  "vite.showTerminal": true,
-  "vite.autoStart": false,
+	// VITE
+	"vite.browserType": "system",
+	"vite.devCommand": "npm run dev",
+	"vite.port": 3000,
+	"vite.showTerminal": true,
+	"vite.autoStart": false,
 
-  // MISC
-  "tabnine.experimentalAutoImports": true,
-  "redhat.telemetry.enabled": false,
-  "material-icon-theme.activeIconPack": "vue",
-  "settingsSync.ignoredExtensions": [],
-  "terminal.integrated.env.osx": {},
-  "notebook.formatOnSave.enabled": true,
-  "claudeCode.useTerminal": true,
-  "gitlens.ai.model": "vscode",
-  "gitlens.ai.vscode.model": "copilot:gpt-4.1",
-  "keyboard.touchbar.enabled": false,
-  "github.copilot.nextEditSuggestions.enabled": true,
-  "chat.mcp.autostart": "newAndOutdated",
+	// MISC
+	"tabnine.experimentalAutoImports": true,
+	"redhat.telemetry.enabled": false,
+	"material-icon-theme.activeIconPack": "vue",
+	"settingsSync.ignoredExtensions": [],
+	"terminal.integrated.env.osx": {},
+	"notebook.formatOnSave.enabled": true,
+	"claudeCode.useTerminal": true,
+	"gitlens.ai.model": "vscode",
+	"gitlens.ai.vscode.model": "copilot:gpt-4.1",
+	"keyboard.touchbar.enabled": false,
+	"github.copilot.nextEditSuggestions.enabled": true,
+	"chat.mcp.autostart": "newAndOutdated",
 
-  "chat.mcp.serverSampling": {
-    "Global in Code: github": {
-      "allowedModels": [
-        "copilot/gpt-4.1",
-        "copilot/claude-3.5-sonnet",
-        "copilot/claude-3.7-sonnet",
-        "copilot/claude-3.7-sonnet-thought",
-        "copilot/claude-sonnet-4",
-        "copilot/gemini-2.0-flash-001",
-        "copilot/gemini-2.5-pro",
-        "copilot/gpt-4o",
-        "copilot/gpt-5",
-        "copilot/gpt-5-mini",
-        "copilot/o3-mini",
-        "copilot/o4-mini"
-      ]
-    }
-  },
-  "chat.tools.terminal.autoApprove": {
-    "npx": true,
-    "npm run dev": true,
-    "npm run build": true,
-    "/^node esbuild\\.config\\.mjs production$/": {
-      "approve": true,
-      "matchCommandLine": true
-    },
-    "/^pkill -f esbuild && node esbuild\\.config\\.mjs production$/": {
-      "approve": true,
-      "matchCommandLine": true
-    },
-    "/^sleep 1 && node esbuild\\.config\\.mjs production$/": {
-      "approve": true,
-      "matchCommandLine": true
-    },
-    "killall": true,
-    "/^pkill -9 -f esbuild; sleep 1 && ls -lh main\\.js$/": {
-      "approve": true,
-      "matchCommandLine": true
-    },
-    "awk": true,
-    "pkill": true,
-    "true": true,
-    "pnpm": true,
-    "git rev-parse": true
-  },
+	"chat.mcp.serverSampling": {
+		"Global in Code: github": {
+			"allowedModels": [
+				"copilot/gpt-4.1",
+				"copilot/claude-3.5-sonnet",
+				"copilot/claude-3.7-sonnet",
+				"copilot/claude-3.7-sonnet-thought",
+				"copilot/claude-sonnet-4",
+				"copilot/gemini-2.0-flash-001",
+				"copilot/gemini-2.5-pro",
+				"copilot/gpt-4o",
+				"copilot/gpt-5",
+				"copilot/gpt-5-mini",
+				"copilot/o3-mini",
+				"copilot/o4-mini"
+			]
+		}
+	},
+	"chat.tools.terminal.autoApprove": {
+		"npx": true,
+		"npm run dev": true,
+		"npm run build": true,
+		"/^node esbuild\\.config\\.mjs production$/": {
+			"approve": true,
+			"matchCommandLine": true
+		},
+		"/^pkill -f esbuild && node esbuild\\.config\\.mjs production$/": {
+			"approve": true,
+			"matchCommandLine": true
+		},
+		"/^sleep 1 && node esbuild\\.config\\.mjs production$/": {
+			"approve": true,
+			"matchCommandLine": true
+		},
+		"killall": true,
+		"/^pkill -9 -f esbuild; sleep 1 && ls -lh main\\.js$/": {
+			"approve": true,
+			"matchCommandLine": true
+		},
+		"awk": true,
+		"pkill": true,
+		"true": true,
+		"pnpm": true,
+		"git rev-parse": true
+	},
 
-  // SPELLCHECKER
-  "cSpell.userWords": [
-    "Behaviour",
-    "browserlist",
-    "cleancache",
-    "gsap",
-    "iconify",
-    "Kieran",
-    "kmcom",
-    "lerp",
-    "mastmain",
-    "nuxi",
-    "nuxiupgrade",
-    "nuxt",
-    "nuxtjs",
-    "nuxtupdate",
-    "oklch",
-    "oxlint",
-    "oxlintrc",
-    "vars",
-    "webgpu",
-    "bluegray",
-    "coolgray",
-    "gsap",
-    "Kieran",
-    "KMCOM",
-    "linebreak",
-    "nuxt",
-    "nuxtjs",
-    "opentype",
-    "tailwindcss",
-    "truegray",
-    "truetype",
-    "warmgray"
-  ]
+	// SPELLCHECKER
+	"cSpell.userWords": [
+		"Behaviour",
+		"browserlist",
+		"cleancache",
+		"gsap",
+		"iconify",
+		"Kieran",
+		"kmcom",
+		"lerp",
+		"mastmain",
+		"nuxi",
+		"nuxiupgrade",
+		"nuxt",
+		"nuxtjs",
+		"nuxtupdate",
+		"oklch",
+		"oxlint",
+		"oxlintrc",
+		"vars",
+		"webgpu",
+		"bluegray",
+		"coolgray",
+		"gsap",
+		"Kieran",
+		"KMCOM",
+		"linebreak",
+		"nuxt",
+		"nuxtjs",
+		"opentype",
+		"tailwindcss",
+		"truegray",
+		"truetype",
+		"warmgray"
+	]
 }

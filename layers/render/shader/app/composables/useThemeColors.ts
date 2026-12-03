@@ -42,7 +42,7 @@ export function useThemeColors() {
   }
 
   function refresh() {
-    nextTick(applyColors)
+    void nextTick(applyColors)
   }
 
   if (import.meta.client) {

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+
 import { sampleRects } from './sample-rects'
 
 // Navigates /page-transitions → /page-transitions-target with a clicked [data-transition] link.

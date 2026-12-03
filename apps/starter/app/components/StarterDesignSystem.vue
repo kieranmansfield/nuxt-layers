@@ -42,7 +42,7 @@
     '',
     '<!-- Floating circular indicator -->',
     '<div class="fixed bottom-6 right-6">',
-    '  <MotionScrollProgress type="circular" :size="56" :stroke-width="4" :show-percentage="false" />',
+    '  <MotionScrollProgress type="circular" :diameter="56" :stroke-width="4" :show-percentage="false" />',
     '</div>',
   ].join('\n')
 
@@ -373,18 +373,20 @@
               <div>
                 <StarterLabel> Inside Headline </StarterLabel>
                 <TypographyHeadline :level="1">
-                  <TypographyTextStroke text="Headline Stroke" tag="span" :stroke-width="2" />
+                  <TypographyTextStroke text="Headline Stroke" as="span" :stroke-width="2" />
                 </TypographyHeadline>
               </div>
             </div>
 
             <template #footer>
               <TypographyCodeBlock language="vue" class="text-sm">
-                {{ `
+                {{
+                  `
                 <h1 class="text-8xl font-bold">
                   <TypographyTextStroke text="Hello" :stroke-width="2" stroke-color="red" />
                 </h1>
-                ` }}
+                `
+                }}
               </TypographyCodeBlock>
             </template>
           </UCard>
@@ -424,7 +426,7 @@
               </template>
               <TypographyQuoteBlock class="border-primary border-l-4 pl-4 italic">
                 "The best way to predict the future is to create it."
-                <Typography tag="span" class="text-muted mt-2 block text-sm not-italic">
+                <Typography as="span" class="text-muted mt-2 block text-sm not-italic">
                   — Peter Drucker
                 </Typography>
               </TypographyQuoteBlock>
@@ -1097,7 +1099,7 @@
                 unlockScrolling } = useSmoothScroll()
 
                 // Scroll to a section
-                scrollTo('#hero', { offset: -80, duration: 1.5 })
+                scrollTo('#hero', { offset: -80, duration: 1500 })
 
                 // Watch velocity for effects
                 watch(velocity, (v) => console.log('velocity:', v))`
@@ -1183,7 +1185,7 @@
 
             <template #footer>
               <TypographyCodeBlock language="vue" class="text-sm"
-                >{{ ` <MotionTextReveal text="Hello World" type="words" :stagger="0.05" />` }}
+                >{{ ` <MotionTextReveal text="Hello World" type="words" :stagger="50" />` }}
               </TypographyCodeBlock>
             </template>
           </UCard>
@@ -1208,7 +1210,7 @@
               </div>
               <div>
                 <StarterLabel> Circular </StarterLabel>
-                <MotionScrollProgress type="circular" :size="80" :stroke-width="6" />
+                <MotionScrollProgress type="circular" :diameter="80" :stroke-width="6" />
               </div>
 
               <div>
@@ -1330,11 +1332,11 @@
             </div>
 
             <template #footer>
-              <TypographyCodeBlock language="vue" class="text-sm"
-                >{{ `<MotionParallax :speed="0.3" :rotate="10">
+              <TypographyCodeBlock language="vue" class="text-sm">{{
+                `<MotionParallax :speed="0.3" :rotate="10">
                   <NuxtImg src="/hero.jpg" class="size-full object-cover" /> </MotionParallax
-                >` }}</TypographyCodeBlock
-              >
+                >`
+              }}</TypographyCodeBlock>
             </template>
           </UCard>
 
@@ -1397,11 +1399,11 @@
             </div>
 
             <template #footer>
-              <TypographyCodeBlock language="vue" class="text-sm"
-                >{{ `<MotionVelocityEffect effect="skew" :intensity="5">
+              <TypographyCodeBlock language="vue" class="text-sm">{{
+                `<MotionVelocityEffect effect="skew" :intensity="5">
                   <h1 class="text-6xl font-black">Fast Scroll</h1> </MotionVelocityEffect
-                >` }}</TypographyCodeBlock
-              >
+                >`
+              }}</TypographyCodeBlock>
             </template>
           </UCard>
 
@@ -1418,7 +1420,7 @@
             </template>
 
             <div class="space-y-6">
-              <MotionStaggered class="grid grid-cols-4 gap-3" :stagger-delay="80">
+              <MotionStaggered class="grid grid-cols-4 gap-3" preset="rise" :stagger="80">
                 <div class="bg-elevated rounded-lg p-4 text-center text-sm font-medium">Item 1</div>
                 <div class="bg-elevated rounded-lg p-4 text-center text-sm font-medium">Item 2</div>
                 <div class="bg-elevated rounded-lg p-4 text-center text-sm font-medium">Item 3</div>
@@ -1429,35 +1431,38 @@
                 <StarterLabel>Props</StarterLabel>
                 <div class="flex flex-wrap gap-3">
                   <div class="bg-elevated rounded-lg px-3 py-2">
-                    <span class="font-mono text-sm">staggerDelay</span
+                    <span class="font-mono text-sm">stagger</span
                     ><span class="text-muted ml-2">ms between items (100)</span>
                   </div>
                   <div class="bg-elevated rounded-lg px-3 py-2">
-                    <span class="font-mono text-sm">initialDelay</span
+                    <span class="font-mono text-sm">delay</span
                     ><span class="text-muted ml-2">ms before first item (0)</span>
                   </div>
                   <div class="bg-elevated rounded-lg px-3 py-2">
-                    <span class="font-mono text-sm">animation</span
-                    ><span class="text-muted ml-2">CSS class name ('fadeIn')</span>
+                    <span class="font-mono text-sm">preset</span
+                    ><span class="text-muted ml-2"
+                      >fade · rise · drop · slide-start · slide-end · scale · blur ('fade')</span
+                    >
                   </div>
                 </div>
               </div>
             </div>
 
             <template #footer>
-              <TypographyCodeBlock language="vue" class="text-sm"
-                >{{ `<MotionStaggered
+              <TypographyCodeBlock language="vue" class="text-sm">{{
+                `<MotionStaggered
                   class="grid grid-cols-3 gap-4"
-                  :stagger-delay="100"
-                  :initial-delay="200"
+                  preset="rise"
+                  :stagger="100"
+                  :delay="200"
                 >
                   <ArticleCard
                     v-for="post in posts"
                     :key="post.id"
                     v-bind="post"
                   /> </MotionStaggered
-                >` }}</TypographyCodeBlock
-              >
+                >`
+              }}</TypographyCodeBlock>
             </template>
           </UCard>
 
@@ -1676,11 +1681,13 @@
 
             <template #footer>
               <TypographyCodeBlock language="vue" class="text-sm">
-                {{ `<HoverDimGroup class="flex gap-6">
+                {{
+                  `<HoverDimGroup class="flex gap-6">
                   <a href="/home">Home</a>
                   <a href="/about">About</a>
                   <a href="/contact">Contact</a> </HoverDimGroup
-                >` }}
+                >`
+                }}
               </TypographyCodeBlock>
             </template>
           </UCard>

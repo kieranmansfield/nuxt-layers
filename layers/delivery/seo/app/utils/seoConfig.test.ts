@@ -1,5 +1,6 @@
-import type { SiteConfig } from '#layers/core/app/types/site'
 import { describe, expect, it } from 'vite-plus/test'
+
+import type { SiteConfig } from '#layers/core/app/types/site'
 
 import { resolveSeoConfig } from './seoConfig'
 

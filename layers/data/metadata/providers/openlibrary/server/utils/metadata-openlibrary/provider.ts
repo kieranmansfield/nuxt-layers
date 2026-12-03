@@ -1,10 +1,11 @@
+import type { MetadataProvider } from '#layers/metadata/shared/types'
+
+import { lookupOpenLibraryEdition, lookupOpenLibraryWork, searchOpenLibrary } from './client'
 import {
   normaliseOpenLibraryEdition,
   normaliseOpenLibrarySearchDoc,
   normaliseOpenLibraryWork,
 } from './normalise'
-import { lookupOpenLibraryEdition, lookupOpenLibraryWork, searchOpenLibrary } from './client'
-import type { MetadataProvider } from '#layers/metadata/shared/types'
 
 export const openLibraryProvider: MetadataProvider = {
   id: 'openlibrary',

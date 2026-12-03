@@ -4,11 +4,11 @@
   const {
     preset = undefined,
     blobs = undefined,
-    tag = 'div',
+    as = 'div',
   } = defineProps<{
     preset?: string
     blobs?: BlobConfig[]
-    tag?: string
+    as?: string
   }>()
 
   const appConfig = useAppConfig()
@@ -25,15 +25,15 @@
 </script>
 
 <template>
-  <component :is="tag" class="relative isolate overflow-clip">
-    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+  <ZStack :as class="isolate overflow-clip">
+    <div class="pointer-events-none relative" aria-hidden="true">
       <AccentBlob
         v-for="(blob, i) in resolvedBlobs"
         :key="i"
         :x="blob.x"
         :y="blob.y"
         v-bind="{
-          ...(blob.size !== undefined && { size: blob.size }),
+          ...(blob.diameter !== undefined && { diameter: blob.diameter }),
           ...(blob.blur !== undefined && { blur: blob.blur }),
           ...(blob.opacity !== undefined && { opacity: blob.opacity }),
           ...(blob.color !== undefined && { color: blob.color }),
@@ -45,5 +45,5 @@
     <div class="relative z-10">
       <slot />
     </div>
-  </component>
+  </ZStack>
 </template>

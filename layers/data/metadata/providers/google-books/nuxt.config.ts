@@ -16,11 +16,6 @@ export default defineNuxtConfig({
       apiKey: '', // env: NUXT_METADATA_GOOGLE_BOOKS_API_KEY (optional — anonymous quota is limited)
     },
   },
-
-  typescript: {
-    typeCheck: false,
-    strict: true,
-  },
 })
 
 declare module '@nuxt/schema' {

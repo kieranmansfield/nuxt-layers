@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
-import { computed, useId } from 'vue'
 import { describe, expect, it, vi } from 'vite-plus/test'
+import { computed, useId } from 'vue'
 
 import Circular from './Circular.vue'
 

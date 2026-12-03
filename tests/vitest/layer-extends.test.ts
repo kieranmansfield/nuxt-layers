@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
+
 import { describe, expect, it } from 'vitest'
 
 // Guards the layer dependency graph: a layer's `extends` is the only place dependencies are

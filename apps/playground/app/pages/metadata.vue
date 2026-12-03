@@ -68,9 +68,14 @@
       <LayoutGridItem preset="centered">
         <div class="space-y-10 pb-8">
           <LayoutPageHeader
+            variant="split"
             title="Metadata Layer"
             description="Unified search and lookup across Open Library, Google Books, Comic Vine, and TMDB"
-          />
+          >
+            <template #actions>
+              <UButton to="/" variant="outline" icon="i-lucide-layers">All layers</UButton>
+            </template>
+          </LayoutPageHeader>
 
           <!-- Provider registry -->
           <div>
@@ -190,7 +195,7 @@
                 class="group border-default bg-elevated hover:border-primary/50 flex flex-col overflow-hidden rounded-xl border transition-colors"
               >
                 <!-- Cover -->
-                <div class="bg-muted relative aspect-[2/3] overflow-hidden">
+                <div class="bg-muted relative aspect-2/3 overflow-hidden">
                   <img
                     v-if="item.coverUrl"
                     :src="item.coverUrl"

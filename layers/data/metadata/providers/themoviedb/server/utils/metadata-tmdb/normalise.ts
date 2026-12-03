@@ -1,6 +1,6 @@
-import { tmdbImageUrl } from './client'
 import type { MetadataCreator, MetadataRecord } from '#layers/metadata/shared/types'
 
+import { tmdbImageUrl } from './client'
 import type { TMDBMovie, TMDBSearchMultiResult, TMDBTVShow } from './types'
 
 // fallow-ignore-next-line complexity

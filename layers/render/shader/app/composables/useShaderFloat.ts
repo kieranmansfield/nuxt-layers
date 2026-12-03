@@ -40,7 +40,7 @@ export function useShaderFloat(initialValue: number, options: ShaderFloatOptions
     activeTween?.cancel()
     const handle = tweenUniform(node, node.value, clampValue(target), duration, easing)
     activeTween = handle
-    handle.promise.then(() => {
+    void handle.promise.then(() => {
       if (activeTween === handle) {
         value.value = clampValue(target)
         activeTween = null

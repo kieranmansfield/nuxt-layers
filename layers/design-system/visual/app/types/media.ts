@@ -85,6 +85,10 @@ export type ResponsiveSizes = {
   landscape?: string
 }
 
+export type PictureRatio = 'square' | 'video' | 'portrait' | 'landscape' | (string & {})
+export type PictureRadius = 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'
+export type PictureHover = 'none' | 'zoom' | 'lift' | 'dim'
+
 /**
  * Props for Picture component
  * Wraps NuxtPicture with sensible defaults and responsive sizing
@@ -150,6 +154,17 @@ export type PictureProps = {
    * @example 'x1 x2'
    */
   densities?: string
+
+  // Framing
+  /**
+   * Aspect ratio of the frame; the image fills it with object-fit. A named ratio or any CSS
+   * aspect-ratio value ('4/3', '2.39'). Unset keeps the image's own shape
+   */
+  ratio?: PictureRatio
+  /** Corner radius on the core radius scale */
+  radius?: PictureRadius
+  /** Hover treatment; motion-safe only, so reduced motion keeps the frame still */
+  hover?: PictureHover
 
   // Styling
   /** Class for picture wrapper element */

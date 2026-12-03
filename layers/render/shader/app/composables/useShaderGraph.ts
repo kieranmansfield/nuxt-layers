@@ -1,5 +1,5 @@
-import type { InjectionKey } from 'vue'
 import { mix as tslMix } from 'three/tsl'
+import type { InjectionKey } from 'vue'
 
 import type { TSLNode } from '../types'
 

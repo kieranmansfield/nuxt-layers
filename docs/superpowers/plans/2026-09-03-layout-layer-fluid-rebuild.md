@@ -568,9 +568,9 @@ git commit -m "feat(layout): replace breakpoint grid CSS with --fs-derived fluid
 Replace `tests/nuxt/use-grid-config.test.ts` entirely:
 
 ```ts
-import { defineComponent } from 'vue'
 import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it } from 'vitest'
+import { defineComponent } from 'vue'
 
 import { useGridConfig } from '../../layers/structure/layout/app/composables/useGridConfig'
 import type { GridConfig, GridLayers } from '../../layers/structure/layout/app/types/layouts'

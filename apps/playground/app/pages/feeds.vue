@@ -93,8 +93,10 @@
     try {
       const route = previewRoutes[format]
       if (!route) return
-      const raw = await $fetch<string>(route, { responseType: 'text' })
-      const text = raw as string
+      // plain fetch: route is a dynamic string, which Nitro's typed $fetch overloads reject
+      const res = await fetch(route)
+      if (!res.ok) throw new Error(res.statusText)
+      const text = await res.text()
       if (format === 'JSON Feed 1.1') {
         previewContent.value = JSON.stringify(JSON.parse(text), null, 2)
           .split('\n')

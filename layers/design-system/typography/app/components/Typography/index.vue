@@ -1,67 +1,79 @@
 <script lang="ts" setup>
-  import { useColor } from '../../composables/color'
-  import { useTypography } from '../../composables/typography'
-  import type { UiColors } from '../../types/colors'
-  import type {
-    FontFamily,
-    FontLeading,
-    FontSize,
-    FontSlant,
-    FontTracking,
-    FontWeight,
-    FontWidth,
-    TextAlign,
-    TextTransform,
-    TypeStep,
-    TypographyTag,
-  } from '../../types/typography'
+  // Explicit import so Typography mounts under vitest's 'vue' project (no Nuxt auto-imports)
+  // — same exemption as ElementTw.vue (eslint.config.mjs).
+  import { computed } from 'vue'
 
+  import { colorClass as toColorClass } from '../../composables/color'
+  import {
+    headingStepStyle,
+    resolveTypography,
+    typographyClasses,
+  } from '../../composables/typography'
+  import type { TypographyVariantProps } from '../../types/typography'
+
+  /**
+   * Text on the type scale. `variant` picks a named look (body, heading, display, lead, quote,
+   * code, eyebrow, caption, label) whose defaults live in app.config `typographyLayer.variants`;
+   * any style prop passed explicitly wins over the variant. No props default here, so
+   * "not passed" stays distinguishable from a value.
+   */
   const {
-    tag = 'p',
-    weight = 'font-normal',
-    width = 'font-stretch-normal',
-    slant = 'normal',
+    variant = 'body',
+    level = 1,
+    language = undefined,
+    as = undefined,
+    weight = undefined,
+    width = undefined,
+    slant = undefined,
     leading = undefined,
-    tracking = 'tracking-normal',
-    align = 'left',
-    transform = 'none',
+    tracking = undefined,
+    align = undefined,
+    transform = undefined,
     color = undefined,
-    // No default size: body copy inherits the body step (20 → 24px) rather than pinning
-    // Tailwind's 16px text-base inside it.
     size = undefined,
     step = undefined,
     font = undefined,
-  } = defineProps<{
-    tag?: TypographyTag
-    weight?: FontWeight
-    width?: FontWidth
-    slant?: FontSlant
-    leading?: FontLeading
-    tracking?: FontTracking
-    align?: TextAlign
-    transform?: TextTransform
-    color?: UiColors
-    size?: FontSize
-    step?: TypeStep
-    font?: FontFamily
-  }>()
-  const { classes } = useTypography(() => ({
-    weight,
-    width,
-    slant,
-    ...(leading !== undefined && { leading }),
-    tracking,
-    align,
-    transform,
-    ...(size !== undefined && { size }),
-    ...(font !== undefined && { font }),
-    ...(step !== undefined && { step }),
-  }))
-  const colorClass = useColor(() => color, 'text')
+  } = defineProps<TypographyVariantProps>()
+
+  const configVariants = useAppConfig().typographyLayer?.variants
+
+  const resolved = computed(() =>
+    resolveTypography(
+      {
+        variant,
+        level,
+        as,
+        weight,
+        width,
+        slant,
+        leading,
+        tracking,
+        align,
+        transform,
+        color,
+        size,
+        step,
+        font,
+      },
+      configVariants
+    )
+  )
+  const classes = computed(() => [
+    typographyClasses(resolved.value),
+    toColorClass(resolved.value.color, 'text'),
+  ])
+  const style = computed(() =>
+    variant === 'heading' ? headingStepStyle(resolved.value, level) : undefined
+  )
 </script>
 
 <template>
-  <ElementTw :as="tag" :component-props="{ class: [classes, colorClass] }">
+  <pre
+    v-if="variant === 'code'"
+    class="overflow-x-auto"
+    :data-language="language"
+  ><code :class="[classes, language ? `language-${language}` : '']"><slot /></code></pre>
+  <ElementTw v-else :as="resolved.as" :component-props="{ class: classes, style }">
     <slot />
   </ElementTw>
 </template>

@@ -1,20 +1,54 @@
 <script lang="ts" setup>
+  import type { VNode } from 'vue'
+
   defineOptions({ inheritAttrs: false })
 
   const {
+    text,
     strokeWidth = 1.5,
-    strokeColor = 'currentColor',
+    strokeColor,
+    tone = 'current',
     fill = 'none',
     linejoin = 'round',
-    tag = 'div',
+    as = 'div',
   } = defineProps<{
-    text: string
+    /** Fallback when there is no slot text; `<TypographyTextStroke>Outline</…>` is preferred */
+    text?: string
     strokeWidth?: number
+    /** Any CSS colour; wins over `tone` */
     strokeColor?: string
+    tone?: Tone
     fill?: string
     linejoin?: 'round' | 'miter' | 'bevel'
-    tag?: string
+    as?: string
   }>()
+
+  const slots = defineSlots<{ default?: () => VNode[] }>()
+
+  type Tone = 'current' | 'primary' | 'muted' | 'highlighted'
+
+  const TONES: Record<Tone, string> = {
+    current: 'currentColor',
+    primary: 'var(--ui-primary)',
+    muted: 'var(--ui-text-muted)',
+    highlighted: 'var(--ui-text-highlighted)',
+  }
+
+  // SVG <text> takes a string, so the slot is flattened to its text
+  const flatten = (nodes: VNode[] = []): string =>
+    nodes
+      .map((n) =>
+        typeof n.children === 'string'
+          ? n.children
+          : Array.isArray(n.children)
+            ? flatten(n.children as VNode[])
+            : ''
+      )
+      .join('')
+
+  // Called from the template, so the slot is read during render (not in a computed)
+  const content = () => flatten(slots.default?.()).trim() || text || ''
+  const stroke = computed(() => strokeColor ?? TONES[tone])
   const id = useId()
   const contrast = usePreferredContrast()
 
@@ -25,14 +59,14 @@
 
 <template>
   <component
-    :is="tag"
+    :is="as"
     class="text-stroke inline-grid leading-none *:[grid-area:1/1]"
     :aria-labelledby="`stroke-text-${id}`"
     v-bind="$attrs"
   >
     <!-- Sizer: transparent text for natural sizing + selectable -->
     <span class="text-stroke-sizer whitespace-nowrap text-transparent" aria-hidden="true">{{
-      text
+      content()
     }}</span>
 
     <!-- Visual SVG stroke -->
@@ -49,7 +83,7 @@
         <mask :id="`stroke-mask-${id}`">
           <rect x="-9999" y="-9999" width="99999" height="99999" fill="white" />
           <text x="0" y="0" dominant-baseline="text-before-edge" fill="black" style="font: inherit">
-            {{ text }}
+            {{ content() }}
           </text>
         </mask>
       </defs>
@@ -60,14 +94,14 @@
         y="0"
         dominant-baseline="text-before-edge"
         fill="none"
-        :stroke="strokeColor"
+        :stroke
         :stroke-width="effectiveStrokeWidth * 2"
         :stroke-linejoin="linejoin"
         vector-effect="non-scaling-stroke"
         :mask="`url(#stroke-mask-${id})`"
         style="font: inherit"
       >
-        {{ text }}
+        {{ content() }}
       </text>
 
       <!-- Fill+stroke mode: paint-order renders stroke behind fill -->
@@ -77,19 +111,19 @@
         y="0"
         dominant-baseline="text-before-edge"
         :fill
-        :stroke="strokeColor"
+        :stroke
         :stroke-width="effectiveStrokeWidth"
         :stroke-linejoin="linejoin"
         vector-effect="non-scaling-stroke"
         paint-order="stroke"
         style="font: inherit"
       >
-        {{ text }}
+        {{ content() }}
       </text>
     </svg>
 
     <!-- Accessible label for screen readers -->
-    <span :id="`stroke-text-${id}`" class="sr-only">{{ text }}</span>
+    <span :id="`stroke-text-${id}`" class="sr-only">{{ content() }}</span>
   </component>
 </template>
 

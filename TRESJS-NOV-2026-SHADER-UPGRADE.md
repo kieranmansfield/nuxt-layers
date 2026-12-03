@@ -161,14 +161,15 @@ Steps:
    and `<EffectFilmGrain>`. Give each effect an on/off control that sets its strength or amount
    to 0 rather than unmounting it.
 10. Update `docs/shaderGuide.md` with a short "Post-processing (WebGPU)" section covering stage
-   order and the strength-to-0 rule.
+    order and the strength-to-0 rule.
 11. Checks:
-   - `pnpm typecheck`, `pnpm lint` and `pnpm test` pass. That includes
-     `tests/vitest/layer-extends.test.ts`, which `shader` passes because it already extends
-     `canvas`.
-   - The playground demo renders in Playwright with no console errors. Take a screenshot with
-     effects off and with Bloom on. They must look different.
-   - A dev build console must show no stage-order warning from the composer.
+
+- `pnpm typecheck`, `pnpm lint` and `pnpm test` pass. That includes
+  `tests/vitest/layer-extends.test.ts`, which `shader` passes because it already extends
+  `canvas`.
+- The playground demo renders in Playwright with no console errors. Take a screenshot with
+  effects off and with Bloom on. They must look different.
+- A dev build console must show no stage-order warning from the composer.
 
 Commit: `feat(shader): WebGPU post-processing effects via @tresjs/post-processing/webgpu`
 
@@ -251,8 +252,8 @@ Approach: replace internals, not the public API.
   local variable first: the docs say reading through the returned object is about 200 times
   slower. Use refs and getters only for values that change occasionally.
 - **`useLocalNodes` doesn't track props.** Its creator runs untracked. A prop that changes the
-  graph's *structure* (octave count, which generator) must go in the `sources` array. A prop
-  that only changes a *value* must be a uniform. A dev warning about frequent rebuilds means a
+  graph's _structure_ (octave count, which generator) must go in the `sources` array. A prop
+  that only changes a _value_ must be a uniform. A dev warning about frequent rebuilds means a
   value was treated as structure.
 - **Installing nodes on the scene:** for blocks that set `scene.fogNode` or
   `scene.backgroundNode`, use `useLocalNodes`'s function form, which returns a cleanup. The

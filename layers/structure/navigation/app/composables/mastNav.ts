@@ -21,7 +21,7 @@ export function useMastNav() {
   function open() {
     const scroll = smoothScroll()
     isOpen.value = true
-    if (import.meta.client) nextTick(() => scroll?.value?.stop())
+    if (import.meta.client) void nextTick(() => scroll?.value?.stop())
   }
 
   function close() {

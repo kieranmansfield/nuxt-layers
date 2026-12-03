@@ -14,7 +14,7 @@ export function useMeasureOnResize(measure: () => void) {
   }
 
   onMounted(() => {
-    nextTick(() => {
+    void nextTick(() => {
       measure()
       setTimeout(measure, 100)
     })

@@ -26,30 +26,13 @@ minimumReleaseAgeExclude:
   - '@vue/language-core'
   - vue-tsc
   - '@types/node'
-  - '@nuxt/kit@4.4.7 || 4.7.0'
-  - '@nuxt/nitro-server@4.4.7 || 4.7.0'
-  - '@nuxt/schema@4.4.7 || 4.7.0'
-  - '@nuxt/vite-builder@4.4.7 || 4.7.0'
-  - nuxt@4.4.7 || 4.7.0
   - '@nuxt/ui@4.13.1'
-  - '@playwright/test@1.61.0'
-  - skills@1.5.10
   - eslint-plugin-vue@10.9.2
-  - pnpm@11.5.3
-  - '@voidzero-dev/vite-plus-core@1.3.0'
-  - '@voidzero-dev/vite-plus-darwin-arm64@1.3.0'
-  - '@voidzero-dev/vite-plus-darwin-x64@1.3.0'
-  - '@voidzero-dev/vite-plus-linux-arm64-gnu@1.3.0'
-  - '@voidzero-dev/vite-plus-linux-arm64-musl@1.3.0'
-  - '@voidzero-dev/vite-plus-linux-x64-gnu@1.3.0'
-  - '@voidzero-dev/vite-plus-linux-x64-musl@1.3.0'
-  - '@voidzero-dev/vite-plus-win32-arm64-msvc@1.3.0'
-  - '@voidzero-dev/vite-plus-win32-x64-msvc@1.3.0'
-  - vite-plus@1.3.0
-  - '@nuxt/nitro-v3-server@4.7.0'
-  - '@nuxt/vite-server@4.7.0'
   - '@vercel/nft@1.11.12'
   - nitropack@2.14.0
+  - '@playwright/test@1.65.2'
+  - playwright-core@1.65.2
+  - playwright@1.65.2
 
 overrides:
   'vue': '3.5.46'
@@ -57,12 +40,10 @@ overrides:
   '@vue/runtime-dom': '3.5.46'
   '@vue/reactivity': '3.5.46'
   '@vue/shared': '3.5.46'
-  'three': '0.184.0'
   'citty': '0.2.2'
-  'stylelint': '17.12.0'
-  'eslint': '10.4.1'
   'ws': '>=8.21.0'
   '@opentelemetry/core': '>=2.8.0'
+  eslint: 'catalog:'
   vite@*: 'catalog:'
   vitest@*: 'catalog:'
 
@@ -73,7 +54,7 @@ catalog:
   '@iconify-json/logos': ^1.2.18
   '@iconify-json/lucide': ^1.2.126
   '@iconify/vue': ^5.0.1
-  '@netlify/nuxt': 0.3.7
+  '@netlify/nuxt': 1.0.1
   '@neondatabase/serverless': ^0.10.0
   '@nuxt/content': ^3.17.0
   '@nuxt/eslint': ^1.15.2
@@ -82,7 +63,7 @@ catalog:
   '@nuxt/image': ^2.1.0
   '@nuxt/scripts': ^0.11.0
   '@nuxt/ui': latest
-  '@playwright/test': 1.64.1
+  '@playwright/test': 1.65.2
   '@nuxtjs/device': ^4.0.0
   '@nuxtjs/seo': ^6.1.0
   '@tresjs/cientos': ^5.13.0
@@ -90,7 +71,7 @@ catalog:
   '@tresjs/nuxt': ^5.10.0
   '@tresjs/post-processing': ^3.14.0
   '@types/node': ^25.9.1
-  '@types/three': ^0.184.1
+  '@types/three': ^0.187.0
   '@typescript-eslint/eslint-plugin': ^8.60.1
   '@typescript-eslint/parser': ^8.60.1
   '@vue/eslint-config-typescript': ^14.7.0
@@ -115,45 +96,42 @@ catalog:
   locomotive-scroll: ^5.0.1
   netlify-cli: ^26.1.0
   npm-check-updates: ^22.2.2
-  nuxt: 4.7.0
+  nuxt: 4.7.1
   'nuxt-auth-utils': ^0.5.0
   'nuxt-security': ^2.7.0
   '@nuxt/test-utils': ^4.0.3
   '@vitejs/plugin-vue': ^6.0.8
-  postcss-html: ^1.8.1
+  postcss-html: ^2.0.1
   resend: ^4.0.0
   skills: ^1.5.23
-  stylelint: ^17.12.0
-  stylelint-config-recommended-vue: ^1.6.1
-  stylelint-config-standard: ^40.0.0
-  stylelint-config-standard-vue: ^1.0.0
+  stylelint: ^18.1.0
+  stylelint-config-recommended-vue: ^2.0.0
+  stylelint-config-standard: ^41.1.0
+  stylelint-config-standard-vue: ^2.0.0
   stylelint-config-tailwindcss: ^1.0.1
   stylelint-no-unsupported-browser-features: ^8.1.1
   tailwindcss: latest
-  three: ^0.186.1
+  three: ^0.187.0
   typescript: ^6
   v-gsap-nuxt: latest
-  vite: npm:@voidzero-dev/vite-plus-core@1.3.0
-  vitest: 5.0.5
-  '@vitest/coverage-v8': 5.0.5
   vue: latest
   '@vue/test-utils': ^2.4.10
-  vue-router: 5.4.0
-  vue-tsc: 3.3.13
+  vue-router: 5.6.0
+  vue-tsc: 3.3.14
   zod: ^4.3.6
-  vite-plus: 1.3.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vite-plus: 1.8.0
+  vitest: 5.1.1
+  '@vitest/coverage-v8': 5.1.1
+
 catalogs:
   conflicts_conflicts_zod_h4_3_6_h4_4_3:
     zod: ^4.3.6
-  conflicts_conflicts_vue_latest_3_5_35:
-    vue: 3.5.35
-  conflicts_conflicts_vue-router_5_1_0_h5_1_0:
-    vue-router: 5.4.0
 
 # minimumReleaseAge: 0
 patchedDependencies:
   '@nuxt/devtools-kit@4.2.2': patches/@nuxt__devtools-kit@4.2.2.patch
-  '@nuxt/vite-builder@4.7.0': patches/@nuxt__vite-builder@4.7.0.patch
+  '@nuxt/vite-builder@4.7.1': patches/@nuxt__vite-builder@4.7.1.patch
 peerDependencyRules:
   allowAny:
     - vite

@@ -18,11 +18,6 @@ export default defineNuxtConfig({
 
   compatibilityDate: '2026-10-27',
 
-  typescript: {
-    typeCheck: false,
-    strict: true,
-  },
-
   modules: [
     // Tag pages that don't live in the app's own pages dir. Compared against the app's pages
     // dir, not process.cwd(): an npm consumer's layer pages sit under <app>/node_modules, which

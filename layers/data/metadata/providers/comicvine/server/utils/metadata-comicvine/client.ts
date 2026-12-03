@@ -1,6 +1,8 @@
+import { useRuntimeConfig } from 'nitropack/runtime'
+
 import { MetadataProviderError } from '#layers/metadata/server/utils/metadata/errors'
 import { providerFetch } from '#layers/metadata/server/utils/metadata/provider-fetch'
-import { useRuntimeConfig } from 'nitropack/runtime'
+
 import type { ComicVineApiResponse, ComicVineIssue, ComicVineVolume } from './types'
 
 const FIELD_LIST_ISSUE =

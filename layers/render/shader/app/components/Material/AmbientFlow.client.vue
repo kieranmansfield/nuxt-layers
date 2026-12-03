@@ -1,8 +1,9 @@
 <script setup lang="ts">
-  import { useColorUniformProp } from '#layers/shader/app/composables/useUniformWatchers'
   import { DoubleSide } from 'three'
   import { add, length, mix, mul, sin, sub, time as tslTime, uv, vec2, vec3 } from 'three/tsl'
   import { MeshBasicNodeMaterial } from 'three/webgpu'
+
+  import { useColorUniformProp } from '#layers/shader/app/composables/useUniformWatchers'
 
   import { fbm2D, ridgedFbm2d, warpedFbmCoords } from '../../shaders/common/noise'
   import { cosinePalette } from '../../shaders/common/palette'
