@@ -92,7 +92,7 @@ describe('Spacer', () => {
   })
 
   it('takes a fixed size instead of flexing when provided', async () => {
-    const wrapper = await mountSuspended(Spacer, { props: { size: '2rem' } })
+    const wrapper = await mountSuspended(Spacer, { props: { basis: '2rem' } })
     expect(wrapper.attributes('style')).toContain('flex-basis: 2rem')
   })
 

@@ -19,7 +19,6 @@ export type MotionPreset =
  * Site-wide retune for every preset, set in app.config `transitionsLayer.presets` and written to
  * :root custom properties by the transitions layer.
  */
-// fallow-ignore-next-line unused-type -- consumed through the #layers alias
 export type MotionPresetSettings = {
   /** How far rise/drop/slide presets travel, as a CSS length */
   distance?: string

@@ -36,7 +36,6 @@
     "@vue/test-utils": "catalog:",
     "@vueuse/core": "catalog:",
     "@vueuse/nuxt": "catalog:",
-    "@webgpu/types": "catalog:",
     "better-sqlite3": "catalog:",
     "browserslist": "catalog:",
     "browserslist-config-baseline": "catalog:",
