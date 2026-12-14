@@ -29,6 +29,7 @@
     if (!footer || contentSections.length === 0) return
 
     const lastContent = contentSections.at(-1)
+    if (!lastContent) return
 
     ctx = gsap.context(() => {
       gsap.fromTo(

@@ -1,4 +1,4 @@
-import type { AccentColor } from './types/theme'
+import type { AccentColor, ThemePickerTrigger } from './types/theme'
 
 export default defineAppConfig({
   themeLayer: {
@@ -33,6 +33,15 @@ export default defineAppConfig({
       light: '#ffffff',
       dark: '#171717',
     },
+    themePicker: {
+      // UButton props for the <ThemePickerMenu> trigger; attrs on ThemePickerMenuButton win
+      trigger: {
+        icon: 'i-lucide-swatch-book',
+        variant: 'ghost',
+        size: 'xl',
+        square: true,
+      } as ThemePickerTrigger,
+    },
   },
 })
 
@@ -46,6 +55,9 @@ declare module '@nuxt/schema' {
         cssVar?: string
         light?: string
         dark?: string
+      }
+      themePicker?: {
+        trigger?: ThemePickerTrigger
       }
     }
   }

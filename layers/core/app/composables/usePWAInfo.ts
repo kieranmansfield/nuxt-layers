@@ -73,7 +73,7 @@ export function usePWAInfo() {
       return false
     }
 
-    deferredPrompt.value.prompt()
+    await deferredPrompt.value.prompt()
     const { outcome } = await deferredPrompt.value.userChoice
     deferredPrompt.value = null
 

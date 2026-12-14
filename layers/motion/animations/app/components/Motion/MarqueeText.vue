@@ -1,6 +1,8 @@
 <script setup lang="ts">
   import type { ScrollTrigger as GSAPScrollTrigger } from 'gsap/ScrollTrigger'
 
+  import { resolveSpring, type SpringPreset } from '../../utils/spring'
+
   interface VelocityMapping {
     input: [number, number]
     output: [number, number]
@@ -10,8 +12,9 @@
     texts = [],
     velocity = 100,
     className = '',
-    damping = 50,
-    stiffness = 400,
+    damping = undefined,
+    stiffness = undefined,
+    spring = undefined,
     velocityMapping = { input: [0, 1000] as [number, number], output: [0, 5] as [number, number] },
     pauseOnHover = false,
     parallaxClassName = '',
@@ -24,6 +27,8 @@
     className?: string
     damping?: number
     stiffness?: number
+    /** Scales the default stiffness/damping; explicit values win */
+    spring?: SpringPreset
     velocityMapping?: VelocityMapping
     pauseOnHover?: boolean
     parallaxClassName?: string
@@ -34,7 +39,13 @@
 
   const { gsap, ScrollTrigger } = useGsap()
   const reduced = useReducedMotion()
-  const { velocityFactor } = useMarqueeVelocity({ damping, stiffness, velocityMapping })
+  const springs = (
+    useAppConfig() as { animationsLayer?: { springs?: Parameters<typeof resolveSpring>[2] } }
+  ).animationsLayer?.springs
+  const { velocityFactor } = useMarqueeVelocity({
+    ...resolveSpring({ stiffness: 400, damping: 50 }, { spring, stiffness, damping }, springs),
+    velocityMapping,
+  })
 
   const containerRef = useTemplateRef<HTMLElement[]>('containerRef')
 
@@ -132,7 +143,7 @@
       :style="parallaxStyle"
     >
       <div
-        :class="`${scrollerClassName} font-styles-logo text-neutral flex py-2 text-center font-sans text-4xl font-medium tracking-[-0.02em] whitespace-nowrap drop-shadow md:text-[5rem] md:leading-20`"
+        :class="`${scrollerClassName} font-styles-logo text-neutral flex py-2 text-center font-sans text-4xl font-medium tracking-tight whitespace-nowrap drop-shadow md:text-7xl md:leading-20`"
         :style="{ transform: `translateX(${scrollTransforms[index] ?? '0px'})`, ...scrollerStyle }"
       >
         <span

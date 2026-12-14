@@ -1,4 +1,5 @@
 import { providerFetch } from '#layers/metadata/server/utils/metadata/provider-fetch'
+
 import type { OpenLibraryEdition, OpenLibrarySearchResponse, OpenLibraryWork } from './types'
 
 const BASE = 'https://openlibrary.org'

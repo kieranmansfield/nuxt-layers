@@ -1,5 +1,6 @@
-import type { ContactEmailData } from '#layers/mailer/shared/contact'
 import { Resend } from 'resend'
+
+import type { ContactEmailData } from '#layers/mailer/shared/contact'
 
 type MailerTransport = {
   from: string

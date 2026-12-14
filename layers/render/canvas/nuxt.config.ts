@@ -145,11 +145,6 @@ export default defineNuxtConfig({
 
   extends: ['../../core'],
 
-  typescript: {
-    typeCheck: false,
-    strict: true,
-  },
-
   modules: ['@tresjs/nuxt'],
 
   tres: {

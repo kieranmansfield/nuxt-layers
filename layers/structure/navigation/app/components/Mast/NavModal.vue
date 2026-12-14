@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import type { RouteLocationRaw } from '#vue-router'
+
   import type { MastNavLink, MastNavUi } from '../../types/nav'
 
   // Render once, in the layout. Behaviour lives here (dialog, scroll lock via useMastNav,
@@ -88,7 +89,7 @@
     @update:open="(value) => !value && dismiss()"
   >
     <template #content>
-      <div class="relative flex h-full flex-col items-center justify-center">
+      <VStack align="center" justify="center" class="relative h-full">
         <slot name="close" :close="dismiss">
           <UButton
             icon="lucide:x"
@@ -103,7 +104,7 @@
 
         <slot name="header" />
 
-        <HoverDimGroup tag="nav" :class="classes.nav">
+        <HoverDimGroup as="nav" :class="classes.nav">
           <template v-for="link in visibleLinks" :key="link.id">
             <slot
               name="link"
@@ -123,7 +124,7 @@
         </HoverDimGroup>
 
         <slot name="footer" />
-      </div>
+      </VStack>
     </template>
   </UModal>
 </template>

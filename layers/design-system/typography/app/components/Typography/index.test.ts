@@ -1,9 +1,12 @@
 import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vite-plus/test'
+import { describe, expect, it, vi } from 'vite-plus/test'
 
 import ElementTw from '#layers/core/app/components/ElementTw.vue'
 
 import Typography from './index.vue'
+
+// Auto-imported in Nuxt; no app.config overrides here, so the shipped variant defaults apply
+vi.stubGlobal('useAppConfig', () => ({}))
 
 const classesOf = (props: Record<string, unknown> = {}) =>
   mount(Typography, {

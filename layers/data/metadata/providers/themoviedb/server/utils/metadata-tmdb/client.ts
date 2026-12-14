@@ -1,5 +1,7 @@
-import { providerFetch } from '#layers/metadata/server/utils/metadata/provider-fetch'
 import { useRuntimeConfig } from 'nitropack/runtime'
+
+import { providerFetch } from '#layers/metadata/server/utils/metadata/provider-fetch'
+
 import type { TMDBFindResponse, TMDBMovie, TMDBSearchResponse, TMDBTVShow } from './types'
 
 function getConfig() {

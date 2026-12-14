@@ -62,7 +62,7 @@
       <slot name="error" :error :clear-error>
         <!-- Default error UI -->
         <div class="border-error bg-error/10 rounded-lg border p-4">
-          <div class="flex items-start gap-3">
+          <HStack align="start" gap="xs">
             <!-- Error icon -->
             <span
               class="iconify i-lucide:alert-circle text-error mt-0.5 shrink-0"
@@ -94,7 +94,7 @@
                 />
               </div>
             </div>
-          </div>
+          </HStack>
         </div>
       </slot>
     </template>

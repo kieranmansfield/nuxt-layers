@@ -1,5 +1,5 @@
-import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { uniform } from 'three/tsl'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 export type ShaderTimeOptions = {
   autoStart?: boolean

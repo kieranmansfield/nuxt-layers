@@ -14,12 +14,5 @@ export default defineNuxtConfig({
     '#layers/navigation/types': `${import.meta.dirname}/app/types`,
   },
 
-  css: ['#layers/navigation/app/assets/css/navigation.css'],
-
   compatibilityDate: '2026-10-27',
-
-  typescript: {
-    typeCheck: false,
-    strict: true,
-  },
 })

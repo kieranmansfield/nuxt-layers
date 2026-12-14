@@ -1,10 +1,12 @@
+import { beforeEach, describe, expect, it, vi } from 'vite-plus/test'
+
 import type {
   MetadataProvider,
   MetadataSearchInput,
   MetadataSearchResult,
 } from '#layers/metadata/shared/types'
+
 import type * as CacheModule from './cache'
-import { beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
 // search.ts imports its sibling helpers directly. Keep the pure cache helpers real, and
 // control provider/cache lookups via mocks.

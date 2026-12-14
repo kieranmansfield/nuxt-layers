@@ -85,7 +85,7 @@ export function useErrorLog() {
 
     // External logging (client-side only, production)
     if (config.value.logToExternal && import.meta.client) {
-      sendToExternalService(errorObj, fullContext)
+      void sendToExternalService(errorObj, fullContext)
     }
   }
 

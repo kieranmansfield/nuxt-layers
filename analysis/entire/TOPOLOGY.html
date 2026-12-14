@@ -3250,8 +3250,7 @@
             },
             start: function () {
               return (
-                ++this.active === 1 && ((this.that.__zooming = this), this.emit('start')),
-                this
+                ++this.active === 1 && ((this.that.__zooming = this), this.emit('start')), this
               )
             },
             zoom: function (c, x) {

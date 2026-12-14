@@ -1,6 +1,6 @@
-import type { InjectionKey } from 'vue'
 import { Color } from 'three'
 import { uniform } from 'three/tsl'
+import type { InjectionKey } from 'vue'
 
 import type { AmbientUniforms } from './useAmbientMaterials'
 

@@ -360,8 +360,10 @@
                       axis="x"
                       :color-a="grad.colorA"
                       :color-b="grad.colorB"
-                      :color-c="grad.numColors >= 3 ? grad.colorC : undefined"
-                      :color-d="grad.numColors >= 4 ? grad.colorD : undefined"
+                      v-bind="{
+                        ...(grad.numColors >= 3 && { colorC: grad.colorC }),
+                        ...(grad.numColors >= 4 && { colorD: grad.colorD }),
+                      }"
                     />
                   </template>
                   <template v-else-if="activeGrad === 'linear-v'">
@@ -370,8 +372,10 @@
                       axis="y"
                       :color-a="grad.colorA"
                       :color-b="grad.colorB"
-                      :color-c="grad.numColors >= 3 ? grad.colorC : undefined"
-                      :color-d="grad.numColors >= 4 ? grad.colorD : undefined"
+                      v-bind="{
+                        ...(grad.numColors >= 3 && { colorC: grad.colorC }),
+                        ...(grad.numColors >= 4 && { colorD: grad.colorD }),
+                      }"
                     />
                   </template>
                   <template v-else-if="activeGrad === 'diagonal-45'">

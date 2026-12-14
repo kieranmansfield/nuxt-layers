@@ -18,11 +18,6 @@ export default defineNuxtConfig({
       githubToken: '', // env: NUXT_PROJECT_STATS_LAYER_GITHUB_TOKEN
     },
   },
-
-  typescript: {
-    typeCheck: false,
-    strict: true,
-  },
 })
 
 declare module '@nuxt/schema' {

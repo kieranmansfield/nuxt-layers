@@ -47,7 +47,7 @@
 
   const snippetTypeStep = `<!-- via useTypography / Typography component -->
 <Typography :step="1">Body copy, step 1</Typography>
-<Typography tag="h2" :step="3">Three steps up from 0 — twice its size</Typography>
+<Typography as="h2" :step="3">Three steps up from 0 — twice its size</Typography>
 
 <!-- or the utility class directly -->
 <p class="text-step-1">Body copy, step 1</p>
@@ -77,18 +77,18 @@
 />`
 
   const snippetProgressCircular = `<ProgressCircular :progress="0.5" />
-<ProgressCircular :progress="0.75" :size="180" :stroke-width="12" />
+<ProgressCircular :progress="0.75" :diameter="180" :stroke-width="12" />
 <ProgressCircular :progress="1" :show-percentage="false" />`
 
   const snippetProgressBar = `<ProgressBar :progress="0.6" color="success" />
 <ProgressBar :progress="null" animation="carousel" />`
 
-  const snippetGradientBackground = `<GradientBackground preset="brand" class="p-8 rounded-xl">
+  const snippetGradientBackground = `<Gradient preset="brand" class="p-8 rounded-xl">
   Slot content
-</GradientBackground>`
+</Gradient>`
 
   const snippetGradientText =
-    '<GradientText preset="brand" class="text-5xl font-black">Hello</GradientText>'
+    '<Gradient target="text" preset="brand" class="text-5xl font-black">Hello</Gradient>'
 
   const snippetTintOverlay = `<TintOverlay color="primary" level="medium">
   Your content
@@ -226,6 +226,29 @@
           <UCard>
             <template #header>
               <div class="flex items-center gap-2">
+                <UIcon name="i-lucide-swatch-book" class="text-primary" />
+                <h3 class="text-xl font-semibold">Typography variant</h3>
+              </div>
+              <p class="text-muted mt-1 text-sm">
+                Named looks from app.config <code>typographyLayer.variants</code>; any prop passed
+                explicitly still wins. Headline, QuoteBlock and CodeBlock are aliases of these.
+              </p>
+            </template>
+
+            <div class="space-y-4">
+              <Typography variant="eyebrow">Eyebrow</Typography>
+              <Typography variant="display">Display</Typography>
+              <Typography variant="heading" :level="3">Heading, level 3</Typography>
+              <Typography variant="lead">Lead: a larger, looser opening paragraph.</Typography>
+              <Typography>Body copy inherits the body step.</Typography>
+              <Typography variant="caption">Caption under a figure</Typography>
+              <Typography variant="label">Label</Typography>
+            </div>
+          </UCard>
+
+          <UCard>
+            <template #header>
+              <div class="flex items-center gap-2">
                 <UIcon name="i-lucide-code" class="text-primary" />
                 <h3 class="text-xl font-semibold">CodeBlock</h3>
               </div>
@@ -251,7 +274,7 @@
 
             <TypographyQuoteBlock class="border-primary border-l-4 pl-4 italic">
               "The best way to predict the future is to create it."
-              <Typography tag="span" class="text-muted mt-2 block text-sm not-italic">
+              <Typography as="span" class="text-muted mt-2 block text-sm not-italic">
                 - Peter Drucker
               </Typography>
             </TypographyQuoteBlock>
@@ -334,7 +357,7 @@
                   Inside Headline
                 </h4>
                 <TypographyHeadline :level="1">
-                  <TypographyTextStroke text="Headline Stroke" tag="span" :stroke-width="2" />
+                  <TypographyTextStroke text="Headline Stroke" as="span" :stroke-width="2" />
                 </TypographyHeadline>
               </div>
             </div>
@@ -775,7 +798,7 @@
                 <h4 class="text-muted mb-4 text-sm font-medium tracking-wide uppercase">Sizes</h4>
                 <div class="flex flex-wrap items-end gap-8">
                   <div class="flex flex-col items-center gap-2">
-                    <ProgressCircular :progress="0.6" :size="64" :stroke-width="5" />
+                    <ProgressCircular :progress="0.6" :diameter="64" :stroke-width="5" />
                     <span class="text-muted text-xs">:size="64"</span>
                   </div>
                   <div class="flex flex-col items-center gap-2">
@@ -783,7 +806,7 @@
                     <span class="text-muted text-xs">:size="120" (default)</span>
                   </div>
                   <div class="flex flex-col items-center gap-2">
-                    <ProgressCircular :progress="0.6" :size="180" :stroke-width="12" />
+                    <ProgressCircular :progress="0.6" :diameter="180" :stroke-width="12" />
                     <span class="text-muted text-xs">:size="180"</span>
                   </div>
                 </div>
@@ -884,7 +907,7 @@
             <template #header>
               <div class="flex items-center gap-2">
                 <UIcon name="i-lucide-layers" class="text-primary" />
-                <h3 class="text-xl font-semibold">GradientBackground</h3>
+                <h3 class="text-xl font-semibold">Gradient</h3>
               </div>
               <p class="text-muted mt-1 text-sm">
                 Wraps any tag with a CSS-var gradient that reacts to the active accent
@@ -892,7 +915,7 @@
             </template>
 
             <div class="grid gap-4 md:grid-cols-3">
-              <GradientBackground
+              <Gradient
                 v-for="preset in ['brand', 'subtle', 'hero']"
                 :key="preset"
                 :preset
@@ -901,7 +924,7 @@
                 <span class="text-highlighted font-semibold capitalize mix-blend-overlay">{{
                   preset
                 }}</span>
-              </GradientBackground>
+              </Gradient>
             </div>
 
             <template #footer>
@@ -915,7 +938,7 @@
             <template #header>
               <div class="flex items-center gap-2">
                 <UIcon name="i-lucide-type" class="text-primary" />
-                <h3 class="text-xl font-semibold">GradientText</h3>
+                <h3 class="text-xl font-semibold">Gradient target="text"</h3>
               </div>
               <p class="text-muted mt-1 text-sm">
                 Gradient-clipped text that reacts live to accent changes
@@ -924,14 +947,22 @@
 
             <div class="space-y-4">
               <div class="text-5xl font-black">
-                <GradientText preset="brand">Nuxt Layers</GradientText>
+                <Gradient target="text" preset="brand">Nuxt Layers</Gradient>
               </div>
               <div class="text-3xl font-bold">
-                <GradientText preset="hero">Design system</GradientText>
+                <Gradient target="text" preset="hero">Design system</Gradient>
               </div>
               <div class="text-3xl font-bold">
-                <GradientText preset="subtle">Subtle fade</GradientText>
+                <Gradient target="text" preset="subtle">Subtle fade</Gradient>
+                <Gradient target="border" preset="brand" class="rounded-xl p-4">
+                  target="border" — a 2px gradient border; <code>border-4</code> or
+                  <code>[--gradient-border-fill:…]</code> adjust it
+                </Gradient>
               </div>
+              <Gradient target="border" preset="brand" class="rounded-xl p-4">
+                target="border" — a 2px gradient border; <code>border-4</code> or
+                <code>[--gradient-border-fill:…]</code> adjust it
+              </Gradient>
             </div>
 
             <template #footer>

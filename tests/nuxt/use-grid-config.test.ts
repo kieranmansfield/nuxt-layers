@@ -1,6 +1,6 @@
-import { defineComponent } from 'vue'
 import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it } from 'vite-plus/test'
+import { defineComponent } from 'vue'
 
 import { useGridConfig } from '../../layers/structure/layout/app/composables/useGridConfig'
 import type {

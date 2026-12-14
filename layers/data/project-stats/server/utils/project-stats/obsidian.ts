@@ -1,4 +1,5 @@
 import { createError } from 'h3'
+
 import type { ObsidianPluginStats } from '#layers/project-stats/shared/types'
 
 import { externalFetch } from './external-fetch'
@@ -31,9 +32,7 @@ export type ObsidianManifest = {
 
 function compareVersions(a: string, b: string): number {
   // parseInt keeps the leading number of parts like "3rc1"; Number() would give NaN (or read "0b1" as binary)
-  // oxlint-disable-next-line unicorn/prefer-number-coercion -- see above
   const pa = a.split(/[.-]/).map((n) => Number.parseInt(n, 10) || 0)
-  // oxlint-disable-next-line unicorn/prefer-number-coercion -- see above
   const pb = b.split(/[.-]/).map((n) => Number.parseInt(n, 10) || 0)
   for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
     const diff = (pa[i] ?? 0) - (pb[i] ?? 0)

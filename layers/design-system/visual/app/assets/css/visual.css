@@ -3,6 +3,26 @@
   color: transparent;
 }
 
+/*
+ * Gradient border: the fill colour paints the padding box over the gradient, which shows
+ * only through the transparent border. In the components layer so `border-4` or
+ * `[--gradient-border-fill:...]` utilities override the defaults.
+ */
+@layer components {
+  .gradient-border {
+    border-width: 2px;
+    border-style: solid;
+    border-color: transparent;
+    background:
+      linear-gradient(
+          var(--gradient-border-fill, var(--ui-bg)),
+          var(--gradient-border-fill, var(--ui-bg))
+        )
+        padding-box,
+      var(--gradient-image) border-box;
+  }
+}
+
 .accent-blob {
   opacity: var(--accent-blob-opacity, 0.25);
   transition:

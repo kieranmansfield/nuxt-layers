@@ -1,6 +1,7 @@
 <script setup lang="ts">
-  import { cosinePalette } from '#layers/shader/app/shaders/common/palette'
   import { add, mul, time, uv } from 'three/tsl'
+
+  import { cosinePalette } from '#layers/shader/app/shaders/common/palette'
 
   const {
     id = 'gradient',

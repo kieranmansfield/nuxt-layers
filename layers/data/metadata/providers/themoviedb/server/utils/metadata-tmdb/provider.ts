@@ -1,6 +1,7 @@
-import { normaliseTmdbMovie, normaliseTmdbSearchResult, normaliseTmdbTV } from './normalise'
-import { fetchTmdbMovie, fetchTmdbTV, findByImdbId, searchTmdb } from './client'
 import type { MetadataProvider } from '#layers/metadata/shared/types'
+
+import { fetchTmdbMovie, fetchTmdbTV, findByImdbId, searchTmdb } from './client'
+import { normaliseTmdbMovie, normaliseTmdbSearchResult, normaliseTmdbTV } from './normalise'
 
 export const tmdbProvider: MetadataProvider = {
   id: 'tmdb',

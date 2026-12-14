@@ -1,8 +1,9 @@
 import { fileURLToPath } from 'node:url'
-import { toRaw } from 'vue'
+
 import { defineVitestProject } from '@nuxt/test-utils/config'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite-plus'
+import { toRaw } from 'vue'
 
 const nuxtRootDir = fileURLToPath(new URL('./apps/playground', import.meta.url))
 
@@ -144,6 +145,7 @@ export default defineConfig({
             '#layers/core/types': fileURLToPath(
               new URL('./layers/core/app/types', import.meta.url)
             ),
+            '#layers/core': fileURLToPath(new URL('./layers/core', import.meta.url)),
             '#layers/canvas/types': fileURLToPath(
               new URL('./layers/render/canvas/app/types', import.meta.url)
             ),
@@ -171,6 +173,9 @@ export default defineConfig({
         plugins: [vue()],
         resolve: {
           alias: {
+            '#layers/core/types': fileURLToPath(
+              new URL('./layers/core/app/types', import.meta.url)
+            ),
             '#layers/core': fileURLToPath(new URL('./layers/core', import.meta.url)),
             '#components': fileURLToPath(
               new URL('./tests/stubs/nuxt-components.ts', import.meta.url)

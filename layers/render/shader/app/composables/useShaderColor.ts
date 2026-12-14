@@ -62,7 +62,7 @@ export function useShaderColor(initialHex: string) {
     )
   }
 
-  onUnmounted(tween.cancel)
+  onUnmounted(() => tween.cancel())
 
   return {
     node,

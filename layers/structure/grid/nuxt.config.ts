@@ -14,9 +14,4 @@ export default defineNuxtConfig({
   css: ['#layers/grid/app/assets/css/grid.css'],
 
   compatibilityDate: '2026-10-27',
-
-  typescript: {
-    typeCheck: false,
-    strict: true,
-  },
 })

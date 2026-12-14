@@ -1,12 +1,12 @@
-import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescript'
 import json from '@eslint/json'
 import markdown from '@eslint/markdown'
+import nuxtUI from '@nuxt/ui/eslint'
 import typescript from '@typescript-eslint/eslint-plugin'
 import typescriptParser from '@typescript-eslint/parser'
+import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescript'
 import compat from 'eslint-plugin-compat'
 import pluginOxlint from 'eslint-plugin-oxlint'
 import { configs as pnpmConfigs } from 'eslint-plugin-pnpm'
-import nuxtUI from '@nuxt/ui/eslint'
 import prettier from 'eslint-plugin-prettier'
 // import pluginUnicorn from 'eslint-plugin-unicorn'
 import vue from 'eslint-plugin-vue'
@@ -22,6 +22,7 @@ export default defineConfigWithVueTs(
     ignores: [
       '**/node_modules/**',
       '**/.nuxt/**',
+      '**/.nuxt-subset/**',
       '**/.output/**',
       '**/.vscode/**',
       '**/.playground/**',
@@ -487,7 +488,7 @@ export default defineConfigWithVueTs(
       'layers/core/app/components/ElementTw.vue',
       'layers/motion/animations/app/components/Motion/Staggered.vue',
       'layers/delivery/scripts/app/components/BaselineStatus.vue',
-      'layers/design-system/typography/app/components/Typography/Headline.vue',
+      'layers/design-system/typography/app/components/Typography/index.vue',
     ],
     rules: {
       '@typescript-eslint/no-restricted-imports': 'off',

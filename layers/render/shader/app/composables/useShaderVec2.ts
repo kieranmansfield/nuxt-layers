@@ -52,7 +52,7 @@ export function useShaderVec2(initialX = 0, initialY = 0) {
     )
   }
 
-  onUnmounted(tween.cancel)
+  onUnmounted(() => tween.cancel())
 
   return {
     node,

@@ -100,6 +100,9 @@ function resolveExtendedLayers(): string[] {
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   extends: resolveExtendedLayers(),
+  // A layer subset builds into its own dir, so it doesn't overwrite the full .nuxt that the
+  // editor, `vp lint` and `pnpm typecheck` read every layer's types from.
+  ...(process.env.PLAYGROUND_LAYERS?.trim() ? { buildDir: '.nuxt-subset' } : {}),
   // App-level choices (previously forced on every consumer by the core layer)
   future: { compatibilityVersion: 5 },
   // Off under Playwright: devtools injects its own dialogs/panels into every page
@@ -115,6 +118,22 @@ export default defineNuxtConfig({
 
   // The content layer loads nuxt-studio whenever it's installed; the playground doesn't need it.
   studio: false,
+
+  // Repo-wide strictness on top of Nuxt's defaults. Nuxt writes these into every generated
+  // .nuxt/tsconfig*.json, so the editor, `vp lint` type-aware rules and `pnpm typecheck` (which
+  // extends .nuxt/tsconfig.json) all apply the same flags. Kept here, not in a layer, because a
+  // layer's `typescript` options merge into consumer apps and would force these flags on them.
+  typescript: {
+    tsConfig: {
+      compilerOptions: {
+        noUnusedLocals: true,
+        noUnusedParameters: true,
+        exactOptionalPropertyTypes: true,
+        noFallthroughCasesInSwitch: true,
+        noImplicitReturns: true,
+      },
+    },
+  },
 
   // TresJS components (Tres*, primitive) must be excluded from Vue component
   // resolution — they're handled by TresJS's custom renderer. @tresjs/nuxt sets

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+
 import { sampleRects } from './sample-rects'
 
 async function open(page: Page) {

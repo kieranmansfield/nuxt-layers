@@ -157,6 +157,7 @@ Direct port of the prototype's composable — already minimal and correct.
 ```vue
 <script setup lang="ts">
   import type { Component, CSSProperties } from 'vue'
+
   import type { LayoutAttrsInput } from '#layers/core/app/composables/useLayoutAttrs'
   import type { ElementGridProps } from '#layers/layout/app/composables/useElementGrid'
   import type { ElementInteractionProps } from '#layers/layout/app/composables/useElementInteraction'

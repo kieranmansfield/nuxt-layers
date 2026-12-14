@@ -5,7 +5,7 @@ export type GoogleBooksVolumeInfo = {
   publisher?: string
   publishedDate?: string
   description?: string
-  industryIdentifiers?: Array<{ type: 'ISBN_10' | 'ISBN_13' | string; identifier: string }>
+  industryIdentifiers?: Array<{ type: 'ISBN_10' | 'ISBN_13' | (string & {}); identifier: string }>
   pageCount?: number
   imageLinks?: {
     smallThumbnail?: string

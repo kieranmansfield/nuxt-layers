@@ -41,6 +41,7 @@ function runTo(until: number): number[] {
 
 /** Starts the runtime from the exact source the page inlines - proving it's self-contained. */
 function boot(): void {
+  // oxlint-disable-next-line typescript/no-implied-eval -- evaluating the inlined script is the test
   new Function(bootScript(config))()
 }
 

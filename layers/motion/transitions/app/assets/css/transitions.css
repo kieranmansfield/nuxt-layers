@@ -112,3 +112,148 @@
     opacity: 1;
   }
 }
+
+/* stylelint-disable plugin/no-unsupported-browser-features -- the clip-path below is inset()
+   only; the partial-support flag is about path()/url() shapes */
+
+/*
+ * Motion presets (MotionPreset in core/app/types/motion.ts). Each preset is only a "from"
+ * state, held in custom properties, so MotionTransition (CSS transitions) and
+ * MotionStaggered (one shared keyframe) render the same preset identically.
+ * Individual transform properties (translate/scale), not `transform`, so a preset composes
+ * with GSAP, which writes `transform`.
+ */
+:root {
+  /* Retuned site-wide from app.config `transitionsLayer.presets` (plugins/motion-presets.ts) */
+  --motion-distance: 1.25rem;
+  --motion-scale: 0.96;
+  --motion-blur: 8px;
+  --motion-duration-default: 300ms;
+  --motion-ease-default: var(--ease-out);
+}
+
+[data-motion-preset] {
+  --motion-from-opacity: 0;
+  --motion-from-translate: 0 0;
+  --motion-from-scale: 1;
+  --motion-from-filter: none;
+  --motion-from-clip: none;
+  --motion-to-clip: none;
+}
+
+[data-motion-preset='rise'] {
+  --motion-from-translate: 0 var(--motion-distance);
+}
+
+[data-motion-preset='drop'] {
+  --motion-from-translate: 0 calc(-1 * var(--motion-distance));
+}
+
+[data-motion-preset='slide-start'] {
+  --motion-from-translate: calc(-1 * var(--motion-distance)) 0;
+}
+
+[data-motion-preset='slide-end'] {
+  --motion-from-translate: var(--motion-distance) 0;
+}
+
+[data-motion-preset='slide-start']:dir(rtl) {
+  --motion-from-translate: var(--motion-distance) 0;
+}
+
+[data-motion-preset='slide-end']:dir(rtl) {
+  --motion-from-translate: calc(-1 * var(--motion-distance)) 0;
+}
+
+[data-motion-preset='scale'] {
+  --motion-from-scale: var(--motion-scale);
+}
+
+[data-motion-preset='blur'] {
+  --motion-from-filter: blur(var(--motion-blur));
+}
+
+/*
+ * Wipes up from the bottom edge. Rests at inset(0), not none: clip-path only interpolates
+ * between two shapes, so only this preset clips at rest (other presets keep none, so shadows
+ * and overflow aren't cut off).
+ */
+[data-motion-preset='clip-up'] {
+  --motion-from-opacity: 1;
+  --motion-from-clip: inset(100% 0 0 0);
+  --motion-to-clip: inset(0);
+}
+
+@keyframes motion-enter {
+  from {
+    opacity: var(--motion-from-opacity);
+    filter: var(--motion-from-filter);
+    translate: var(--motion-from-translate);
+    scale: var(--motion-from-scale);
+    clip-path: var(--motion-from-clip);
+  }
+
+  to {
+    clip-path: var(--motion-to-clip);
+  }
+}
+
+/* Last resort if hydration never runs the reveal: show the content anyway */
+@keyframes motion-failsafe {
+  to {
+    opacity: 1;
+    filter: none;
+    translate: none;
+    scale: none;
+    clip-path: none;
+  }
+}
+
+/*
+ * Resting state is visible. The hidden "from" state only applies once the inline head
+ * script has set data-motion-js, so content never stays hidden without JavaScript, and
+ * the failsafe reveals it if the app fails to hydrate.
+ */
+/* fallow-ignore-next-line css-selector-complexity */
+:root[data-motion-js] .motion-transition[data-state='from'],
+:root[data-motion-js] .motion-staggered:not([data-ready]) > * {
+  opacity: var(--motion-from-opacity);
+  filter: var(--motion-from-filter);
+  translate: var(--motion-from-translate);
+  scale: var(--motion-from-scale);
+  clip-path: var(--motion-from-clip);
+  animation: motion-failsafe 0s 2.5s forwards;
+}
+
+/* Timing comes from the site defaults unless MotionTransition sets it inline */
+.motion-transition {
+  clip-path: var(--motion-to-clip);
+  transition-property: opacity, filter, translate, scale, clip-path;
+  transition-duration: var(--motion-duration-default);
+  transition-timing-function: var(--motion-ease-default);
+}
+
+.motion-enter {
+  animation: motion-enter var(--motion-duration, var(--motion-duration-default))
+    var(--motion-ease, var(--motion-ease-default)) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* fallow-ignore-next-line css-selector-complexity */
+  :root[data-motion-js] .motion-transition[data-state='from'],
+  :root[data-motion-js] .motion-staggered:not([data-ready]) > * {
+    opacity: 1;
+    filter: none;
+    translate: none;
+    scale: none;
+    clip-path: none;
+  }
+
+  .motion-transition {
+    transition: none;
+  }
+
+  .motion-enter {
+    animation: none;
+  }
+}

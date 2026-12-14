@@ -15,7 +15,8 @@
 export default defineNuxtPlugin({
   name: 'capture:mode',
   setup(nuxtApp) {
-    const { enabled = true, hide = [] } = useAppConfig().captureLayer ?? {}
+    // The layer's app.config.ts always supplies both keys
+    const { enabled, hide } = useAppConfig().captureLayer
     const requested = new URLSearchParams(window.location.search).has('capture')
     if (!enabled || !(navigator.webdriver || requested)) return
 

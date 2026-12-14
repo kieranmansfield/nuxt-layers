@@ -20,12 +20,12 @@
 <template>
   <NuxtContentDetail collection="blog" :slug not-found-message="Blog post not found">
     <template #headline="{ item }">
-      <div class="text-muted flex items-center gap-3 text-sm">
+      <HStack align="center" gap="xs" class="text-muted text-sm">
         <time v-if="asBlog(item).date">{{ formatDate(asBlog(item).date) }}</time>
         <UBadge v-if="asBlog(item).badge" color="primary" variant="subtle">
           {{ asBlog(item).badge }}
         </UBadge>
-      </div>
+      </HStack>
     </template>
 
     <template #after-content="{ item }">

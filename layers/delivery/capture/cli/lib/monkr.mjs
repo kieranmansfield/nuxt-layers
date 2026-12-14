@@ -318,13 +318,11 @@ export async function startMonkr(browser, { dir, managed = true, log = console.l
     const size = await page.evaluate(
       async ({ blackB64, whiteB64 }) => {
         // load and canvas run in the page (serialized by page.evaluate), so they can't be hoisted
-        // oxlint-disable-next-line consistent-function-scoping -- runs inside page.evaluate
         const load = async (b64) =>
           createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob())
         const [a, b] = await Promise.all([load(blackB64), load(whiteB64)])
         const w = a.width
         const h = a.height
-        // oxlint-disable-next-line consistent-function-scoping -- runs inside page.evaluate
         const canvas = (cw, ch) => {
           const c = Object.assign(document.createElement('canvas'), { width: cw, height: ch })
           return [c, c.getContext('2d', { willReadFrequently: true })]

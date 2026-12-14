@@ -1,6 +1,7 @@
-import { normaliseGoogleBooksVolume } from './normalise'
-import { fetchGoogleBooksVolume, searchGoogleBooks } from './client'
 import type { MetadataProvider } from '#layers/metadata/shared/types'
+
+import { fetchGoogleBooksVolume, searchGoogleBooks } from './client'
+import { normaliseGoogleBooksVolume } from './normalise'
 
 export const googleBooksProvider: MetadataProvider = {
   id: 'google-books',

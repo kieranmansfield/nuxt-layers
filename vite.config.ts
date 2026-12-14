@@ -4,7 +4,16 @@ export default defineConfig({
   lint: {
     jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
     rules: { 'vite-plus/prefer-vite-plus-imports': 'error' },
-    options: { typeAware: false, typeCheck: false },
+    // typeCheck stays off: tsrs skips .vue files, so vue-tsc (`pnpm typecheck`) still owns that.
+    options: { typeAware: true, typeCheck: false },
+    overrides: [
+      {
+        // TSLNode is `any` by design (shader/app/types/tsl.ts), so every `TSLNode | X` union
+        // trips this rule without meaning anything.
+        files: ['layers/render/shader/app/**'],
+        rules: { 'typescript/no-redundant-type-constituents': 'off' },
+      },
+    ],
   },
   // Pre-commit gates. `.vite-hooks/pre-commit` runs `vp staged --hide-unstaged`, so the working
   // tree equals the index here. Function form runs each command once and ignores the file list:
@@ -33,6 +42,10 @@ export default defineConfig({
     singleAttributePerLine: false,
     htmlWhitespaceSensitivity: 'css',
     sortPackageJson: false,
+    // Replaces VS Code's `source.sortImports`, so the CLI, pre-commit hook and editor agree.
+    // Defaults fit Nuxt: `~/`, `@/` and `#` (#imports, #layers/…) count as internal, and
+    // side-effect imports (CSS) keep their order.
+    sortImports: true,
     sortTailwindcss: {
       attributes: ['class', ':class', 'ui'],
     },
@@ -55,6 +68,7 @@ export default defineConfig({
       '.pnpm-store/',
       '.output/',
       '.nuxt/',
+      '.nuxt-subset/',
       'dist/',
       '.netlify/',
       '.cache/',

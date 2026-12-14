@@ -1,44 +1,95 @@
 <script setup lang="ts">
   /**
-   * PageHeader - Standard page header component
+   * LayoutPageHeader — page title block, used by LayoutPage for visible headers.
    *
-   * Displays a centered page title and optional description with consistent spacing.
-   * Used by LayoutPage for visible page headers.
+   * variant:
+   * - centered — title over description, centered (default, or when there is no `back`)
+   * - inline   — back button beside a left-aligned title (default when `back` is set)
+   * - split    — title block on the start edge, #actions on the end edge; stacks below md
    *
-   * @prop {string} title - Page title (displays as h1)
-   * @prop {string} description - Optional page description
+   * Slots: #back (replaces the back button), #title, #description, #actions.
+   * `ui` sets class strings per part (root, head, back, title, description, actions), merged over the
+   * variant's defaults, so `back` is just a link and no longer decides the layout.
    *
    * @example
-   * <LayoutPageHeader
-   *   title="About Us"
-   *   description="Learn about our company and mission"
-   * />
+   * <LayoutPageHeader title="Projects" description="Things I've built" variant="split">
+   *   <template #actions><UButton to="/new">New</UButton></template>
+   * </LayoutPageHeader>
    */
+  type Variant = 'centered' | 'inline' | 'split'
+  type Part = 'root' | 'head' | 'back' | 'title' | 'description' | 'actions'
 
-  interface Props {
-    title: string
+  const {
+    title = undefined,
+    description = undefined,
+    back = undefined,
+    variant = undefined,
+    ui = {},
+  } = defineProps<{
+    title?: string
     description?: string
+    /** Route for the back button */
     back?: string
+    variant?: Variant
+    ui?: Partial<Record<Part, string>>
+  }>()
+
+  const slots = useSlots()
+
+  // One structure for every variant; the variants differ only in classes
+  const UI: Record<Variant, Record<Part, string>> = {
+    centered: {
+      root: 'flex flex-col items-center gap-6 py-10 text-center',
+      head: 'flex flex-col items-center gap-4',
+      back: '',
+      title: 'text-highlighted text-4xl font-bold',
+      description: 'text-muted mt-3 text-lg',
+      actions: 'flex flex-wrap justify-center gap-2',
+    },
+    inline: {
+      root: 'flex items-center gap-4 py-6',
+      head: 'flex items-center gap-4',
+      back: '',
+      title: 'text-highlighted text-3xl font-bold',
+      description: 'text-muted',
+      actions: 'ms-auto flex flex-wrap gap-2',
+    },
+    split: {
+      root: 'flex flex-col gap-4 py-8 md:flex-row md:items-center md:justify-between',
+      head: 'flex items-center gap-4',
+      back: '',
+      title: 'text-highlighted text-3xl font-bold',
+      description: 'text-muted mt-1',
+      actions: 'flex flex-wrap gap-2',
+    },
   }
 
-  const { title, description = undefined, back = undefined } = defineProps<Props>()
+  const resolved = computed<Variant>(() => variant ?? (back ? 'inline' : 'centered'))
+  const cls = computed(() => {
+    const base = UI[resolved.value]
+    return Object.fromEntries(
+      (Object.keys(base) as Part[]).map((k) => [k, [base[k], ui[k]].filter(Boolean).join(' ')])
+    ) as Record<Part, string>
+  })
+  const hasBack = computed(() => !!back || !!slots.back)
+  const hasDescription = computed(() => !!description || !!slots.description)
 </script>
 
 <template>
-  <div :class="back ? 'flex items-center gap-4 py-6' : 'py-10 text-center'">
-    <!-- Sub-page: back button + title -->
-    <template v-if="back">
-      <UButton :to="back" variant="ghost" icon="i-lucide-arrow-left" />
-      <div>
-        <h1 class="text-highlighted text-3xl font-bold">{{ title }}</h1>
-        <p v-if="description" class="text-muted">{{ description }}</p>
+  <div :class="cls.root">
+    <div :class="cls.head">
+      <div v-if="hasBack" :class="cls.back">
+        <slot name="back"><UButton :to="back" variant="ghost" icon="i-lucide-arrow-left" /></slot>
       </div>
-    </template>
-
-    <!-- Centered page header (homepage, section intros) -->
-    <template v-else>
-      <h1 class="text-highlighted text-4xl font-bold">{{ title }}</h1>
-      <p v-if="description" class="text-muted mt-3 text-lg">{{ description }}</p>
-    </template>
+      <div>
+        <h1 :class="cls.title">
+          <slot name="title">{{ title }}</slot>
+        </h1>
+        <p v-if="hasDescription" :class="cls.description">
+          <slot name="description">{{ description }}</slot>
+        </p>
+      </div>
+    </div>
+    <div v-if="$slots.actions" :class="cls.actions"><slot name="actions" /></div>
   </div>
 </template>

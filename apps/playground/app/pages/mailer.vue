@@ -5,6 +5,12 @@
   onUnmounted(() => setPageAccent(null))
 
   const { data: status, refresh: refreshStatus } = await useFetch('/api/forms/status')
+  const mailFrom = computed(() =>
+    status.value && 'emailFrom' in status.value ? status.value.emailFrom : undefined
+  )
+  const mailTo = computed(() =>
+    status.value && 'emailTo' in status.value ? status.value.emailTo : undefined
+  )
 
   const sending = ref(false)
   const result = ref<'idle' | 'success' | 'error'>('idle')
@@ -109,13 +115,13 @@
           <div class="bg-accented border-accented rounded-2xl border p-6 text-center">
             <p class="text-muted mb-2 text-xs tracking-widest uppercase">From</p>
             <p class="text-highlighted font-mono text-sm break-all">
-              {{ status?.emailFrom ?? '—' }}
+              {{ mailFrom ?? '—' }}
             </p>
           </div>
           <div class="bg-accented border-accented rounded-2xl border p-6 text-center">
             <p class="text-muted mb-2 text-xs tracking-widest uppercase">To</p>
             <p class="text-highlighted font-mono text-sm break-all">
-              {{ status?.emailTo ?? '—' }}
+              {{ mailTo ?? '—' }}
             </p>
           </div>
         </div>

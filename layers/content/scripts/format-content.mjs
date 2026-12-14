@@ -24,14 +24,18 @@ async function loadComark() {
   }
   const fromStudio = createRequire(studioEntry)
   const load = async (id) => import(pathToFileURL(fromStudio.resolve(id)).href)
-  const [{ parseMarkdown }, { renderMarkdown }, { default: emoji }, { default: toc }] =
-    await Promise.all([
-      load('comark'),
-      load('comark/render'),
-      load('comark/plugins/emoji'),
-      load('comark/plugins/toc'),
-    ])
-  return { parseMarkdown, renderMarkdown, emoji, toc }
+  // Comark's default plugins minus linkify, which Studio turns off. Listed by hand because the
+  // `linkify: false` parse option that used to do this is deprecated.
+  const pluginNames = ['frontmatter', 'html', 'alert', 'task-list', 'components', 'attributes']
+  const [{ parseMarkdown }, { renderMarkdown }, emoji, toc, ...defaults] = await Promise.all([
+    load('comark'),
+    load('comark/render'),
+    ...['emoji', 'toc', ...pluginNames].map(async (name) => {
+      const { default: plugin } = await load(`comark/plugins/${name}`)
+      return plugin
+    }),
+  ])
+  return { parseMarkdown, renderMarkdown, emoji, toc, defaults }
 }
 
 // Port of nuxt-studio's padBlankLinesInComponents (dist/module/runtime/utils/document/legacy.js),
@@ -115,7 +119,7 @@ async function* markdownFiles(dir) {
   }
 }
 
-const { parseMarkdown, renderMarkdown, emoji, toc } = await loadComark()
+const { parseMarkdown, renderMarkdown, emoji, toc, defaults } = await loadComark()
 
 async function format(source) {
   // Same parse options as Studio's documentFromMarkdownContent, minus shiki: highlighting only
@@ -123,8 +127,12 @@ async function format(source) {
   const tree = await parseMarkdown(source, {
     autoClose: false,
     autoUnwrap: true,
-    linkify: false,
-    plugins: [emoji(), toc({ depth: 2, searchDepth: 2, title: '', links: [] })],
+    registerDefaultPlugins: false,
+    plugins: [
+      ...defaults.map((plugin) => plugin()),
+      emoji(),
+      toc({ depth: 2, searchDepth: 2, title: '', links: [] }),
+    ],
   })
   // Same render options as Studio's contentFromMarkdownDocument. Studio renders from the stored
   // Nuxt Content document, whose props come back key-sorted, so sort attributes to match.

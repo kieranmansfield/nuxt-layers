@@ -1,6 +1,5 @@
-import type { InjectionKey, Ref, ShallowRef } from 'vue'
-
 import { float, mix, vec4 } from 'three/tsl'
+import type { InjectionKey, Ref, ShallowRef } from 'vue'
 
 import type { TSLNode } from '../types'
 

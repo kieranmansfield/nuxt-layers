@@ -1,3 +1,5 @@
+import type { UiColors } from './colors'
+
 // ui/types/typography.ts
 
 /* ======================================================
@@ -138,18 +140,53 @@ export type FontFamily = 'sans' | 'mono' | 'display'
 
 /* ======================================================
    Base Typography Props
-   - Used by Text / Heading / Prose components
+   - Shared by Typography, TypographyHeadline, TypographyQuoteBlock and
+     TypographyCodeBlock; each sets its own defaults when destructuring
    ====================================================== */
 
-export type TypographyProps = {
-  as?: keyof HTMLElementTagNameMap
+export type TypographyStyleProps = {
   weight?: FontWeight
-  size?: FontSize
   width?: FontWidth
   slant?: FontSlant
   leading?: FontLeading
   tracking?: FontTracking
   align?: TextAlign
   transform?: TextTransform
+  color?: UiColors
+  size?: FontSize
+  step?: TypeStep
   font?: FontFamily
+}
+
+export type TypographyProps = TypographyStyleProps & {
+  as?: TypographyTag
+}
+
+/* ======================================================
+   Variants
+   - Named looks for <Typography variant>. Each is a set of defaults; any prop passed
+     explicitly still wins. Sites retune them in app.config `typographyLayer.variants`.
+   ====================================================== */
+
+export type TypographyVariant =
+  | 'body'
+  | 'heading'
+  | 'display'
+  | 'lead'
+  | 'quote'
+  | 'code'
+  | 'eyebrow'
+  | 'caption'
+  | 'label'
+
+export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6
+
+export type TypographyVariantDefaults = TypographyProps
+
+export type TypographyVariantProps = TypographyProps & {
+  variant?: TypographyVariant
+  /** Heading level for `variant="heading"`: renders h1–h6 and picks the default step. */
+  level?: HeadingLevel
+  /** Language for `variant="code"`: sets data-language and a language-* class. */
+  language?: string
 }

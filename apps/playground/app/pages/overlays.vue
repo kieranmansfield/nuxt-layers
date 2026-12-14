@@ -19,17 +19,30 @@
     })
   }
 
-  function openSizePreview(size: string) {
+  type ModalSize = 'sm' | 'md' | 'lg' | 'xl'
+  type ModalVariant = 'dialog' | 'fullscreen' | 'sheet' | 'drawer'
+
+  function openSizePreview(size: ModalSize) {
     openInfo({
       title: `Size: ${size}`,
       body: `This modal uses size="${size}"`,
       icon: 'lucide:maximize-2',
+      size,
+    })
+  }
+
+  function openVariantPreview(variant: ModalVariant) {
+    openInfo({
+      title: `Variant: ${variant}`,
+      body: `This modal uses variant="${variant}"`,
+      icon: 'lucide:panels-top-left',
+      variant,
     })
   }
 
   function fireCustomToast() {
     toast.info(customTitle.value || 'Custom toast', {
-      description: customDesc.value || undefined,
+      ...(customDesc.value ? { description: customDesc.value } : {}),
       duration: customDuration.value,
     })
   }
@@ -299,6 +312,11 @@ open({ confirmLabel: 'Yes, delete it', onConfirm: () => toast.success('Deleted!'
                 <h3 class="text-lg font-semibold">BaseModal slots</h3>
               </div>
               <p class="text-muted mt-1 text-sm">
+                Variants: <code class="text-primary">dialog</code> ·
+                <code class="text-primary">fullscreen</code> ·
+                <code class="text-primary">sheet</code> · <code class="text-primary">drawer</code>
+              </p>
+              <p class="text-muted mt-1 text-sm">
                 Sizes: <code class="text-primary">sm</code> · <code class="text-primary">md</code> ·
                 <code class="text-primary">lg</code> · <code class="text-primary">xl</code> ·
                 <code class="text-primary">full</code>
@@ -308,13 +326,24 @@ open({ confirmLabel: 'Yes, delete it', onConfirm: () => toast.success('Deleted!'
               <!-- Size preview -->
               <div class="flex flex-wrap gap-2">
                 <UButton
-                  v-for="size in ['sm', 'md', 'lg', 'xl']"
+                  v-for="size in ['sm', 'md', 'lg', 'xl'] as const"
                   :key="size"
                   size="sm"
                   variant="outline"
                   @click="() => openSizePreview(size)"
                 >
                   {{ size }}
+                </UButton>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <UButton
+                  v-for="v in ['dialog', 'fullscreen', 'sheet', 'drawer'] as const"
+                  :key="v"
+                  size="sm"
+                  variant="soft"
+                  @click="() => openVariantPreview(v)"
+                >
+                  {{ v }}
                 </UButton>
               </div>
               <TypographyCodeBlock language="vue" class="text-sm">{{

@@ -72,7 +72,7 @@ export function createTweenSlot() {
     },
     start(handle: TweenHandle): TweenHandle {
       active = handle
-      handle.promise.then(() => {
+      void handle.promise.then(() => {
         if (active === handle) active = null
       })
       return handle

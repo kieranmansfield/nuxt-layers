@@ -85,7 +85,7 @@
 </script>
 
 <template>
-  <div v-if="rendererError" class="shader-canvas shader-canvas--error" role="alert">
+  <div v-if="rendererError" class="shader-canvas shader-canvas-error" role="alert">
     <slot name="fallback" :error="rendererError">
       <p>Graphics unavailable: {{ rendererError.message }}</p>
     </slot>
@@ -133,7 +133,7 @@
     height: 100%;
   }
 
-  .shader-canvas--error {
+  .shader-canvas-error {
     display: grid;
     place-items: center;
     padding: 1rem;

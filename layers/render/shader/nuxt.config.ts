@@ -7,11 +7,6 @@ export default defineNuxtConfig({
 
   extends: ['../canvas', '../../design-system/theming'],
 
-  typescript: {
-    typeCheck: false,
-    strict: true,
-  },
-
   css: ['#layers/shader/app/assets/css/shader.css'],
 
   alias: {

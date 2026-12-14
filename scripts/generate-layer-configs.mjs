@@ -1,5 +1,6 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { dirname, relative, resolve } from 'node:path'
+
 import ts from 'typescript'
 
 const root = resolve(process.env.LAYER_PACKAGE_ROOT ?? resolve(import.meta.dirname, '..'))

@@ -27,7 +27,7 @@
 </script>
 
 <template>
-  <div class="flex min-h-screen items-center justify-center p-4 md:p-8">
+  <HStack align="center" justify="center" class="min-h-screen p-4 md:p-8">
     <UContainer>
       <div class="mx-auto max-w-2xl">
         <UEmpty :icon :title size="xl">
@@ -69,5 +69,5 @@
         </UCard>
       </div>
     </UContainer>
-  </div>
+  </HStack>
 </template>

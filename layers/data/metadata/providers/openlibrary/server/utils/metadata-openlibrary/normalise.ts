@@ -1,6 +1,6 @@
-import { openLibraryCoverUrl } from './client'
 import type { MetadataCreator, MetadataRecord } from '#layers/metadata/shared/types'
 
+import { openLibraryCoverUrl } from './client'
 import type { OpenLibraryEdition, OpenLibrarySearchDoc, OpenLibraryWork } from './types'
 
 // fallow-ignore-next-line complexity

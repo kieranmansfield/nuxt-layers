@@ -56,10 +56,12 @@ export default defineNuxtConfig({
 
   compatibilityDate: '2026-10-27',
 
+  // Both values are Nuxt 4's defaults, set explicitly. Type checking runs outside the dev server:
+  // `pnpm typecheck` (vue-tsc, CI) and the editor, plus `vp lint` type-aware rules. `typeCheck`
+  // would need vite-plugin-checker, which isn't installed (its 0.14.1 bundled a TypeScript 6
+  // that crashed on Nuxt's generated tsconfig.shared.json). Extra strictness flags live in the
+  // playground's `typescript.tsConfig`, not here, because layer options merge into consumer apps.
   typescript: {
-    // vite-plugin-checker@0.14.1 bundles TypeScript 6 which crashes on Nuxt's
-    // generated tsconfig.shared.json (noEmit:true + getFirstProjectOutput = Debug.fail).
-    // Disable dev typecheck; use `pnpm typecheck` or IDE (Volar) for type checking.
     typeCheck: false,
     strict: true,
   },
@@ -86,6 +88,12 @@ export default defineNuxtConfig({
         // <noscript>JavaScript is required</noscript>
         { textContent: 'JavaScript is required' },
       ],
+
+      // Motion components hide their "from" state only under this flag, so content stays
+      // visible when JavaScript doesn't run. Inline and in <head>, so it's set before paint.
+      // In core because more than one motion layer reads it (transitions, scroll), and scroll
+      // doesn't extend transitions.
+      script: [{ key: 'motion-js', innerHTML: "document.documentElement.dataset.motionJs = ''" }],
     },
   },
 

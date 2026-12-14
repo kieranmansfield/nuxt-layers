@@ -1,4 +1,11 @@
 <script setup lang="ts">
+  import {
+    type MotionIntensity as Intensity,
+    resolveIntensity,
+    resolveSpring,
+    type SpringPreset,
+  } from '../../utils/spring'
+
   type EffectType =
     | 'skew'
     | 'scale'
@@ -12,16 +19,27 @@
   const {
     effect,
     intensity = undefined,
-    damping = 15,
-    stiffness = 150,
+    damping = undefined,
+    stiffness = undefined,
+    spring = undefined,
     as = 'div',
   } = defineProps<{
     effect: EffectType
-    intensity?: number
+    /** A number sets the amount; a preset scales the effect's default amount */
+    intensity?: number | Intensity
     damping?: number
     stiffness?: number
+    /** Scales the default stiffness/damping; explicit values win */
+    spring?: SpringPreset
     as?: string
   }>()
+
+  const springs = (
+    useAppConfig() as { animationsLayer?: { springs?: Parameters<typeof resolveSpring>[2] } }
+  ).animationsLayer?.springs
+  const resolvedSpring = computed(() =>
+    resolveSpring({ stiffness: 150, damping: 15 }, { spring, stiffness, damping }, springs)
+  )
 
   const { gsap } = useGsap()
   const { velocity } = useSmoothScroll()
@@ -36,8 +54,8 @@
       smoothAbsVelocity.value = 0
       return
     }
-    const d = damping / 1000
-    const s = stiffness / 1000
+    const d = resolvedSpring.value.damping / 1000
+    const s = resolvedSpring.value.stiffness / 1000
 
     smoothVelocity.value += (velocity.value - smoothVelocity.value) * s
     smoothVelocity.value *= 1 - d
@@ -63,7 +81,11 @@
     hueRotate: 45,
   }
 
-  const activeIntensity = computed(() => intensity ?? defaultIntensities[effect])
+  const activeIntensity = computed(() =>
+    typeof intensity === 'number'
+      ? intensity
+      : resolveIntensity(defaultIntensities[effect], undefined, intensity)
+  )
 
   const effectStyle = computed(() => {
     const vel = smoothVelocity.value

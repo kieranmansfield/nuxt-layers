@@ -18,11 +18,6 @@ export default defineNuxtConfig({
       emailTo: '', // env: NUXT_MAILER_LAYER_EMAIL_TO
     },
   },
-
-  typescript: {
-    typeCheck: false,
-    strict: true,
-  },
 })
 
 declare module '@nuxt/schema' {

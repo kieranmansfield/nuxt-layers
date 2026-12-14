@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
-import { defineComponent } from 'vue'
 import { describe, expect, it } from 'vite-plus/test'
+import { defineComponent } from 'vue'
 
 import HoverDimGroup from './HoverDimGroup.vue'
 
@@ -10,7 +10,7 @@ const Parent = defineComponent({
   components: { HoverDimGroup },
   data: () => ({ ids: ['a', 'b', 'c'] }),
   template: `
-    <HoverDimGroup tag="nav">
+    <HoverDimGroup as="nav">
       <template v-for="id in ids" :key="id">
         <slot name="link" :id="id"><button>{{ id }}</button></slot>
       </template>

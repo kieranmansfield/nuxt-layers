@@ -1,4 +1,6 @@
 <script setup lang="ts">
+  import { add, mul, time, uv, vec2, vec3 } from 'three/tsl'
+
   import {
     fbm2D,
     fbm3dSimplex,
@@ -6,7 +8,6 @@
     simplexNoise2D,
     voronoi2D,
   } from '#layers/shader/app/shaders/common/noise'
-  import { add, mul, time, uv, vec2, vec3 } from 'three/tsl'
 
   const {
     id = 'noise',

@@ -23,7 +23,7 @@
   ] as const
 
   // Demo form states
-  const fieldDemoValues = reactive<Record<string, string | number>>({
+  const fieldDemoValues = reactive<Record<(typeof fieldTypes)[number]['type'], string | number>>({
     text: '',
     name: '',
     email: '',
@@ -46,7 +46,7 @@
 
   type ValidationState = z.infer<typeof validationSchema>
 
-  const validationState = reactive<Partial<ValidationState>>({
+  const validationState = reactive<ValidationState>({
     email: '',
     password: '',
   })

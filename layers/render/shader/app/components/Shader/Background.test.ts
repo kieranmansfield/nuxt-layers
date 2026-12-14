@@ -1,6 +1,6 @@
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
-import { computed, h, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vue'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
+import { computed, h, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vue'
 
 import Background from './Background.client.vue'
 

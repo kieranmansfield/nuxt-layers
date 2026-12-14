@@ -1,7 +1,8 @@
-import { resolveRecord } from '../../utils/metadata/resolve-record'
-import { isSyncAuthorized } from '../../utils/metadata/sync-auth'
 import { createError, defineEventHandler, getRequestHeader, readBody } from 'h3'
 import { useRuntimeConfig } from 'nitropack/runtime'
+
+import { resolveRecord } from '../../utils/metadata/resolve-record'
+import { isSyncAuthorized } from '../../utils/metadata/sync-auth'
 
 const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : undefined)
 

@@ -50,7 +50,7 @@ export function createModal<P extends Record<string, unknown>>(
     return {
       open: (props?: Partial<P>) => {
         options.onOpen?.()
-        modal.open(props as never)
+        void modal.open(props as never)
       },
       close: () => {
         modal.close()

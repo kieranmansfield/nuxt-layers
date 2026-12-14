@@ -19,9 +19,4 @@ export default defineNuxtConfig({
       'rate-limit': { driver: 'memory' },
     },
   },
-
-  typescript: {
-    typeCheck: false,
-    strict: true,
-  },
 })

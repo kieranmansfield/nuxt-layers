@@ -20,7 +20,7 @@
 
   const components = [
     {
-      name: 'GradientBackground / GradientText',
+      name: 'Gradient',
       icon: 'i-lucide-paintbrush',
       description: 'Render preset or custom-config CSS gradients as a background or text fill',
     },
@@ -87,7 +87,7 @@
 
         <div class="mx-auto grid max-w-4xl gap-8 lg:grid-cols-2">
           <div>
-            <h3 class="text-highlighted mb-4 text-lg font-bold">GradientBackground presets</h3>
+            <h3 class="text-highlighted mb-4 text-lg font-bold">Gradient presets</h3>
             <div class="mb-4 flex gap-2">
               <UButton
                 v-for="preset in gradientPresets"
@@ -99,7 +99,7 @@
                 {{ preset }}
               </UButton>
             </div>
-            <GradientBackground
+            <Gradient
               :preset="activeGradient"
               class="flex h-48 items-center justify-center rounded-2xl"
             >
@@ -108,7 +108,7 @@
               >
                 preset="{{ activeGradient }}"
               </code>
-            </GradientBackground>
+            </Gradient>
           </div>
 
           <div>
@@ -147,9 +147,9 @@
         </template>
 
         <div class="bg-default relative mx-auto h-72 max-w-4xl overflow-hidden rounded-3xl">
-          <AccentBlob :x="20" :y="30" size="14rem" color="primary" :opacity="50" blur="3xl" />
-          <AccentBlob :x="75" :y="60" size="10rem" color="secondary" :opacity="40" blur="2xl" />
-          <AccentBlob :x="50" :y="85" size="8rem" color="info" :opacity="35" blur="xl" />
+          <AccentBlob :x="20" :y="30" diameter="14rem" color="primary" :opacity="50" blur="3xl" />
+          <AccentBlob :x="75" :y="60" diameter="10rem" color="secondary" :opacity="40" blur="2xl" />
+          <AccentBlob :x="50" :y="85" diameter="8rem" color="info" :opacity="35" blur="xl" />
           <div class="relative z-10 flex h-full items-center justify-center">
             <code class="text-highlighted/80 rounded-lg bg-black/30 px-3 py-1.5 font-mono text-sm">
               &lt;AccentBlob :x :y size color opacity blur /&gt;
@@ -181,7 +181,7 @@
           >
             <ProgressCircular
               :progress="circularProgress / 100"
-              :size="140"
+              :diameter="140"
               :stroke-width="10"
               show-percentage
             />

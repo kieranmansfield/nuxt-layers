@@ -25,11 +25,6 @@ export default defineNuxtConfig({
       },
     },
   },
-
-  typescript: {
-    typeCheck: false,
-    strict: true,
-  },
 })
 
 declare module '@nuxt/schema' {

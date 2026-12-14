@@ -1,12 +1,21 @@
 <script setup lang="ts">
+  import type { ParallaxPreset } from '../../utils/parallax'
+
+  /**
+   * Moves its content at a different rate from the scroll. `preset` names a tuned look
+   * (subtle, depth, counter, drift, image, turn; retune in app.config `scroll.parallaxPresets`);
+   * speed/direction/rotate/scale passed explicitly win over it.
+   */
   const {
-    speed = 0.5,
-    direction = 'vertical',
-    rotate = 0,
-    scale = 0,
+    preset = undefined,
+    speed = undefined,
+    direction = undefined,
+    rotate = undefined,
+    scale = undefined,
     scrub = 0.5,
     as = 'div',
   } = defineProps<{
+    preset?: ParallaxPreset
     /**
      * Parallax speed (-1 to 1, negative = slower than scroll)
      */
@@ -33,6 +42,15 @@
     as?: string
   }>()
 
+  const configPresets = useAppConfig().scroll?.parallaxPresets
+  const motion = computed(() =>
+    resolveParallax({ preset, speed, direction, rotate, scale }, configPresets)
+  )
+  // `image`: a constant scale on the moving layer, inside a clipped box, so its edges never show
+  const coverStyle = computed(() =>
+    motion.value.cover ? { scale: String(motion.value.cover) } : undefined
+  )
+
   const { gsap } = useGsap()
   const reduced = useReducedMotion()
 
@@ -54,7 +72,7 @@
         scrub,
       },
       ease: 'none',
-      ...parallaxMotionVars({ speed, direction, rotate, scale }),
+      ...parallaxMotionVars(motion.value),
     })
   })
 
@@ -65,8 +83,13 @@
 </script>
 
 <template>
-  <component :is="as" ref="containerRef" class="motion-parallax">
-    <div ref="contentRef" class="motion-parallax-content will-change-transform">
+  <component
+    :is="as"
+    ref="containerRef"
+    class="motion-parallax"
+    :class="{ 'overflow-clip': motion.cover }"
+  >
+    <div ref="contentRef" class="motion-parallax-content will-change-transform" :style="coverStyle">
       <slot />
     </div>
   </component>

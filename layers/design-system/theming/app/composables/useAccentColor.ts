@@ -1,5 +1,6 @@
-import type { AccentColor } from '#layers/theming/app/types/theme'
 import { createSharedComposable } from '@vueuse/core'
+
+import type { AccentColor } from '#layers/theming/app/types/theme'
 
 export const useAccentColor = createSharedComposable(() => {
   const appConfig = useAppConfig()
