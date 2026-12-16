@@ -1,6 +1,4 @@
-import { getRequestURL, type H3Event } from 'h3'
-
-import { readServerAppConfig } from '#layers/core/server/utils/app-config'
+import { getRequestURL, useAppConfig, type RequestEvent } from 'nuxt/server'
 
 import { getContentFeedItems } from './content-adapter'
 import {
@@ -13,13 +11,13 @@ import {
 import type { FeedConfig, FeedItem } from './types'
 
 export async function buildFeed(
-  event: H3Event,
+  event: RequestEvent,
   collection?: string,
   options?: { unlimited?: boolean }
 ): Promise<{ items: FeedItem[]; config: FeedConfig }> {
-  const appConfig = readServerAppConfig() as unknown as AppFeedConfig
+  const appConfig = useAppConfig() as unknown as AppFeedConfig
   const feedConfig = appConfig.feedsLayer?.feed
-  const requestUrl = getRequestURL(event)
+  const requestUrl = getRequestURL(event, { xForwardedProto: true })
   const { site, siteUrl } = resolveFeedSiteConfig(appConfig, requestUrl)
   const resolvedCollection = resolveFeedCollection(feedConfig, collection)
   const limit = resolveFeedLimit(feedConfig, options)

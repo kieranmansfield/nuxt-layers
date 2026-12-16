@@ -1,4 +1,4 @@
-import { useRuntimeConfig } from 'nitropack/runtime'
+import { useRuntimeConfig } from 'nuxt/server'
 
 import { providerFetch } from '#layers/metadata/server/utils/metadata/provider-fetch'
 import type { MetadataMediaType } from '#layers/metadata/shared/types'

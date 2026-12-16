@@ -1,6 +1,4 @@
-import { defineEventHandler, getRequestURL, setHeader } from 'h3'
-
-import { readServerAppConfig } from '#layers/core/server/utils/app-config'
+import { defineEventHandler, getRequestURL, useAppConfig } from 'nuxt/server'
 
 import { buildFeed } from '../../utils/feed-service'
 
@@ -28,12 +26,12 @@ function formatDate(date: Date): string {
 }
 
 export default defineEventHandler(async (event) => {
-  const appConfig = readServerAppConfig()
+  const appConfig = useAppConfig()
   const feedConfig =
     (appConfig as { feedsLayer?: { feed?: { defaultCollection?: string } } }).feedsLayer?.feed ?? {}
   const defaultCollection = feedConfig.defaultCollection ?? 'blog'
 
-  const requestUrl = getRequestURL(event)
+  const requestUrl = getRequestURL(event, { xForwardedProto: true })
   const origin = `${requestUrl.protocol}//${requestUrl.host}`
   const subscribeUrl = `feed:${origin}/feed/${defaultCollection}/rss`
 
@@ -104,7 +102,7 @@ export default defineEventHandler(async (event) => {
 </body>
 </html>`
 
-  setHeader(event, 'Content-Type', 'text/html; charset=utf-8')
-  setHeader(event, 'Cache-Control', 'public, max-age=300, s-maxage=3600')
+  event.res.headers.set('Content-Type', 'text/html; charset=utf-8')
+  event.res.headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600')
   return html
 })

@@ -1,4 +1,4 @@
-import { defineEventHandler, getRouterParam, setHeader } from 'h3'
+import { defineEventHandler, getRouterParam } from 'nuxt/server'
 
 import { setFeedCacheHeaders } from './cache'
 import { buildFeed } from './feed-service'
@@ -21,12 +21,12 @@ export function defineCollectionFeedRoute(
     if (format === 'json') {
       const body = toJSONFeed(items, config)
       setFeedCacheHeaders(event, JSON.stringify(body))
-      setHeader(event, 'Content-Type', 'application/feed+json; charset=utf-8')
+      event.res.headers.set('Content-Type', 'application/feed+json; charset=utf-8')
       return body
     }
     const content = format === 'atom' ? toAtom(items, config) : toRSS(items, config)
     setFeedCacheHeaders(event, content)
-    setHeader(event, 'Content-Type', 'text/xml; charset=utf-8')
+    event.res.headers.set('Content-Type', 'text/xml; charset=utf-8')
     return content
   })
 }

@@ -1,4 +1,4 @@
-import { defineEventHandler, setHeader } from 'h3'
+import { defineEventHandler } from 'nuxt/server'
 
 import { setFeedCacheHeaders } from '../../utils/cache'
 import { buildFeed } from '../../utils/feed-service'
@@ -9,6 +9,6 @@ export default defineEventHandler(async (event) => {
   const body = toJSONFeed(items, config)
   const content = JSON.stringify(body)
   setFeedCacheHeaders(event, content)
-  setHeader(event, 'Content-Type', 'application/feed+json; charset=utf-8')
+  event.res.headers.set('Content-Type', 'application/feed+json; charset=utf-8')
   return body
 })

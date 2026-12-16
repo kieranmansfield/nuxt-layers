@@ -1,4 +1,4 @@
-import type { H3Event } from 'h3'
+import type { RequestEvent } from 'nuxt/server'
 import { beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
 import { getContentFeedItems } from './content-adapter'
@@ -40,7 +40,7 @@ describe('getContentFeedItems', () => {
       ]),
     })
 
-    const items = await getContentFeedItems({} as H3Event, 'articles', 2)
+    const items = await getContentFeedItems({} as RequestEvent, 'articles', 2)
 
     expect(queryCollectionMock).toHaveBeenCalledWith({}, 'articles')
     expect(items).toEqual([
@@ -73,7 +73,7 @@ describe('getContentFeedItems', () => {
       ]),
     })
 
-    const items = await getContentFeedItems({} as H3Event, 'blog')
+    const items = await getContentFeedItems({} as RequestEvent, 'blog')
 
     expect(items).toHaveLength(1)
     expect(items[0]).toMatchObject({

@@ -1,4 +1,4 @@
-import { useRuntimeConfig } from 'nitropack/runtime'
+import { useRuntimeConfig } from 'nuxt/server'
 
 import { MetadataProviderError } from '#layers/metadata/server/utils/metadata/errors'
 import { providerFetch } from '#layers/metadata/server/utils/metadata/provider-fetch'

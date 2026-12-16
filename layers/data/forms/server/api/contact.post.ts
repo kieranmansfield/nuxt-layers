@@ -1,6 +1,12 @@
-import type { H3Event } from 'h3'
-import { createError, defineEventHandler, getRequestHeader, getRequestIP, readBody } from 'h3'
 import { useStorage } from 'nitropack/runtime'
+import {
+  type RequestEvent,
+  createError,
+  defineEventHandler,
+  getRequestHeader,
+  getRequestIP,
+  readBody,
+} from 'nuxt/server'
 
 import { sendContactEmail } from '#layers/mailer/server/utils/email'
 import { mailerLayerHooks } from '#layers/mailer/server/utils/hooks'
@@ -9,7 +15,7 @@ import { contactSchema } from '../../shared/utils/contact-schema'
 import { checkRateLimit, type RateLimitStorage } from '../utils/rate-limit'
 
 // Netlify's client IP header can't be set by the client; X-Forwarded-For's first entry can
-function clientIp(event: H3Event) {
+function clientIp(event: RequestEvent) {
   return (
     getRequestHeader(event, 'x-nf-client-connection-ip') ??
     getRequestIP(event, { xForwardedFor: true }) ??

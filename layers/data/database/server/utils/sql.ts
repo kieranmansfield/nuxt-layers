@@ -1,6 +1,5 @@
 import { neon } from '@neondatabase/serverless'
-import { createError } from 'h3'
-import { useRuntimeConfig } from 'nitropack/runtime'
+import { createError, useRuntimeConfig } from 'nuxt/server'
 
 export function useSql() {
   const { databaseLayer } = useRuntimeConfig()

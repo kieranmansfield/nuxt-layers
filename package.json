@@ -65,7 +65,7 @@
     "zod": "catalog:"
   },
   "engines": {
-    "node": ">=24 <25"
+    "node": ">=24.15.0 <25"
   },
   "exports": {
     "./capture": "./layers/delivery/capture/cli/index.mjs",
@@ -166,8 +166,8 @@
     "gsap": "^3.15.0",
     "hookable": "^5.5.3 || ^6.0.0",
     "locomotive-scroll": "^5.0.1",
-    "nuxt": "^4.6.1",
-    "nuxt-auth-utils": "^0.5.0 || ^0.6.0",
+    "nuxt": "^4.7.1",
+    "nuxt-auth-utils": "^0.6.0",
     "nuxt-security": "^2.7.0",
     "nuxt-studio": "^1.8.2",
     "resend": "^4.0.0 || ^6.0.0",

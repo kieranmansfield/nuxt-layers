@@ -1,4 +1,4 @@
-import { defineEventHandler, setHeader } from 'h3'
+import { defineEventHandler } from 'nuxt/server'
 
 import { setFeedCacheHeaders } from '../../utils/cache'
 import { buildFeed } from '../../utils/feed-service'
@@ -8,6 +8,6 @@ export default defineEventHandler(async (event) => {
   const { items, config } = await buildFeed(event)
   const content = toAtom(items, config)
   setFeedCacheHeaders(event, content)
-  setHeader(event, 'Content-Type', 'text/xml; charset=utf-8')
+  event.res.headers.set('Content-Type', 'text/xml; charset=utf-8')
   return content
 })

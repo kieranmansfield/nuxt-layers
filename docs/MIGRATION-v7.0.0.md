@@ -182,6 +182,53 @@ plus any `size:` inside `visualLayer.accentScenes[*].blobs` in your `app.config.
 
 ---
 
+### Dependency majors
+
+The old `@neondatabase/serverless` and `@nuxt/scripts` majors are still allowed by the peer ranges, so
+those apply once you move to the new one. `nuxt-auth-utils` 0.6 is required.
+
+**`nuxt-auth-utils` 0.5 → 0.6** (auth layer)
+
+- Set `NUXT_APP_SECRET` (`openssl rand -base64 32`) in every environment, including production.
+  `NUXT_SESSION_PASSWORD` is ignored, and builds do not generate a secret.
+- The session cookie is now `nuxt-auth-session`, so every signed-in user is logged out once.
+- OAuth `onSuccess` receives a `RequestEvent`; import `sendRedirect` from `nuxt/server`, not `h3`.
+
+**`@neondatabase/serverless` 0.10 → 1.x** (database layer)
+
+- `useSql()` can only be called as a tagged template. `sql('select $1', [id])` now throws; use
+  `sql.query('select $1', [id])`. `useDrizzle()` is unaffected.
+- **Detect:** `grep -rnE "\bsql\(['\"\`]" server`
+
+**`@nuxt/scripts` 0.11 → 1.x** (scripts layer)
+
+- Entries in `scripts.registry` no longer load without a `trigger`, and supported ones are proxied
+  through your own server. The layer's composables are unaffected.
+
+### 11. Raised floors, and server code on `nuxt/server`
+
+Layer server code now imports from `nuxt/server`, so it runs unchanged on Nuxt 4.7 and Nuxt 5.
+
+- **Nuxt `^4.7.1`**, **Node `>=24.15`**, **`nuxt-auth-utils` `^0.6.0`**.
+- Feed utilities (`buildFeed`, `defineCollectionFeedRoute`, `getContentFeedItems`,
+  `setFeedCacheHeaders`) take a `nuxt/server` event. Calling one from a handler defined with h3's
+  `defineEventHandler` fails with `NUXT_E8012`.
+- **Detect:** `grep -rnE "layers/(feeds|core)/server" server`
+- **Apply:** import `defineEventHandler` from `nuxt/server` in the calling handler.
+  `readServerAppConfig()` is gone; use `useAppConfig` from `nuxt/server`.
+
+### Moving to Nuxt 5 later
+
+Not required for v7. Some layer server code still uses Nitro v2 APIs that `nuxt/server` has no
+equivalent for (`useStorage`, `defineCachedFunction`, `defineNitroPlugin`), so:
+
+- Stay on Nitro v2: install `nitropack` and `@nuxt/nitropack-server`. This is the safer route.
+- Nitro v3 (`nitro`) is untested with these layers. Expect to need `nitroLegacy: true`.
+- Nuxt 5 drops `jiti`. These layers publish compiled configs, but `nuxt-studio` 1.8.2 still needs
+  `jiti` as a dev dependency.
+- Nuxt 5 answers unknown page paths with a 404 before route middleware runs. If `routingLayer`
+  maintenance or governance rules redirect paths that match no page, add `redirect` route rules.
+
 ## Behaviour changes (no action unless you rely on them)
 
 - **Stacks moved to `core`.** `HStack`, `VStack`, `ZStack` and `Spacer` now ship with `core`, so

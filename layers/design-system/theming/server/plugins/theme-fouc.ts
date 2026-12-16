@@ -6,8 +6,8 @@ import { buildThemeInitScript } from '../utils/fouc-config'
 const accentCSS = buildAccentCSS()
 
 export default defineNitroPlugin((nitroApp) => {
-  nitroApp.hooks.hook('render:html', (html, { event }) => {
-    const config = useRuntimeConfig(event)
+  nitroApp.hooks.hook('render:html', (html) => {
+    const config = useRuntimeConfig()
     const initScript = buildThemeInitScript(config.public.themeDefaultAccent || 'blue')
     html.head.unshift(
       `<style id="theme-accent-css">${accentCSS}</style><script>${initScript}</script>`

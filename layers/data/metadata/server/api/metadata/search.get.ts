@@ -1,4 +1,4 @@
-import { createError, defineEventHandler, getQuery } from 'h3'
+import { createError, defineEventHandler, getQuery } from 'nuxt/server'
 
 import type { MetadataMediaType } from '#layers/metadata/shared/types'
 

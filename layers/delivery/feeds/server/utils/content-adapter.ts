@@ -1,5 +1,5 @@
 import { queryCollection } from '@nuxt/content/nitro'
-import { createError, type H3Event } from 'h3'
+import { createError, type RequestEvent } from 'nuxt/server'
 
 import { resolveFeedAuthor, resolveFeedDate } from './feed-author'
 import type { FeedItem } from './types'
@@ -30,12 +30,12 @@ type FeedCollectionQuery = {
 const COLLECTION_NAME_RE = /^[a-z][a-z0-9_-]*$/i
 
 const getFeedCollection = queryCollection as unknown as (
-  event: H3Event,
+  event: RequestEvent,
   collection: string
 ) => FeedCollectionQuery
 
 export async function getContentFeedItems(
-  event: H3Event,
+  event: RequestEvent,
   collection: string = 'blog',
   limit: number = 30
 ): Promise<FeedItem[]> {
