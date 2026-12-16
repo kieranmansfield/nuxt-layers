@@ -150,6 +150,7 @@ export default defineConfig({
               new URL('./layers/render/canvas/app/types', import.meta.url)
             ),
             '#layers/metadata': fileURLToPath(new URL('./layers/data/metadata', import.meta.url)),
+            'nuxt/server': fileURLToPath(new URL('./tests/stubs/nuxt-server.ts', import.meta.url)),
             'nitropack/runtime': fileURLToPath(
               new URL('./tests/stubs/nitropack-runtime.ts', import.meta.url)
             ),

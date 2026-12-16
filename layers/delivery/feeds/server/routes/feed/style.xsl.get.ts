@@ -1,8 +1,8 @@
-import { defineEventHandler, setHeader } from 'h3'
+import { defineEventHandler } from 'nuxt/server'
 
 export default defineEventHandler((event) => {
-  setHeader(event, 'Content-Type', 'text/xsl; charset=utf-8')
-  setHeader(event, 'Cache-Control', 'public, max-age=3600')
+  event.res.headers.set('Content-Type', 'text/xsl; charset=utf-8')
+  event.res.headers.set('Cache-Control', 'public, max-age=3600')
 
   // Single stylesheet handles both RSS 2.0 and Atom 1.0.
   // The root-level <xsl:apply-templates/> dispatches to whichever

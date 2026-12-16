@@ -1,4 +1,4 @@
-import { createError } from 'h3'
+import { createError } from 'nuxt/server'
 
 import type { GithubRepoStats } from '#layers/project-stats/shared/types'
 
@@ -99,11 +99,11 @@ export async function fetchGithubRepoStats(slug: string, token = ''): Promise<Gi
   } catch (err) {
     const status = statusOf(err)
     if (status === 404) {
-      throw createError({ statusCode: 404, statusMessage: `GitHub repo not found: ${slug}` })
+      throw createError({ status: 404, statusText: `GitHub repo not found: ${slug}` })
     }
     throw createError({
-      statusCode: 502,
-      statusMessage:
+      status: 502,
+      statusText:
         status === 403 || status === 429
           ? 'GitHub rate limit reached — set NUXT_PROJECT_STATS_LAYER_GITHUB_TOKEN'
           : `GitHub request failed for ${slug}`,

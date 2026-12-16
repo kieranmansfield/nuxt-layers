@@ -7,8 +7,6 @@ export default defineNuxtConfig({
     '../../layers/design-system/theming',
   ],
 
-  modules: ['@nuxt/fonts'],
-
   fonts: {
     families: [{ name: 'Roboto Flex', provider: 'google' }],
   },

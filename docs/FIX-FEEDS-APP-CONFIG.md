@@ -1,6 +1,7 @@
 # Fix: Feeds (and Feature Flags) Read an Empty App Config on the Server
 
-**Status:** fixed in 6.5.0.
+**Status:** fixed in 6.5.0. Superseded in 7.0.0: with Nuxt 4.7.1, `useAppConfig` from `nuxt/server`
+no longer crashes in Nuxt 5 mode, so `readServerAppConfig()` was removed. The rest is history.
 
 ## Problem
 

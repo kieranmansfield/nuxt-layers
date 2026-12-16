@@ -1,4 +1,4 @@
-import { useRuntimeConfig } from 'nitropack/runtime'
+import { useRuntimeConfig } from 'nuxt/server'
 
 type MailerLayerConfig = {
   resendApiKey: string

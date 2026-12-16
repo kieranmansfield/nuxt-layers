@@ -1,4 +1,4 @@
-import { defineEventHandler, sendRedirect } from 'h3'
+import { defineEventHandler, sendRedirect } from 'nuxt/server'
 
 export default defineEventHandler((event) => {
   return sendRedirect(event, '/feed/rss', 302)

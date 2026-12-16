@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto'
 
-import { setHeader, type H3Event } from 'h3'
+import type { RequestEvent } from 'nuxt/server'
 
-export function setFeedCacheHeaders(event: H3Event, content: string): void {
+export function setFeedCacheHeaders(event: RequestEvent, content: string): void {
   const etag = `"${createHash('md5').update(content).digest('hex')}"`
-  setHeader(event, 'ETag', etag)
-  setHeader(event, 'Cache-Control', 'public, max-age=300, s-maxage=3600')
+  event.res.headers.set('ETag', etag)
+  event.res.headers.set('Cache-Control', 'public, max-age=300, s-maxage=3600')
 }

@@ -3,8 +3,8 @@
 
   const { error } = defineProps<{ error: NuxtError }>()
 
-  const is404 = computed(() => error?.statusCode === 404)
-  const statusCode = computed(() => error?.statusCode || 500)
+  const is404 = computed(() => error?.status === 404)
+  const statusCode = computed(() => error?.status || 500)
   const title = computed(() => (is404.value ? 'Page Not Found' : 'Something Went Wrong'))
   const message = computed(() =>
     is404.value
@@ -34,8 +34,8 @@
           <template #description>
             <div class="space-y-2">
               <p class="text-muted">{{ message }}</p>
-              <code v-if="error?.statusMessage" class="bg-elevated block rounded px-2 py-1 text-sm">
-                {{ error.statusMessage }}
+              <code v-if="error?.statusText" class="bg-elevated block rounded px-2 py-1 text-sm">
+                {{ error.statusText }}
               </code>
             </div>
           </template>

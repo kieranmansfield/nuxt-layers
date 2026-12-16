@@ -1,5 +1,3 @@
-import json from '@eslint/json'
-import markdown from '@eslint/markdown'
 import nuxtUI from '@nuxt/ui/eslint'
 import typescript from '@typescript-eslint/eslint-plugin'
 import typescriptParser from '@typescript-eslint/parser'
@@ -39,15 +37,10 @@ export default defineConfigWithVueTs(
       'layers/shader/additional-modular-tsl-shaders-for-claude/**',
       // jiti reproduction scratch file
       'layers/content/_jiti_test.ts',
-      // Prose/scratch docs, JSONC editor settings and generated type shims
+      // Scratch docs and generated type shims
       'old-blog-files/**',
       'plans/**',
-      'settings.json',
       'env.d.ts',
-      // tsconfig files use JSONC comments the JSON language parser rejects
-      '**/tsconfig.json',
-      '**/tsconfig.*.json',
-      '**/jsconfig.json',
     ],
   },
 
@@ -386,21 +379,6 @@ export default defineConfigWithVueTs(
     },
   },
 
-  // JSON linting (package.json is handled by the pnpm config below, with its own parser)
-  {
-    files: ['**/*.json'],
-    ignores: ['**/package.json'],
-    language: 'json/json',
-    ...json.configs.recommended,
-  },
-
-  // Markdown linting (`recommended` is an array of configs, not a single config object)
-  ...markdown.configs.recommended.map((config) => ({
-    ...config,
-    files: ['**/*.md'],
-    language: 'markdown/gfm',
-  })),
-
   // OXLint integration
   // pnpm catalog enforcement (bundles its own jsonc parser for package.json)
   ...pnpmConfigs.json,
@@ -462,15 +440,6 @@ export default defineConfigWithVueTs(
     rules: {
       'vue/max-template-depth': 'off',
       'vue/max-lines-per-block': 'off',
-    },
-  },
-
-  // Prose docs: multiple H1s and bare fences are normal in notes and blog content
-  {
-    files: ['**/*.md'],
-    rules: {
-      'markdown/no-multiple-h1': 'off',
-      'markdown/fenced-code-language': 'off',
     },
   },
 

@@ -1,5 +1,5 @@
-import { createError, defineEventHandler, getQuery } from 'h3'
-import { defineCachedFunction, useRuntimeConfig } from 'nitropack/runtime'
+import { defineCachedFunction } from 'nitropack/runtime'
+import { createError, defineEventHandler, getQuery, useRuntimeConfig } from 'nuxt/server'
 
 import { parseGithubRepo } from '#layers/project-stats/shared/ids'
 
@@ -12,6 +12,7 @@ const cachedRepoStats = defineCachedFunction(
   {
     name: 'github-repo',
     group: 'project-stats',
+    swr: true,
     maxAge: 60 * 60,
     getKey: (slug: string) => slug.toLowerCase(),
   }
@@ -21,7 +22,7 @@ export default defineEventHandler((event) => {
   const { repo } = getQuery(event)
   const slug = parseGithubRepo(typeof repo === 'string' ? repo : '')
   if (!slug) {
-    throw createError({ statusCode: 400, statusMessage: 'Expected ?repo=owner/name' })
+    throw createError({ status: 400, statusText: 'Expected ?repo=owner/name' })
   }
   return cachedRepoStats(slug)
 })

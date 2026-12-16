@@ -1,4 +1,4 @@
-import { createError, defineEventHandler } from 'h3'
+import { createError, defineEventHandler } from 'nuxt/server'
 
 import { getProviders } from '../../utils/metadata/provider-registry'
 

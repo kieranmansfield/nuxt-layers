@@ -13,13 +13,10 @@
   "dependencies": {},
   "description": "Composable Nuxt 4 layers for building scalable Vue applications",
   "devDependencies": {
-    "@eslint/json": "catalog:",
-    "@eslint/markdown": "catalog:",
     "@healerlab/vue-doctor": "catalog:",
     "@iconify-json/lucide": "catalog:",
     "@netlify/nuxt": "catalog:",
     "@nuxt/eslint": "catalog:",
-    "@nuxt/fonts": "catalog:",
     "@nuxt/image": "catalog:",
     "@nuxt/test-utils": "catalog:",
     "@nuxt/ui": "catalog:",
@@ -68,7 +65,7 @@
     "zod": "catalog:"
   },
   "engines": {
-    "node": ">=24 <25"
+    "node": ">=24.15.0 <25"
   },
   "exports": {
     "./capture": "./layers/delivery/capture/cli/index.mjs",
@@ -146,7 +143,7 @@
   "packageManager": "pnpm@12.14.0",
   "peerDependencies": {
     "@iconify/vue": "^5.0.1",
-    "@neondatabase/serverless": "^0.10.0",
+    "@neondatabase/serverless": "^0.10.0 || ^1.0.0",
     "@nuxt/content": "^3.14.0",
     "@nuxt/eslint": "^1.15.2",
     "@nuxt/image": "^2.0.0",
@@ -165,15 +162,15 @@
     "baseline-status": "^1.1.1",
     "better-sqlite3": "^12.10.0 || ^13.0.0",
     "drizzle-orm": "^0.45.4",
-    "feed": "^5.2.1",
+    "feed": "^5.2.1 || ^6.0.0",
     "gsap": "^3.15.0",
     "hookable": "^5.5.3 || ^6.0.0",
     "locomotive-scroll": "^5.0.1",
-    "nuxt": "^4.6.1",
-    "nuxt-auth-utils": "^0.5.0",
+    "nuxt": "^4.7.1",
+    "nuxt-auth-utils": "^0.6.0",
     "nuxt-security": "^2.7.0",
     "nuxt-studio": "^1.8.2",
-    "resend": "^4.0.0",
+    "resend": "^4.0.0 || ^6.0.0",
     "tailwindcss": "^4.3.0",
     "three": ">=0.184.0",
     "v-gsap-nuxt": ">=1.5.12",

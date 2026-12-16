@@ -1,4 +1,4 @@
-import { createError } from 'h3'
+import { createError } from 'nuxt/server'
 
 import type { ObsidianPluginStats } from '#layers/project-stats/shared/types'
 
@@ -125,12 +125,12 @@ export async function fetchObsidianPluginStats(id: string): Promise<ObsidianPlug
   try {
     dir = await loadDirectory()
   } catch {
-    throw createError({ statusCode: 502, statusMessage: 'Obsidian plugin directory unavailable' })
+    throw createError({ status: 502, statusText: 'Obsidian plugin directory unavailable' })
   }
 
   const entry = dir.listing.find((p) => p.id === id)
   if (!entry) {
-    throw createError({ statusCode: 404, statusMessage: `Obsidian plugin not found: ${id}` })
+    throw createError({ status: 404, statusText: `Obsidian plugin not found: ${id}` })
   }
 
   // The manifest only adds version/app details — the listing alone is enough for the card

@@ -4,22 +4,24 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vite-plus/test'
 
 // Nitro skips auto-imports for files under node_modules, which is where every consumer
-// loads these layers from. Server files must import h3 / nitropack helpers explicitly.
+// loads these layers from. Server files must import them explicitly, and `h3` is
+// out: Nuxt 5 on Nitro v3 ships h3 v2, while `nuxt/server` works on both.
 const HELPERS = {
-  h3: [
+  'nuxt/server': [
     'createError',
     'defineEventHandler',
-    'getHeader',
     'getQuery',
+    'getRequestHeader',
+    'getRequestIP',
     'getRequestURL',
     'getRouterParam',
     'readBody',
     'sendRedirect',
-    'setHeader',
-    'setResponseHeader',
     'setResponseStatus',
+    'useAppConfig',
+    'useRuntimeConfig',
   ],
-  nitropack: ['defineNitroPlugin', 'useAppConfig', 'useNitroApp', 'useRuntimeConfig', 'useStorage'],
+  nitropack: ['defineCachedFunction', 'defineNitroPlugin', 'useNitroApp', 'useStorage'],
 }
 
 function walk(dir: string): string[] {
@@ -34,7 +36,7 @@ function walk(dir: string): string[] {
 }
 
 describe('layer server files', () => {
-  it('import h3 / nitropack helpers explicitly', () => {
+  it('import server helpers explicitly', () => {
     const missing: string[] = []
     for (const file of walk('layers')) {
       const src = readFileSync(file, 'utf8')
@@ -50,5 +52,12 @@ describe('layer server files', () => {
       }
     }
     expect(missing).toEqual([])
+  })
+
+  it('do not import h3', () => {
+    const offenders = walk('layers').filter((file) =>
+      /from ['"]h3['"]/.test(readFileSync(file, 'utf8'))
+    )
+    expect(offenders).toEqual([])
   })
 })
