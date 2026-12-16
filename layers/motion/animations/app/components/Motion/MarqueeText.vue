@@ -139,18 +139,21 @@
       v-for="(text, index) in texts"
       :key="index"
       ref="containerRef"
-      :class="`${parallaxClassName} relative w-full overflow-x-hidden overflow-y-visible`"
+      class="relative w-full overflow-x-hidden overflow-y-visible"
+      :class="parallaxClassName"
       :style="parallaxStyle"
     >
       <div
-        :class="`${scrollerClassName} font-styles-logo text-neutral flex py-2 text-center font-sans text-4xl font-medium tracking-tight whitespace-nowrap drop-shadow md:text-7xl md:leading-20`"
+        class="font-styles-logo text-neutral flex py-2 text-center font-sans text-4xl font-medium tracking-tight whitespace-nowrap drop-shadow md:text-7xl md:leading-20"
+        :class="scrollerClassName"
         :style="{ transform: `translateX(${scrollTransforms[index] ?? '0px'})`, ...scrollerStyle }"
       >
         <span
           v-for="spanIndex in calculatedCopies[index] ?? 15"
           :key="spanIndex"
           :ref="spanIndex === 1 ? (el) => setCopyRef(el, index) : undefined"
-          :class="`shrink-0 ${className} text-primary-500`"
+          class="text-primary-500 shrink-0"
+          :class="className"
         >
           {{ text }}&nbsp;
         </span>

@@ -14,8 +14,8 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-10-27',
 
   runtimeConfig: {
-    // nuxt-auth-utils reads these env vars automatically:
-    session: { password: '' }, // env: NUXT_SESSION_PASSWORD
+    // nuxt-auth-utils reads these env vars automatically. Sessions are sealed with
+    // NUXT_APP_SECRET (0.6+) or NUXT_SESSION_PASSWORD (0.5).
     oauth: {
       github: {
         clientId: '', // env: NUXT_OAUTH_GITHUB_CLIENT_ID

@@ -1,4 +1,4 @@
-import { sendRedirect } from 'h3'
+import { sendRedirect } from 'nuxt/server'
 
 export default defineOAuthGitHubEventHandler({
   async onSuccess(event, { user }) {
