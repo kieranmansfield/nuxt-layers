@@ -82,27 +82,15 @@ strictPeerDependencies: false
 
 Keep `allowBuilds` for packages with install scripts (`esbuild`, `sharp`, `@parcel/watcher`, …).
 
-## 5. Pin Nuxt (and the Vite builder patch)
+## 5. Pin Nuxt
 
 **Detect:** your `nuxt` version is `latest` or a loose range.
 
-This repo patches `@nuxt/vite-builder` (a `listenAndRestrict` `ENOENT` guard on the vite-node
-socket chmod). A pnpm patch targets an **exact** version, so an unpinned `nuxt` silently breaks it
-on the next release.
+This repo no longer patches `@nuxt/vite-builder`. The old `ENOENT` guard was for a socket
+`chmod` race seen on Node 22 / macOS, and did not reproduce on Node 24.
 
-**Apply:**
-
-1. Pin `nuxt` to an exact version (this repo: `4.6.1`).
-2. Only if you hit `NUXT_B7018` on the vite-node socket, copy
-   `patches/@nuxt__vite-builder@4.6.1.patch` and register it:
-
-```yaml
-patchedDependencies:
-  '@nuxt/vite-builder@4.6.1': patches/@nuxt__vite-builder@4.6.1.patch
-```
-
-If you do not hit that error, you do not need the patch. Patches are **not** inherited from the
-layers package — they only apply where declared.
+**Apply:** pin `nuxt` to an exact version. If you hit `NUXT_B7018` on the vite-node socket,
+check your Node version first.
 
 ## 6. Declare `typescript` in every app
 
@@ -235,12 +223,11 @@ Vite+, so rolling back does not break layer consumption.
 
 ## Reference files in this repo
 
-| Topic                  | File                                      |
-| ---------------------- | ----------------------------------------- |
-| Vite+ config           | `vite.config.ts`                          |
-| Catalog / overrides    | `pnpm-workspace.yaml`                     |
-| Scripts                | `package.json`                            |
-| Builder patch          | `patches/@nuxt__vite-builder@4.6.1.patch` |
-| Stylelint overrides    | `stylelint.config.mjs`                    |
-| Hydration spec         | `tests/playwright/hydration.spec.ts`      |
-| Migration PR / release | PR #57, #58; release `v5.0.0`             |
+| Topic                  | File                                 |
+| ---------------------- | ------------------------------------ |
+| Vite+ config           | `vite.config.ts`                     |
+| Catalog / overrides    | `pnpm-workspace.yaml`                |
+| Scripts                | `package.json`                       |
+| Stylelint overrides    | `stylelint.config.mjs`               |
+| Hydration spec         | `tests/playwright/hydration.spec.ts` |
+| Migration PR / release | PR #57, #58; release `v5.0.0`        |

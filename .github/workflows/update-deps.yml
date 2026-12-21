@@ -60,12 +60,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
         if: steps.gate.outputs.skip != 'true'
 
-      # The vite-builder patch is keyed to an exact nuxt version, so a stale key makes pnpm
-      # fail with an unused-patch error mid-update. Detach it, update, then re-key below.
-      - name: Detach vite-builder patch
-        if: steps.gate.outputs.skip != 'true' && matrix.name == 'core'
-        run: sed -i '/^  .@nuxt\/vite-builder@.*\.patch$/d' pnpm-workspace.yaml
-
       # `latest` and exact catalog pins can't express "minor only", so rewrite them to
       # ^<installed> first; plain `pnpm up` then stays inside the caret range.
       - name: Update ${{ matrix.name }} (minor + patch)
@@ -77,23 +71,6 @@ jobs:
             pnpm up -r "$p"
           done
           pnpm install --no-frozen-lockfile
-
-      - name: Re-key vite-builder patch
-        id: patch
-        if: steps.gate.outputs.skip != 'true' && matrix.name == 'core'
-        run: |
-          v=$(node -p "require('./node_modules/@nuxt/vite-builder/package.json').version")
-          new="patches/@nuxt__vite-builder@$v.patch"
-          old=$(ls patches/@nuxt__vite-builder@*.patch | head -n1)
-          [ "$old" = "$new" ] || git mv "$old" "$new"
-          awk -v l="  '@nuxt/vite-builder@$v': $new" '{print} /^patchedDependencies:/{print l}' pnpm-workspace.yaml > w.tmp && mv w.tmp pnpm-workspace.yaml
-          if ! pnpm install --no-frozen-lockfile; then
-            # Patch no longer applies (or was fixed upstream): drop it and flag the PR.
-            sed -i "/^  .@nuxt\/vite-builder@.*\.patch$/d" pnpm-workspace.yaml
-            git rm -qf "$new"
-            pnpm install --no-frozen-lockfile
-            echo "dropped=true" >> "$GITHUB_OUTPUT"
-          fi
 
       # --latest rewrites catalog: entries in pnpm-workspace.yaml too, so pins move with it.
       - name: Update ${{ matrix.name }} (latest)
@@ -117,10 +94,9 @@ jobs:
         with:
           token: ${{ secrets.DEPS_PR_TOKEN || github.token }}
           branch: chore/update-${{ matrix.name }}
-          # feat(deps) -> minor release, fix(deps) -> patch release (see release.yml).
+          # Merging does not publish; release with `pnpm run release:patch|minor|major`.
           commit-message: "${{ matrix.prefix }}(deps): update ${{ matrix.name }} packages"
           title: "${{ matrix.prefix }}(deps): update ${{ matrix.name }} packages"
           body: |
             Automated by `.github/workflows/update-deps.yml`. Squash-merge to release.
-            ${{ steps.patch.outputs.dropped == 'true' && '**The @nuxt/vite-builder patch no longer applied and was dropped. Check whether it is still needed.**' || '' }}
           delete-branch: true
