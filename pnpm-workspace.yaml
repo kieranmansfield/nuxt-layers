@@ -80,7 +80,7 @@ catalog:
   '@nuxt/hints': ^1.1.7
   '@nuxt/image': ^2.2.1
   '@nuxt/scripts': ^1.4.1
-  '@nuxt/ui': latest
+  '@nuxt/ui': ^4.13.3
   '@playwright/test': 1.66.1
   '@nuxtjs/device': ^4.0.0
   '@nuxtjs/seo': ^6.2.1
@@ -113,7 +113,7 @@ catalog:
   locomotive-scroll: ^5.1.2
   netlify-cli: ^27.31.0
   npm-check-updates: ^23.1.1
-  nuxt: 4.7.1
+  nuxt: ^4.7.1
   'nuxt-auth-utils': ^0.6.5
   'nuxt-security': ^2.7.0
   '@nuxt/test-utils': ^4.5.0
@@ -127,7 +127,7 @@ catalog:
   stylelint-config-standard-vue: ^2.0.0
   stylelint-config-tailwindcss: ^1.0.1
   stylelint-no-unsupported-browser-features: ^8.1.2
-  tailwindcss: latest
+  tailwindcss: ^4.3.5
   three: ^0.187.0
   typescript: ^6
   v-gsap-nuxt: latest

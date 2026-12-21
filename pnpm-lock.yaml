@@ -201,7 +201,7 @@ catalogs:
       specifier: ^4.5.0
       version: 4.5.0
     '@nuxt/ui':
-      specifier: latest
+      specifier: ^4.13.3
       version: 4.13.3
     '@nuxtjs/device':
       specifier: ^4.0.0
@@ -306,7 +306,7 @@ catalogs:
       specifier: ^23.1.1
       version: 23.1.1
     nuxt:
-      specifier: 4.7.1
+      specifier: ^4.7.1
       version: 4.7.1
     nuxt-auth-utils:
       specifier: ^0.6.5
@@ -342,7 +342,7 @@ catalogs:
       specifier: ^8.1.2
       version: 8.1.2
     tailwindcss:
-      specifier: latest
+      specifier: ^4.3.5
       version: 4.3.5
     three:
       specifier: ^0.187.0
