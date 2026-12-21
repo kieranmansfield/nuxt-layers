@@ -94,7 +94,7 @@ jobs:
         with:
           token: ${{ secrets.DEPS_PR_TOKEN || github.token }}
           branch: chore/update-${{ matrix.name }}
-          # feat(deps) -> minor release, fix(deps) -> patch release (see release.yml).
+          # Merging does not publish; release with `pnpm run release:patch|minor|major`.
           commit-message: "${{ matrix.prefix }}(deps): update ${{ matrix.name }} packages"
           title: "${{ matrix.prefix }}(deps): update ${{ matrix.name }} packages"
           body: |
