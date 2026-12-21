@@ -333,7 +333,7 @@
     "vue-doctor": "vue-doctor . --no-dead-code"
   },
   "type": "module",
-  "version": "6.18.2",
+  "version": "6.19.0",
   "workspaces": [
     "layers/*",
     "apps/*",
