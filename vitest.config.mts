@@ -199,6 +199,7 @@ export default defineConfig({
             // The first files to start pay the cold Vite build of the whole playground in
             // setupNuxt (~25s on CI runners and growing with each layer), so leave headroom.
             hookTimeout: 60000,
+            setupFiles: ['./tests/setup/gsap-teardown.ts'],
             environmentOptions: {
               nuxt: {
                 rootDir: nuxtRootDir,
