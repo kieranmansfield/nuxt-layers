@@ -10,6 +10,6 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "zod": "catalog:conflicts_conflicts_zod_h4_3_6_h4_4_3"
+    "zod": "catalog:"
   }
 }
