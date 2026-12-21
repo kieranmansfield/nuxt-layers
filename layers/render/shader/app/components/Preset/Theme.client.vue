@@ -20,7 +20,7 @@
    */
   type ThemeVariant = 'aurora' | 'bubble' | 'flow' | 'gradient' | 'lava-lamp' | 'plasma' | 'wave'
 
-  // eslint-disable-next-line vue/define-props-destructuring, vue/no-unused-properties -- useThemePreset reads the whole reactive props object
+  // eslint-disable-next-line vue/define-props-destructuring -- useThemePreset reads the whole reactive props object
   const props = withDefaults(defineProps<ThemePresetProps & { variant?: ThemeVariant }>(), {
     ...THEME_PRESET_DEFAULTS,
     variant: 'gradient',

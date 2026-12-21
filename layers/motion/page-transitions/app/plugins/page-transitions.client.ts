@@ -80,7 +80,7 @@ export default defineNuxtPlugin({
       const c = (s: string) => `${p.name}-${phase}-${s}`
       // Flush `from` first: on a page already on screen (`once`), adding both would transition to it
       el.classList.add(c('from'))
-      void (el as HTMLElement).offsetWidth
+      void el.getBoundingClientRect() // forces a reflow so the `from` styles are committed
       el.classList.add(c('active'))
       return new Promise<void>((resolve) => {
         requestAnimationFrame(() =>

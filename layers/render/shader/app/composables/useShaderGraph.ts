@@ -59,6 +59,7 @@ export function useShaderGraph(): ShaderGraph {
 
   const finalNode = computed<TSLNode | null>(() => {
     // Touch version to track topology changes
+    // oxlint-disable-next-line typescript/no-meaningless-void-operator -- bare read is the dependency touch
     void version.value
 
     const sorted = [...entries.values()].toSorted((a, b) => a.order - b.order)

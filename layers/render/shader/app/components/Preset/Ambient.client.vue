@@ -22,7 +22,7 @@
    */
   type AmbientVariant = 'aurora' | 'flow' | 'gradient-mesh' | 'nebula' | 'ocean'
 
-  // eslint-disable-next-line vue/define-props-destructuring, vue/no-unused-properties -- useAmbientPreset reads the whole reactive props object
+  // eslint-disable-next-line vue/define-props-destructuring -- useAmbientPreset reads the whole reactive props object
   const props = withDefaults(defineProps<AmbientPresetProps & { variant?: AmbientVariant }>(), {
     ...AMBIENT_PRESET_DEFAULTS,
     variant: 'aurora',
